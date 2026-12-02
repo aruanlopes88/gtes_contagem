@@ -4,7 +4,8 @@ const path = require('path');
 const fs = require('fs');
 const {
   setCancelRequested, getCancelRequested, log,
-  normalizarMatricula, fecharTodosBrowsers, garantirChromium
+  normalizarMatricula, fecharTodosBrowsers, garantirChromium,
+  setShowBrowser, getShowBrowser, setSilenciarLogTerminal
 } = require('./utils/helpers');
 
 // IMPORTS DOS ROBÔS REAIS
@@ -15,14 +16,18 @@ const { executarRobo4 } = require('./robos/robo4-afastamentos');
 const { executarRobo5 } = require('./robos/robo5-reversao-aposentadoria');
 const { executarRobo6 } = require('./robos/robo6-lotacoes');
 
+const { executarGerenciamentoModelos } = require('./robos/robo-gerenciar-modelos');
+
 const {
-  ROBOS, CHAVES_BLOCO, lerJSON, criarSeNaoExistir,
+  ROBOS, lerJSON, criarSeNaoExistir,
   atualizarBloco, podeExibirJSON, caminhoJSON
 } = require('./utils/jsonFicha');
-const { sleep, desenharBarra, exibirInicializacao } = require('./utils/terminal');
+const {
+  sleep, desenharBarra, concluirLinhaBarra,
+  finalizarLinhaAtual, silenciarLogsTerminal, exibirInicializacao
+} = require('./utils/terminal');
 
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -61,6 +66,39 @@ app.get('/relatorios/servidor/:arquivo', (req, res, next) => {
 
 function setCancel(v) { setCancelRequested(v); }
 
+// Escalas de 0% a 100%:
+// - Assistência: robo1..robo5 somam 100% (fluxo mais curto, sem robo6)
+// - Magistério: robo1..robo6 somam 100%
+const ESCALAS_CARREIRA = {
+  assistencia: {
+    robo1: [0, 20],
+    robo2: [20, 40],
+    robo3: [40, 60],
+    robo4: [60, 80],
+    robo5: [80, 100],
+    robo6: [100, 100]
+  },
+  magisterio: {
+    robo1: [0, 17],
+    robo2: [17, 34],
+    robo3: [34, 51],
+    robo4: [51, 68],
+    robo5: [68, 85],
+    robo6: [85, 100]
+  }
+};
+
+function ehCargoMagisterio(cargo) {
+  return /PROFESSOR|MAGIST|MAGISTERIO|DOCENTE|PROF\./i.test(String(cargo || ''));
+}
+
+function calcularPctCarreira(perfil, robo, pctRobo) {
+  const mapa = ESCALAS_CARREIRA[perfil] || ESCALAS_CARREIRA.assistencia;
+  const [ini, fim] = mapa[robo] || [0, 100];
+  const frac = Math.min(Math.max((Number(pctRobo) || 0) / 100, 0), 1);
+  return Math.min(100, Math.round(ini + (fim - ini) * frac));
+}
+
 const EXECUTORES = {
   robo1: async (orgao, matricula, senha, pesquisa, onProgress) =>
     executarRobo1(orgao, matricula, senha, pesquisa, null, onProgress, PASTA_RELATORIOS, SUBPASTAS),
@@ -76,18 +114,17 @@ const EXECUTORES = {
     executarRobo6(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS)
 };
 
-async function executarUmRobo(robo, ctx, onProgress) {
+async function executarUmRobo(robo, ctx, onProgress, onPerfilDetectado) {
   const { orgao, matricula, senha, pesquisa, alvo } = ctx;
   const exec = EXECUTORES[robo];
   if (!exec) throw new Error(`Sem executor para ${robo}`);
 
-  // PULO DO ROBO 6 SE FOR CARREIRA DE ASSISTENCIA
   if (robo === 'robo6') {
     const jsonAtual = lerJSON(SUBPASTAS.servidor, alvo);
-    const cargo = String(jsonAtual?.cadastro?.cargo || '').toUpperCase();
-    const isProfessor = /PROFESSOR|MAGIST|MAGISTERIO|DOCENTE|PROF\./i.test(cargo);
+    const isProfessor = ehCargoMagisterio(jsonAtual?.cadastro?.cargo);
 
     if (!isProfessor) {
+      if (typeof onPerfilDetectado === 'function') onPerfilDetectado('assistencia');
       onProgress(100, 'ℹ️ Cargo de assistência (sem lotações de magistério).');
       const resultado = {
         estado: 'vazio',
@@ -96,8 +133,10 @@ async function executarUmRobo(robo, ctx, onProgress) {
         arquivo: null
       };
       const json = atualizarBloco(SUBPASTAS.servidor, alvo, 'robo6', resultado);
-      return { robo, ...resultado, json }; // Retorna o json atualizado
+      return { robo, ...resultado, json };
     }
+
+    if (typeof onPerfilDetectado === 'function') onPerfilDetectado('magisterio');
   }
 
   let resultado;
@@ -140,9 +179,13 @@ app.post('/executar', async (req, res) => {
   if (!lista.length) return res.status(400).json({ erro: 'Nenhum robô selecionado.' });
 
   setCancel(false);
+  setShowBrowser(false);
   await fecharTodosBrowsers();
 
   executandoNoServidor = true;
+  silenciarLogsTerminal(true);
+  setSilenciarLogTerminal(true);
+  process.stdout.write(`Matrícula: ${pesquisa}\n`);
 
   const alvo = normalizarMatricula(pesquisa);
 
@@ -160,6 +203,9 @@ app.post('/executar', async (req, res) => {
   const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
   const ctx = { orgao, matricula, senha, pesquisa, alvo };
   const resultados = {};
+  let matriculaInexistente = false;
+  let perfilCarreira = 'assistencia';
+  let ultimaMsgRobo = {};
 
   try {
     ROBOS.forEach(r => {
@@ -173,15 +219,38 @@ app.post('/executar', async (req, res) => {
       if (!lista.includes(robo)) continue;
       if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
 
+      if (matriculaInexistente) {
+        enviar({
+          tipo: 'progresso', robo, status: 'concluido',
+          mensagem: '⏭ Não executado — matrícula inexistente.',
+          progresso: 100
+        });
+        continue;
+      }
+
       enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: '▶ Executando...', progresso: 0 });
 
       const onProgress = (pct, msg) => {
-        enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: msg, progresso: pct });
-        desenharBarra(pct, `[${robo}] ${msg}`);
+        ultimaMsgRobo[robo] = msg;
+        const pctLimpo = Math.min(100, Math.max(0, Math.round(Number(pct) || 0)));
+        enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: msg, progresso: pctLimpo });
+        desenharBarra(pctLimpo, `[${robo}] ${msg}`);
       };
 
-      const r = await executarUmRobo(robo, ctx, onProgress);
+      const r = await executarUmRobo(robo, ctx, onProgress, (novoPerfil) => {
+        perfilCarreira = novoPerfil;
+      });
       resultados[robo] = r;
+
+      if (robo === 'robo1' && r.estado === 'vazio') {
+        matriculaInexistente = true;
+        log(`[ROBO1] Matrícula ${alvo} inexistente — cadastro vazio. Demais robôs não serão executados. JSON e TXT do cadastro serão apagados ao fim.`);
+      }
+
+      const textoLimpo = String(ultimaMsgRobo[robo] || r.mensagem || '')
+        .replace(/\.\s*$/, '')
+        .replace(/⚠(?!\s)/g, '⚠ ');
+      concluirLinhaBarra(100, `[${robo}] ${textoLimpo}`, { estado: r.estado });
 
       const statusSSE = r.estado === 'erro' ? 'erro' : 'concluido';
       const msgSSE = r.estado === 'ok' ? '✅ Sucesso' :
@@ -196,9 +265,17 @@ app.post('/executar', async (req, res) => {
     }
 
     const jsonFinal = lerJSON(SUBPASTAS.servidor, alvo);
+    let msgFinal;
+    if (matriculaInexistente) {
+      msgFinal = `❌ Matrícula ${alvo} inexistente (cadastro vazio). Nenhum relatório gerado.`;
+    } else if (jsonFinal && jsonFinal.completo) {
+      msgFinal = '✅ Ficha completa!';
+    } else {
+      msgFinal = '⚠ Ficha incompleta (alguns robôs pendentes/erro).';
+    }
     enviar({
       tipo: 'final',
-      mensagem: jsonFinal.completo ? '✅ Ficha completa!' : '⚠ Ficha incompleta (alguns robôs pendentes/erro).',
+      mensagem: msgFinal,
       resultados: { jsonUnificado: jsonFinal, porRobo: resultados }
     });
   } catch (err) {
@@ -208,10 +285,36 @@ app.post('/executar', async (req, res) => {
       enviar({ tipo: 'erro', mensagem: err.message });
     }
   } finally {
+    finalizarLinhaAtual();
+    silenciarLogsTerminal(false);
+    setSilenciarLogTerminal(false);
+    process.stdout.write('\n📡 Aguardando requisições...\n\n');
+
     setCancel(false);
     await fecharTodosBrowsers();
     executandoNoServidor = false;
     res.end();
+
+    if (matriculaInexistente) {
+      try {
+        const caminhoJSONDelete = caminhoJSON(SUBPASTAS.servidor, alvo);
+        if (fs.existsSync(caminhoJSONDelete)) {
+          fs.unlinkSync(caminhoJSONDelete);
+          log(`[LIMPEZA] JSON apagado (matrícula inexistente): ${caminhoJSONDelete}`);
+        }
+      } catch (e) {
+        log(`[LIMPEZA] Erro ao apagar JSON: ${e.message}`);
+      }
+      try {
+        const caminhoTXTDelete = path.join(SUBPASTAS.cadastro, `cadastro-${alvo}.txt`);
+        if (fs.existsSync(caminhoTXTDelete)) {
+          fs.unlinkSync(caminhoTXTDelete);
+          log(`[LIMPEZA] TXT de cadastro apagado (matrícula inexistente): ${caminhoTXTDelete}`);
+        }
+      } catch (e) {
+        log(`[LIMPEZA] Erro ao apagar TXT: ${e.message}`);
+      }
+    }
   }
 });
 
@@ -226,6 +329,7 @@ app.post('/executar-robo', async (req, res) => {
   }
 
   setCancel(false);
+  setShowBrowser(false);
   await fecharTodosBrowsers();
   executandoNoServidor = true;
 
@@ -247,6 +351,7 @@ app.post('/executar-robo', async (req, res) => {
       desenharBarra(pct, `[${robo}] ${msg}`);
     };
     const r = await executarUmRobo(robo, ctx, onProgress);
+    finalizarLinhaAtual();
     const statusSSE = r.estado === 'erro' ? 'erro' : 'concluido';
     const msgSSE = r.estado === 'ok' ? '✅ Sucesso' :
       r.estado === 'vazio' ? 'ℹ️ Sem dados (confirmado)' :
@@ -347,29 +452,99 @@ app.post('/carregar', (req, res) => {
   });
 });
 
+// ===== CONFIGURAÇÕES DO SERVIDOR =====
+app.get('/config', (req, res) => {
+  res.json({ showBrowser: getShowBrowser() });
+});
+
+app.post('/config', (req, res) => {
+  const { showBrowser } = req.body || {};
+  if (typeof showBrowser !== 'boolean') {
+    return res.status(400).json({ erro: 'showBrowser deve ser booleano.' });
+  }
+  setShowBrowser(showBrowser);
+  res.json({ sucesso: true, showBrowser });
+});
+
 app.post('/cancelar', async (_req, res) => {
   setCancel(true);
   await fecharTodosBrowsers();
   res.json({ sucesso: true });
 });
 
+app.post('/gerenciar-modelos', async (req, res) => {
+  if (executandoNoServidor) {
+    return res.status(429).json({ erro: 'Já existe uma execução em andamento no servidor.' });
+  }
+  const { orgao, matricula, senha } = req.body || {};
+  if (!orgao || !matricula || !senha) {
+    return res.status(400).json({ erro: 'Informe órgão, matrícula e senha.' });
+  }
+
+  setCancel(false);
+  await fecharTodosBrowsers();
+  executandoNoServidor = true;
+
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders();
+
+  const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
+
+  try {
+    const r = await executarGerenciamentoModelos(orgao, matricula, senha, (pct, msg) => {
+      enviar({ tipo: 'progresso', progresso: pct, mensagem: msg });
+    });
+    enviar({ tipo: 'final', resultado: r });
+  } catch (err) {
+    enviar({ tipo: 'erro', mensagem: err.message });
+  } finally {
+    setCancel(false);
+    await fecharTodosBrowsers();
+    executandoNoServidor = false;
+    res.end();
+  }
+});
+
+function iniciarServidorHttp(porta) {
+  return new Promise((resolve, reject) => {
+    const server = app.listen(porta, () => resolve(server));
+    server.on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        reject(new Error('PORTA_EM_USO'));
+      } else {
+        reject(err);
+      }
+    });
+  });
+}
+
 (async function iniciar() {
+  const PORT = 3030;
+
   try {
     console.log('🔍 Verificando Chromium...');
     for (let i = 0; i <= 100; i += 10) {
       desenharBarra(i, i === 100 ? '✔ Chromium verificado' : `Verificando... ${i}%`);
       await sleep(150);
     }
-    console.log('');
+    finalizarLinhaAtual();
     await garantirChromium(PASTA_RAIZ);
+    await iniciarServidorHttp(PORT);
     await exibirInicializacao(PORT);
-    app.listen(PORT, () => {
-      console.log('📡 Aguardando requisições...\n');
+    console.log('📡 Aguardando requisições...\n');
+    if (process.platform === 'win32') {
+      require('child_process').exec(`start http://localhost:${PORT}`);
+    }
+  } catch (err) {
+    if (err.message === 'PORTA_EM_USO') {
+      console.log(`\n\x1b[33m⚠ Já existe um servidor rodando na porta ${PORT}. Encerrando instância duplicada...\x1b[0m`);
       if (process.platform === 'win32') {
         require('child_process').exec(`start http://localhost:${PORT}`);
       }
-    });
-  } catch (err) {
+      process.exit(0);
+    }
     console.error('\x1b[31m❌ Erro ao iniciar:\x1b[0m', err.message);
     process.exit(1);
   }
