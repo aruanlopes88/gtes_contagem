@@ -146,22 +146,13 @@ function v(x) { return (x === null || x === undefined || x === '') ? '-----' : x
 // ===== CONFIGURAÇÃO: VISUALIZAÇÃO DO NAVEGADOR =====
 
 function enviarShowBrowser(valor) {
-    const ativo = !!valor;
     return fetch('/config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ showBrowser: ativo })
-    })
-        .then(r => r.json())
-        .then(() => {
-            adicionarLog(
-                `[CONFIG] Visualização do navegador: ${ativo ? 'LIGADA (visível)' : 'DESLIGADA (headless)'}`,
-                ativo ? 'amarelo' : 'cinza'
-            );
-        })
-        .catch(err => {
-            console.error('[config] Falha ao salvar showBrowser:', err);
-        });
+        body: JSON.stringify({ showBrowser: !!valor })
+    }).catch(err => {
+        console.error('[config] Falha ao salvar showBrowser:', err);
+    });
 }
 
 // ===== TOTAIS E ELEGIBILIDADE =====
@@ -1351,11 +1342,7 @@ function renderizarConfig() {
 
         <hr class="cfg-divider">
 
-        <div class="cfg-section">
-            <div class="cfg-section-title">🔎 Modelos de Relatório (SIGRH)</div>
-            <button class="cfg-btn" id="btnGerenciarModelos">Verificar modelos no SIGRH</button>
-            <div class="cfg-hint" id="statusModelosSigrh">Consulta os modelos cadastrados no SIGRH para o seu usuário.</div>
-        </div>
+        <!-- ⬇ Próximas seções de configuração entram AQUI ⬇ -->
 
         <hr class="cfg-divider">
 
@@ -1410,80 +1397,6 @@ function renderizarConfig() {
                 );
             } else {
                 enviarShowBrowser(false);
-            }
-        });
-    }
-
-    // --- Verificação de modelos no SIGRH ---
-    const btnModelos = document.getElementById('btnGerenciarModelos');
-    if (btnModelos) {
-        btnModelos.addEventListener('click', async () => {
-            const orgao = document.getElementById('orgao').value;
-            const matricula = document.getElementById('matricula').value.trim();
-            const senha = document.getElementById('senha').value;
-            const statusEl = document.getElementById('statusModelosSigrh');
-
-            if (!matricula || !senha) {
-                mostrarModal('Aviso', 'Preencha a matrícula e a senha antes de verificar os modelos.');
-                return;
-            }
-
-            fecharModalConfig();
-            btnModelos.disabled = true;
-            btnModelos.textContent = '⏳ Verificando...';
-            if (statusEl) statusEl.textContent = 'Consultando modelos no SIGRH...';
-
-            try {
-                const resp = await fetch('/gerenciar-modelos', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ orgao, matricula, senha })
-                });
-
-                const reader = resp.body.getReader();
-                const decoder = new TextDecoder();
-                let buf = '';
-
-                while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-                    buf += decoder.decode(value, { stream: true });
-                    const lines = buf.split('\n');
-                    buf = lines.pop() || '';
-
-                    for (const line of lines) {
-                        if (!line.startsWith('data: ')) continue;
-                        const data = JSON.parse(line.slice(6));
-                        if (data.tipo === 'progresso') {
-                            if (statusEl) statusEl.textContent = `${data.progresso}% - ${data.mensagem}`;
-                            adicionarLog(`[Modelos SIGRH] ${data.mensagem}`, 'cinza');
-                        } else if (data.tipo === 'final') {
-                            const r = data.resultado || {};
-                            if (statusEl) statusEl.textContent = r.mensagem || 'Concluído.';
-                            if (r.todosExistem) {
-                                adicionarLog(`[Modelos SIGRH] ${r.mensagem}`, 'verde');
-                                mostrarModal('Modelos Conferidos', r.mensagem);
-                            } else if (Array.isArray(r.ausentes) && r.ausentes.length > 0) {
-                                adicionarLog(`[Modelos SIGRH] ${r.mensagem}`, 'amarelo');
-                                mostrarModal('Modelos Ausentes', r.mensagem);
-                            } else {
-                                adicionarLog(`[Modelos SIGRH] ${r.mensagem || 'Falha na verificação.'}`, 'vermelho');
-                                mostrarModal('Erro', r.mensagem || 'Falha na verificação dos modelos.');
-                            }
-                        } else if (data.tipo === 'erro') {
-                            if (statusEl) statusEl.textContent = `❌ ${data.mensagem}`;
-                            adicionarLog(`❌ [Modelos SIGRH] ${data.mensagem}`, 'vermelho');
-                            mostrarModal('Erro', data.mensagem);
-                        }
-                    }
-                }
-            } catch (err) {
-                if (statusEl) statusEl.textContent = `❌ ${err.message}`;
-                adicionarLog(`❌ [Modelos SIGRH] ${err.message}`, 'vermelho');
-                mostrarModal('Erro', err.message);
-            } finally {
-                btnModelos.disabled = false;
-                btnModelos.textContent = 'Verificar modelos no SIGRH';
             }
         });
     }
@@ -1544,34 +1457,3 @@ function pararDragConfig() {
     document.removeEventListener('mousemove', moverDragConfig);
     document.removeEventListener('mouseup', pararDragConfig);
 }
-
-
-// ============================================================================
-// BOTÃO VOLTAR AO TOPO — só aparece quando o usuário rolar a página
-// ============================================================================
-(function () {
-    const topBtn = document.getElementById('topBtn');
-    if (!topBtn) return;
-
-    const LIMITE_SCROLL = 300;   // px — ajuste se quiser aparecer antes/depois
-    let ticking = false;
-
-    function atualizarVisibilidadeTopBtn() {
-        if (window.scrollY > LIMITE_SCROLL) {
-            topBtn.classList.add('visivel');
-        } else {
-            topBtn.classList.remove('visivel');
-        }
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(atualizarVisibilidadeTopBtn);
-            ticking = true;
-        }
-    }, { passive: true });
-
-    // Checa o estado inicial (caso a página carregue já rolada)
-    atualizarVisibilidadeTopBtn();
-})();

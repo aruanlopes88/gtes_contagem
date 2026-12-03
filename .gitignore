@@ -17,4 +17,5 @@ diversos para ver/
 
 # Outros
 .env
-*.log
+*.log.DS_Store
+.DS_Store

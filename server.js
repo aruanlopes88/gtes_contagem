@@ -5,7 +5,7 @@ const fs = require('fs');
 const {
   setCancelRequested, getCancelRequested, log,
   normalizarMatricula, fecharTodosBrowsers, garantirChromium,
-  setShowBrowser, getShowBrowser, setSilenciarLogTerminal
+  setShowBrowser, getShowBrowser
 } = require('./utils/helpers');
 
 // IMPORTS DOS ROBÔS REAIS
@@ -28,6 +28,7 @@ const {
 } = require('./utils/terminal');
 
 const app = express();
+/*const PORT = 3000;*/
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -179,7 +180,7 @@ app.post('/executar', async (req, res) => {
   if (!lista.length) return res.status(400).json({ erro: 'Nenhum robô selecionado.' });
 
   setCancel(false);
-  setShowBrowser(false);
+  setShowBrowser(false);          // ← NOVO: força headless no início
   await fecharTodosBrowsers();
 
   executandoNoServidor = true;
@@ -203,9 +204,7 @@ app.post('/executar', async (req, res) => {
   const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
   const ctx = { orgao, matricula, senha, pesquisa, alvo };
   const resultados = {};
-  let matriculaInexistente = false;
-  let perfilCarreira = 'assistencia';
-  let ultimaMsgRobo = {};
+  let matriculaInexistente = false;   // NOVO
 
   try {
     ROBOS.forEach(r => {
@@ -219,6 +218,7 @@ app.post('/executar', async (req, res) => {
       if (!lista.includes(robo)) continue;
       if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
 
+      // NOVO: cadastro vazio → não executa os demais robôs (sem status 'erro' p/ não destravar retry)
       if (matriculaInexistente) {
         enviar({
           tipo: 'progresso', robo, status: 'concluido',
@@ -242,15 +242,11 @@ app.post('/executar', async (req, res) => {
       });
       resultados[robo] = r;
 
+      // NOVO: robo1 voltou vazio = matrícula inexistente
       if (robo === 'robo1' && r.estado === 'vazio') {
         matriculaInexistente = true;
         log(`[ROBO1] Matrícula ${alvo} inexistente — cadastro vazio. Demais robôs não serão executados. JSON e TXT do cadastro serão apagados ao fim.`);
       }
-
-      const textoLimpo = String(ultimaMsgRobo[robo] || r.mensagem || '')
-        .replace(/\.\s*$/, '')
-        .replace(/⚠(?!\s)/g, '⚠ ');
-      concluirLinhaBarra(100, `[${robo}] ${textoLimpo}`, { estado: r.estado });
 
       const statusSSE = r.estado === 'erro' ? 'erro' : 'concluido';
       const msgSSE = r.estado === 'ok' ? '✅ Sucesso' :
@@ -265,7 +261,7 @@ app.post('/executar', async (req, res) => {
     }
 
     const jsonFinal = lerJSON(SUBPASTAS.servidor, alvo);
-    let msgFinal;
+    let msgFinal;   // NOVO
     if (matriculaInexistente) {
       msgFinal = `❌ Matrícula ${alvo} inexistente (cadastro vazio). Nenhum relatório gerado.`;
     } else if (jsonFinal && jsonFinal.completo) {
@@ -295,6 +291,7 @@ app.post('/executar', async (req, res) => {
     executandoNoServidor = false;
     res.end();
 
+    // NOVO: limpeza pós-execução — só apaga se a matrícula foi confirmada inexistente
     if (matriculaInexistente) {
       try {
         const caminhoJSONDelete = caminhoJSON(SUBPASTAS.servidor, alvo);
@@ -329,7 +326,7 @@ app.post('/executar-robo', async (req, res) => {
   }
 
   setCancel(false);
-  setShowBrowser(false);
+  setShowBrowser(false);          // ← NOVO: força headless no início
   await fecharTodosBrowsers();
   executandoNoServidor = true;
 
@@ -463,6 +460,7 @@ app.post('/config', (req, res) => {
     return res.status(400).json({ erro: 'showBrowser deve ser booleano.' });
   }
   setShowBrowser(showBrowser);
+  log(`[CONFIG] Visualização do navegador: ${showBrowser ? 'LIGADA (visível)' : 'DESLIGADA (headless)'}`);
   res.json({ sucesso: true, showBrowser });
 });
 
@@ -470,41 +468,6 @@ app.post('/cancelar', async (_req, res) => {
   setCancel(true);
   await fecharTodosBrowsers();
   res.json({ sucesso: true });
-});
-
-app.post('/gerenciar-modelos', async (req, res) => {
-  if (executandoNoServidor) {
-    return res.status(429).json({ erro: 'Já existe uma execução em andamento no servidor.' });
-  }
-  const { orgao, matricula, senha } = req.body || {};
-  if (!orgao || !matricula || !senha) {
-    return res.status(400).json({ erro: 'Informe órgão, matrícula e senha.' });
-  }
-
-  setCancel(false);
-  await fecharTodosBrowsers();
-  executandoNoServidor = true;
-
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders();
-
-  const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
-
-  try {
-    const r = await executarGerenciamentoModelos(orgao, matricula, senha, (pct, msg) => {
-      enviar({ tipo: 'progresso', progresso: pct, mensagem: msg });
-    });
-    enviar({ tipo: 'final', resultado: r });
-  } catch (err) {
-    enviar({ tipo: 'erro', mensagem: err.message });
-  } finally {
-    setCancel(false);
-    await fecharTodosBrowsers();
-    executandoNoServidor = false;
-    res.end();
-  }
 });
 
 function iniciarServidorHttp(porta) {

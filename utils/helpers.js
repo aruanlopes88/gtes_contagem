@@ -9,14 +9,12 @@ const execAsync = promisify(exec);
 // Variáveis globais de controle
 let cancelRequested = false;
 let activeBrowsers = [];
+// Controle de visualização do navegador (headless vs visível)
+// Default: false → headless (oculto). Alterado via POST /config
 let showBrowser = false;
-let silenciarLogTerminal = false;
 
 function setShowBrowser(v) { showBrowser = !!v; }
 function getShowBrowser() { return showBrowser; }
-
-function setSilenciarLogTerminal(v) { silenciarLogTerminal = !!v; }
-function getSilenciarLogTerminal() { return silenciarLogTerminal; }
 
 function setCancelRequested(value) {
   cancelRequested = value;
@@ -64,7 +62,7 @@ async function clicarNoFrame(page, selector, porTexto = false, timeout = 8000) {
 async function abrirBrowser(PASTA_RAIZ) {
   const chromePath = path.join(PASTA_RAIZ, 'chrome-win', 'chrome.exe');
   const options = {
-    headless: !showBrowser,
+    headless: !showBrowser,  // true = oculto, false = visível
     args: [
       '--disable-blink-features=AutomationControlled',
       '--disable-dev-shm-usage',
@@ -180,7 +178,5 @@ module.exports = {
   fecharTodosBrowsers,
   garantirChromium,
   setShowBrowser,
-  getShowBrowser,
-  setSilenciarLogTerminal,
-  getSilenciarLogTerminal
+  getShowBrowser
 };
