@@ -1,0 +1,313 @@
+{
+  "matricula": "00343404",
+  "criado_em": "2026-12-14T11:04:54.627Z",
+  "atualizado_em": "2026-12-14T11:04:54.627Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "ok",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00343404",
+    "nome": "ANA PAULA GOMES RIBAS",
+    "sexo": "2",
+    "cpf": "48043990115",
+    "data_nascimento": "19061969",
+    "email": "APRIBAS1969@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "05011998",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00343404",
+      "data_inicio": "01061991",
+      "data_fim": "31081991",
+      "codigo_averbacao": "950",
+      "denominacao": "AUTONOMO - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "01061992",
+      "data_fim": "30061993",
+      "codigo_averbacao": "950",
+      "denominacao": "AUTONOMO - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "01091993",
+      "data_fim": "31011994",
+      "codigo_averbacao": "950",
+      "denominacao": "AUTONOMO - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "01092004",
+      "data_fim": "31122004",
+      "codigo_averbacao": "47",
+      "denominacao": "CONT.PREV.VOLUNTARIA LC 769/08",
+      "orgao_averbacao": "IPREV/DF",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8000111817202619",
+      "numero_dodf": "96",
+      "data_publicacao_dodf": "27052026",
+      "pagina_dodf": "84"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "01111991",
+      "data_fim": "03121991",
+      "codigo_averbacao": "950",
+      "denominacao": "AUTONOMO - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "04121991",
+      "data_fim": "08051992",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "08021994",
+      "data_fim": "20041995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "1778041845",
+      "numero_dodf": "12",
+      "data_publicacao_dodf": "17012019",
+      "pagina_dodf": "12"
+    },
+    {
+      "matricula": "00343404",
+      "data_inicio": "24072000",
+      "data_fim": "31082004",
+      "codigo_averbacao": "47",
+      "denominacao": "CONT.PREV.VOLUNTARIA LC 769/08",
+      "orgao_averbacao": "IPREV/DF",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8000111817202319",
+      "numero_dodf": "61",
+      "data_publicacao_dodf": "01042026",
+      "pagina_dodf": "75"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [
+    {
+      "matricula": "00343404",
+      "cod_sub_historico": "36",
+      "data_referencia": "24072000",
+      "data_fim_afastamento": "01072014",
+      "dias_afastamento": "5091"
+    }
+  ],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "006",
+      "lotacao": "ESCOLA CLASSE JARDIM BOTANICO",
+      "inicio_escala": "01031999",
+      "fim_escala": "23072000",
+      "lotacao_codigo": "000000061203"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "006",
+      "lotacao": "ESCOLA CLASSE JARDIM BOTANICO",
+      "inicio_escala": "07022000",
+      "fim_escala": "23072000",
+      "lotacao_codigo": "000000061203"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "LIC.P/ ACOMP. DE CONJUGE",
+      "inicio_escala": "24072000",
+      "fim_escala": "31102004",
+      "lotacao_codigo": "000000998203"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "01112004",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090000000961"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "14122011",
+      "fim_escala": "01072014",
+      "lotacao_codigo": "990000000961"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "COORDENACAO DE ADMINISTRACAO DE PESSOAS",
+      "inicio_escala": "02072014",
+      "fim_escala": "21012015",
+      "lotacao_codigo": "990150600000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22012015",
+      "fim_escala": "30112015",
+      "lotacao_codigo": "990460101000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL DA EDUCACAO",
+      "inicio_escala": "01122015",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "080202000000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL",
+      "inicio_escala": "01032016",
+      "fim_escala": "07052017",
+      "lotacao_codigo": "180202000000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "COORDENACAO DE POLITICAS EDUCACIONAIS PARA JUVENT. E ADULTOS",
+      "inicio_escala": "08052017",
+      "fim_escala": "01082017",
+      "lotacao_codigo": "150200000000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL",
+      "inicio_escala": "02082017",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180202000000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "12052021",
+      "lotacao_codigo": "211803000000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO FUNCIONAL",
+      "inicio_escala": "13052021",
+      "fim_escala": "07112022",
+      "lotacao_codigo": "211803010100"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "08112022",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "00343404",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

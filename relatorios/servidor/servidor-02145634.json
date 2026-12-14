@@ -1,0 +1,147 @@
+{
+  "matricula": "02145634",
+  "criado_em": "2026-12-14T11:02:58.153Z",
+  "atualizado_em": "2026-12-14T11:02:58.153Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02145634",
+    "nome": "BRUNO DE MORAES FERREIRA",
+    "sexo": "1",
+    "cpf": "92394825120",
+    "data_nascimento": "19031981",
+    "email": "BRUNODEMORAES.F@GMAIL.COM",
+    "carga_horaria_principal": "30",
+    "carga_horaria_secundaria": "10",
+    "status": "2 - NORMAL",
+    "data_admissao": "27092010",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "ANA.POL.PUB.G.E. AP ADMINIST",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE SUPORTE A CONTRATACAO DE PESSOAS",
+      "inicio_escala": "27092010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "097080201003"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE GESTAO DE PROFESSORES SUBSTITUTOS",
+      "inicio_escala": "14122011",
+      "fim_escala": "01022015",
+      "lotacao_codigo": "990150403000"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE GESTAO DE PROFESSORES SUBSTITUTOS",
+      "inicio_escala": "02022015",
+      "fim_escala": "31032015",
+      "lotacao_codigo": "990460104000"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO MEDIO 04 DE CEILANDIA",
+      "inicio_escala": "01042015",
+      "fim_escala": "04042018",
+      "lotacao_codigo": "990190000077"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO MEDIO 04 DE CEILANDIA",
+      "inicio_escala": "05042018",
+      "fim_escala": "18042018",
+      "lotacao_codigo": "990190000077"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL",
+      "inicio_escala": "19042018",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180202000000"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "12052021",
+      "lotacao_codigo": "211803000000"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO FUNCIONAL",
+      "inicio_escala": "13052021",
+      "fim_escala": "07112022",
+      "lotacao_codigo": "211803010100"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "08112022",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "02145634",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

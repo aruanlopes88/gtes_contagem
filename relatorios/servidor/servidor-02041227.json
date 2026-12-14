@@ -1,0 +1,315 @@
+{
+  "matricula": "02041227",
+  "criado_em": "2026-12-14T11:03:42.498Z",
+  "atualizado_em": "2026-12-14T11:03:42.498Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "ok",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02041227",
+    "nome": "ALVARO COSTA MEDEIROS",
+    "sexo": "1",
+    "cpf": "87162601120",
+    "data_nascimento": "03071976",
+    "email": "ALVAROCOSTAMEDEIROS@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "01032002",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "02041227",
+      "data_inicio": "01032001",
+      "data_fim": "28022002",
+      "codigo_averbacao": "10",
+      "denominacao": "MAGISTERIO PARTICULAR - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001016116",
+      "numero_dodf": "174",
+      "data_publicacao_dodf": "14092016",
+      "pagina_dodf": "44"
+    },
+    {
+      "matricula": "02041227",
+      "data_inicio": "11111997",
+      "data_fim": "05022000",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001016116",
+      "numero_dodf": "174",
+      "data_publicacao_dodf": "14092016",
+      "pagina_dodf": "44"
+    },
+    {
+      "matricula": "02041227",
+      "data_inicio": "18022000",
+      "data_fim": "02052000",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001016116",
+      "numero_dodf": "174",
+      "data_publicacao_dodf": "14092016",
+      "pagina_dodf": "44"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [
+    {
+      "matricula": "02041227",
+      "cod_sub_historico": "214",
+      "data_referencia": "09042012",
+      "data_fim_afastamento": "14012014",
+      "dias_afastamento": "646"
+    }
+  ],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO EDUC. 01 DO GAMA - ENG",
+      "inicio_escala": "01032002",
+      "fim_escala": "01032002",
+      "lotacao_codigo": "000000040401"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO EDUC. 01 DO GAMA - ENG",
+      "inicio_escala": "02032002",
+      "fim_escala": "26022003",
+      "lotacao_codigo": "000000040401"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO ENSINO GESNER TEIXEIRA",
+      "inicio_escala": "27022003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000040314"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO ENSINO GESNER TEIXEIRA",
+      "inicio_escala": "06112003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000040314"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "01072004",
+      "fim_escala": "02082004",
+      "lotacao_codigo": "097032104643"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "03082004",
+      "fim_escala": "07122005",
+      "lotacao_codigo": "097032104643"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "08122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032104643"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "01032006",
+      "fim_escala": "03062007",
+      "lotacao_codigo": "090002400643"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "04062007",
+      "fim_escala": "31072009",
+      "lotacao_codigo": "090002400661"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "01082009",
+      "fim_escala": "02022010",
+      "lotacao_codigo": "090002400661"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 01 DO GAMA",
+      "inicio_escala": "03022010",
+      "fim_escala": "28022010",
+      "lotacao_codigo": "090002400632"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "01032010",
+      "fim_escala": "05022011",
+      "lotacao_codigo": "090002400661"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL GESNER TEIXEIRA",
+      "inicio_escala": "06022011",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002400661"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "CENTRO EDUCACIONAL GESNER TEIXEIRA",
+      "inicio_escala": "14122011",
+      "fim_escala": "08042012",
+      "lotacao_codigo": "990200000035"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "09042012",
+      "fim_escala": "14012014",
+      "lotacao_codigo": "990000000961"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO E AFASTAMENTOS",
+      "inicio_escala": "15012014",
+      "fim_escala": "01022015",
+      "lotacao_codigo": "990150604000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02022015",
+      "fim_escala": "30112015",
+      "lotacao_codigo": "990460101000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL DA EDUCACAO",
+      "inicio_escala": "01122015",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "080202000000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL",
+      "inicio_escala": "01032016",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180202000000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "12052021",
+      "lotacao_codigo": "211803000000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO FUNCIONAL",
+      "inicio_escala": "13052021",
+      "fim_escala": "07112022",
+      "lotacao_codigo": "211803010100"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "08112022",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "02041227",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "matricula": "14063514",
+  "criado_em": "2026-12-09T12:44:13.441Z",
+  "atualizado_em": "2026-12-09T12:44:13.441Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "ok",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "14063514",
+    "nome": "MARIA DAS MERCES REZENDE DE MOURA",
+    "sexo": "2",
+    "cpf": "53983130100",
+    "data_nascimento": "19051972",
+    "email": "MERCESMOURA@HOTMAIL.COM",
+    "carga_horaria_principal": "30",
+    "carga_horaria_secundaria": "10",
+    "status": "9 - APOSENTADO OU PENSIONISTA",
+    "data_admissao": "23111994",
+    "data_aposentadoria": "01062026",
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "TECNICO POL PUBL E GEST GOV",
+    "lotacao_principal_descricao": "APOSENTADOS"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "14063514",
+      "data_inicio": "01021992",
+      "data_fim": "24121992",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "GAMA",
+      "uf_origem": "DF",
+      "numero_processo": "8000039675202355",
+      "numero_dodf": "54",
+      "data_publicacao_dodf": "20032023",
+      "pagina_dodf": "41"
+    }
+  ],
+  "exc_averbacoes": [
+    {
+      "matricula": "14063514",
+      "quantidade_dias_excluidos": "4",
+      "data_inicio_averbacao": "01021992",
+      "data_inicio_exclusao": "",
+      "data_fim_exclusao": ""
+    }
+  ],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "099",
+      "lotacao": "PROVENIENTES DA UA 015(140)",
+      "inicio_escala": "08081995",
+      "fim_escala": "31082002",
+      "lotacao_codigo": "000009999015"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412-SAMAMBAIA",
+      "inicio_escala": "01092002",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100223"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412 DE SAMAMBAIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "30032005",
+      "lotacao_codigo": "097032110612"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "A DISPOSICAO DO RH",
+      "inicio_escala": "31032005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032112954"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 418 DE SANTA MARIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "25022007",
+      "lotacao_codigo": "090003200624"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "JARDIM DE INFANCIA 116 - SANTA MARIA",
+      "inicio_escala": "26022007",
+      "fim_escala": "17022008",
+      "lotacao_codigo": "090003200625"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "JARDIM DE INFANCIA 116 - SANTA MARIA",
+      "inicio_escala": "18022008",
+      "fim_escala": "02122008",
+      "lotacao_codigo": "090003200625"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE EDUCACAO INFANTIL 210 DE SANTA MARIA",
+      "inicio_escala": "03122008",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003200609"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE EDUCACAO INFANTIL 210 DE SANTA MARIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "04042017",
+      "lotacao_codigo": "990280000010"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 201 DE SANTA MARIA",
+      "inicio_escala": "05042017",
+      "fim_escala": "09012018",
+      "lotacao_codigo": "990280000013"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 316 DE SANTA MARIA",
+      "inicio_escala": "10012018",
+      "fim_escala": "22092024",
+      "lotacao_codigo": "990280000020"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "012",
+      "lotacao": "JARDIM DE INFANCIA 116 DE SANTA MARIA",
+      "inicio_escala": "23092024",
+      "fim_escala": "31052026",
+      "lotacao_codigo": "990280000002"
+    },
+    {
+      "matricula": "14063514",
+      "cargo": "AU0101",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "01062026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990000000950"
+    }
+  ]
+}

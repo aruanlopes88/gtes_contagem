@@ -1,0 +1,284 @@
+{
+  "matricula": "00441236",
+  "criado_em": "2026-12-09T12:43:29.136Z",
+  "atualizado_em": "2026-12-09T12:43:29.136Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00441236",
+    "nome": "KATHIA FELIX DE MORAES QUEIROZ",
+    "sexo": "2",
+    "cpf": "34316671120",
+    "data_nascimento": "10061964",
+    "email": "KATHIAFMQ@HOTMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "20051991",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "DIRETORIA DE EDUCACAO INCLUSIVA E ESPECIAL"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00441236",
+      "data_inicio": "11071986",
+      "data_fim": "19051991",
+      "codigo_averbacao": "54",
+      "denominacao": "ADM. IND/DIR OFIC 31/12/1991",
+      "orgao_averbacao": "DEPARTAMENTO DE POLICIA FEDERAL",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001496201",
+      "numero_dodf": "209",
+      "data_publicacao_dodf": "31102001",
+      "pagina_dodf": "49"
+    },
+    {
+      "matricula": "00441236",
+      "data_inicio": "28051984",
+      "data_fim": "10071986",
+      "codigo_averbacao": "54",
+      "denominacao": "ADM. IND/DIR OFIC 31/12/1991",
+      "orgao_averbacao": "HOSPITAL DAS FORCAS ARMADAS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001496201",
+      "numero_dodf": "209",
+      "data_publicacao_dodf": "31102001",
+      "pagina_dodf": "49"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "GRE/NUCLEO DE EXPEDIENTE",
+      "inicio_escala": "01052000",
+      "fim_escala": "30112000",
+      "lotacao_codigo": "000000010004"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "GRE/NRH-NUC. RECURSOS HUMANOS",
+      "inicio_escala": "01122000",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000010010"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "NUCLEO DE RECURSOS HUMANOS",
+      "inicio_escala": "01072004",
+      "fim_escala": "07122005",
+      "lotacao_codigo": "097032101005"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "NUCLEO DE RECURSOS HUMANOS",
+      "inicio_escala": "08122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032101005"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "NUCLEO DE RECURSOS HUMANOS",
+      "inicio_escala": "01032006",
+      "fim_escala": "31102006",
+      "lotacao_codigo": "090002100005"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "NUCLEO DE EXPEDIENTE",
+      "inicio_escala": "01112006",
+      "fim_escala": "12022007",
+      "lotacao_codigo": "090002100001"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CONCESSAO",
+      "inicio_escala": "13022007",
+      "fim_escala": "14022007",
+      "lotacao_codigo": "097042201002"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CONCESSAO",
+      "inicio_escala": "15022007",
+      "fim_escala": "03062007",
+      "lotacao_codigo": "097042201002"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "04062007",
+      "fim_escala": "31032008",
+      "lotacao_codigo": "090003603000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO DE PESSOAL",
+      "inicio_escala": "01042008",
+      "fim_escala": "31032009",
+      "lotacao_codigo": "090003601003"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01042009",
+      "fim_escala": "31072010",
+      "lotacao_codigo": "097080301001"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO DE PESSOAS",
+      "inicio_escala": "01082010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "097080303000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO E AFASTAMENTOS",
+      "inicio_escala": "14122011",
+      "fim_escala": "01022015",
+      "lotacao_codigo": "990150604000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02022015",
+      "fim_escala": "30112015",
+      "lotacao_codigo": "990460101000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL DA EDUCACAO",
+      "inicio_escala": "01122015",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "080202000000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "SUBSECRETARIA DE GESTAO DE PESSOAS",
+      "inicio_escala": "01032016",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180000000000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "09062019",
+      "lotacao_codigo": "211803000000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "A DISPOSICAO DO COMPLEXO ADMINISTRATIVO GDF COM ONUS",
+      "inicio_escala": "10062019",
+      "fim_escala": "21082019",
+      "lotacao_codigo": "990000000955"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "SERVIDORES AFASTADOS LEGALMENTE",
+      "inicio_escala": "22082019",
+      "fim_escala": "30042020",
+      "lotacao_codigo": "990000000954"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "UNIDADE REGIONAL DE GESTAO DOS PROFISSIONAIS",
+      "inicio_escala": "01052020",
+      "fim_escala": "19082020",
+      "lotacao_codigo": "990170170000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE EDUCACAO INCLUSIVA",
+      "inicio_escala": "20082020",
+      "fim_escala": "02112021",
+      "lotacao_codigo": "211601000000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE EDUCACAO INCLUSIVA E ATEND EDUC ESPECIALIZADOS",
+      "inicio_escala": "03112021",
+      "fim_escala": "24042025",
+      "lotacao_codigo": "211603000000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE EDUCACAO INCLUSIVA ESPECIAL",
+      "inicio_escala": "25042025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211606010000"
+    },
+    {
+      "matricula": "00441236",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE EDUCACAO INCLUSIVA E ESPECIAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "213903010100"
+    }
+  ]
+}

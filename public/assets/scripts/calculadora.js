@@ -12,11 +12,29 @@ function parseDate(s) {
     const str = String(s).trim();
     if (str === '99999999' || str === '99/99/9999') return new Date();
 
+    // Tenta DD/MM/AAAA
     let m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(str);
     if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
 
+    // Tenta DD/MM/AA
+    m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(str);
+    if (m) {
+        let ano = Number(m[3]);
+        ano = ano > 50 ? ano + 1900 : ano + 2000;
+        return new Date(ano, Number(m[2]) - 1, Number(m[1]));
+    }
+
+    // Tenta DDMMAAAA
     m = /^(\d{2})(\d{2})(\d{4})$/.exec(str);
     if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+
+    // Tenta DDMMAA
+    m = /^(\d{2})(\d{2})(\d{2})$/.exec(str);
+    if (m) {
+        let ano = Number(m[3]);
+        ano = ano > 50 ? ano + 1900 : ano + 2000;
+        return new Date(ano, Number(m[2]) - 1, Number(m[1]));
+    }
 
     return null;
 }
@@ -118,7 +136,7 @@ function calcularTempos(dadosFicha, checkboxes) {
     // =========================================================================
     const CODIGOS_PUBLICOS = [20, 27, 106, 1, 2, 5, 104, 52, 55, 3, 4, 6, 7, 8, 12, 13, 18, 19, 21, 22, 23, 30, 54, 56, 58, 203, 105, 107, 997];
     let averbacoesPublicas = [];
-    
+
     if (isProfessor && dataAdm) {
         incs.forEach((l, i) => {
             if (checkboxes[`inc-${i}-averbado`]) {
@@ -190,6 +208,8 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // 3.1 Cálculo do Gap para professores (Admissão Efetiva até a 1ª Lotação)
     let diasGapMag = 0;
+    let diasGapOriginal = 0; // <--- ADICIONE ESTA
+    let diasIntervencaoNaoEspecial = 0; // <--- ADICIONE ESTA
     const intervalosGapMag = [];
 
     if (isProfessor && dataAdmissaoEfetiva && lots.length > 0) {
@@ -208,6 +228,39 @@ function calcularTempos(dadosFicha, checkboxes) {
             if (dataAdmissaoEfetiva <= fimGap) {
                 intervalosGapMag.push({ inicio: dataAdmissaoEfetiva, fim: fimGap });
                 diasGapMag = diffDias(dataAdmissaoEfetiva, fimGap);
+                diasGapOriginal = diasGapMag
+                // INÍCIO DA REGRA DE INTERVENÇÃO MANUAL (DEDUÇÃO NO GAP)
+                if (dadosFicha.intervencoes_manuais && dadosFicha.intervencoes_manuais.length > 0) {
+                    const naoEspeciais = dadosFicha.intervencoes_manuais.filter(i => !i.isEspecial);
+                    let diasDeduzidos = 0;
+
+                    for (const item of naoEspeciais) {
+                        const ini = parseDate(item.dataIni);
+                        const fim = parseDate(item.dataFim);
+                        if (ini && fim) {
+                            const iniSobreposto = new Date(Math.max(dataAdmissaoEfetiva.getTime(), ini.getTime()));
+                            const fimSobreposto = new Date(Math.min(fimGap.getTime(), fim.getTime()));
+
+                            if (iniSobreposto <= fimSobreposto) {
+                                diasDeduzidos += diffDias(iniSobreposto, fimSobreposto);
+                            }
+                        }
+                    }
+
+                    if (diasDeduzidos > 0) {
+                        diasIntervencaoNaoEspecial = diasDeduzidos;
+                        diasGapMag -= diasDeduzidos;
+                        if (diasGapMag < 0) diasGapMag = 0;
+                        // Atualiza o intervalo para o cálculo de magistério
+                        const novaDataInicio = new Date(dataAdmissaoEfetiva.getTime() + (diasDeduzidos * 86400000));
+                        if (novaDataInicio <= fimGap) {
+                            intervalosGapMag[0].inicio = novaDataInicio;
+                        } else {
+                            intervalosGapMag.pop(); // Remove se a dedução cobriu todo o gap
+                        }
+                    }
+                }
+                // FIM DA REGRA DE INTERVENÇÃO MANUAL
             }
         }
     }
@@ -303,7 +356,7 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // 8. ENQUADRAMENTO NA FUNDAMENTAÇÃO LEGAL
     let candidatas = [];
-        const anoAdm = dataAdmissaoEfetiva ? dataAdmissaoEfetiva.getFullYear() : 9999;
+    const anoAdm = dataAdmissaoEfetiva ? dataAdmissaoEfetiva.getFullYear() : 9999;
 
     // --- ADICIONADO: Variáveis necessárias para o cálculo futuro ---
     const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
@@ -583,6 +636,8 @@ function calcularTempos(dadosFicha, checkboxes) {
         tempoMagisterioDias,
         tempoMagisterioAMD: diasParaAMD(tempoMagisterioDias),
         diasGapMag,
+        diasGapOriginal, 
+        diasIntervencaoNaoEspecial, 
         tempoCarreiraDias,
         tempoCargoDias,
         regra: regraFinal

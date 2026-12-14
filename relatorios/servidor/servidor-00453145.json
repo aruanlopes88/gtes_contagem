@@ -1,0 +1,228 @@
+{
+  "matricula": "00453145",
+  "criado_em": "2026-12-09T12:43:34.074Z",
+  "atualizado_em": "2026-12-09T12:43:34.074Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00453145",
+    "nome": "LUCIANA FRANCHES AMORIM",
+    "sexo": "2",
+    "cpf": "50595717187",
+    "data_nascimento": "23011970",
+    "email": "LUFRANCHES@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "30081991",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "ANA.POL.PUB.G.E. AP ADMINIST",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUC.CONT.DE TEMPO DE SERVICO",
+      "inicio_escala": "01061999",
+      "fim_escala": "28022003",
+      "lotacao_codigo": "000000994232"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO",
+      "inicio_escala": "01032003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000994261"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO",
+      "inicio_escala": "01072004",
+      "fim_escala": "18082005",
+      "lotacao_codigo": "097042201001"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO",
+      "inicio_escala": "19082005",
+      "fim_escala": "30112006",
+      "lotacao_codigo": "097042201001"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO",
+      "inicio_escala": "01122006",
+      "fim_escala": "03062007",
+      "lotacao_codigo": "097042201001"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO DE APOSENTADOS E PENSIONISTAS",
+      "inicio_escala": "04062007",
+      "fim_escala": "11122008",
+      "lotacao_codigo": "090003603001"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "12122008",
+      "fim_escala": "31032009",
+      "lotacao_codigo": "090003603000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE  APOSENTADORIAS E PENSOES",
+      "inicio_escala": "01042009",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "097080202000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "14122011",
+      "fim_escala": "01022015",
+      "lotacao_codigo": "990150601000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "02022015",
+      "fim_escala": "31102015",
+      "lotacao_codigo": "990460205000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "01112015",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "080202020000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "01032016",
+      "fim_escala": "04042018",
+      "lotacao_codigo": "180202030000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "05042018",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180202030000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CONCESSAO DE APOSENTADORIAS E PENSOES",
+      "inicio_escala": "15042019",
+      "fim_escala": "15052019",
+      "lotacao_codigo": "211803030000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE PAGAMENTO DE APOSENTADOS E PENSIONISTAS",
+      "inicio_escala": "16052019",
+      "fim_escala": "18052021",
+      "lotacao_codigo": "211802010200"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE PAGAMENTO",
+      "inicio_escala": "19052021",
+      "fim_escala": "15112023",
+      "lotacao_codigo": "211802010000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "16112023",
+      "fim_escala": "15012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "16012025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "02062025",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "03062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "00453145",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

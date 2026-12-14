@@ -1,0 +1,301 @@
+{
+  "matricula": "00207543",
+  "criado_em": "2026-12-09T15:19:56.783Z",
+  "atualizado_em": "2026-12-09T15:19:56.783Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "ok",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00207543",
+    "nome": "RAIMUNDO NONATO MADEIRA LOPES",
+    "sexo": "1",
+    "cpf": "29130450144",
+    "data_nascimento": "29071961",
+    "email": "MADEIRALOPES@LIVE.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "9 - APOSENTADO OU PENSIONISTA",
+    "data_admissao": "08091993",
+    "data_aposentadoria": "01122026",
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "TEC.POL.PUB.G.E. VIGILANCIA",
+    "lotacao_principal_descricao": "APOSENTADOS"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00207543",
+      "data_inicio": "04031988",
+      "data_fim": "30101988",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "04061992",
+      "data_fim": "15021993",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "06021990",
+      "data_fim": "15081990",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "07051984",
+      "data_fim": "20081984",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "08031982",
+      "data_fim": "15071982",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "18041989",
+      "data_fim": "29111989",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "21081984",
+      "data_fim": "19101987",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "26061981",
+      "data_fim": "26061981",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "26081981",
+      "data_fim": "03011982",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "29041983",
+      "data_fim": "10061983",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    },
+    {
+      "matricula": "00207543",
+      "data_inicio": "30111989",
+      "data_fim": "05021990",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "SOBRADINHO",
+      "uf_origem": "DF",
+      "numero_processo": "8000271377202358",
+      "numero_dodf": "215",
+      "data_publicacao_dodf": "08112024",
+      "pagina_dodf": "74"
+    }
+  ],
+  "exc_averbacoes": [
+    {
+      "matricula": "00207543",
+      "quantidade_dias_excluidos": "10",
+      "data_inicio_averbacao": "26081981",
+      "data_inicio_exclusao": "",
+      "data_fim_exclusao": ""
+    }
+  ],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE APOIO LOGISTICO",
+      "inicio_escala": "28021999",
+      "fim_escala": "31072000",
+      "lotacao_codigo": "000000994110"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE ZELADORIA",
+      "inicio_escala": "01082000",
+      "fim_escala": "08042001",
+      "lotacao_codigo": "000000994111"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "GRE/NRH-NUC. RECURSOS HUMANOS",
+      "inicio_escala": "09042001",
+      "fim_escala": "09042001",
+      "lotacao_codigo": "000000010010"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "ESCOLA CLASSE 308 SUL",
+      "inicio_escala": "10042001",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000010217"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "ESCOLA CLASSE 308 SUL",
+      "inicio_escala": "01072004",
+      "fim_escala": "21082005",
+      "lotacao_codigo": "097032101628"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "ESCOLA CLASSE 308 SUL",
+      "inicio_escala": "22082005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032101628"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "ESCOLA CLASSE 308 SUL",
+      "inicio_escala": "01032006",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002100628"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "ESCOLA CLASSE 308 SUL",
+      "inicio_escala": "14122011",
+      "fim_escala": "24082016",
+      "lotacao_codigo": "990170000028"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "JARDIM DE INFANCIA 404 NORTE",
+      "inicio_escala": "25082016",
+      "fim_escala": "04042018",
+      "lotacao_codigo": "990170000015"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "001",
+      "lotacao": "JARDIM DE INFANCIA 404 NORTE",
+      "inicio_escala": "05042018",
+      "fim_escala": "30112026",
+      "lotacao_codigo": "990170000015"
+    },
+    {
+      "matricula": "00207543",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "01122026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990000000950"
+    }
+  ]
+}

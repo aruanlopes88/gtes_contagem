@@ -1,0 +1,174 @@
+{
+  "matricula": "00375209",
+  "criado_em": "2026-12-09T12:43:15.778Z",
+  "atualizado_em": "2026-12-09T12:43:15.778Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00375209",
+    "nome": "KATIA FILOMENA RODRIGUES DOS SANTOS",
+    "sexo": "2",
+    "cpf": "65921968153",
+    "data_nascimento": "28041976",
+    "email": "KATIA.FRS2012@HOTMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "20081998",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "CENTRO DE ENSINO FUNDAMENTAL 412 DE SAMAMBAIA"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "GRE/NUCLEO INFORMATICA",
+      "inicio_escala": "07022000",
+      "fim_escala": "30092000",
+      "lotacao_codigo": "000000120005"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "ESCOLA CLASSE 401 REC.DAS EMAS",
+      "inicio_escala": "01102000",
+      "fim_escala": "14032001",
+      "lotacao_codigo": "000000120207"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "014",
+      "lotacao": "ESCOLA CLASSE 401/REC.EMAS",
+      "inicio_escala": "15032001",
+      "fim_escala": "19022002",
+      "lotacao_codigo": "000000140202"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 325-SAMAMBAIA",
+      "inicio_escala": "20022002",
+      "fim_escala": "11082003",
+      "lotacao_codigo": "000000100206"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 111-SAMAMBAIA",
+      "inicio_escala": "12082003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100202"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 111 DE SAMAMBAIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "07122005",
+      "lotacao_codigo": "097032110602"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 111 DE SAMAMBAIA",
+      "inicio_escala": "08122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032110602"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 111 DE SAMAMBAIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "19022009",
+      "lotacao_codigo": "090003000602"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 501 DE SAMAMBAIA",
+      "inicio_escala": "20022009",
+      "fim_escala": "01022010",
+      "lotacao_codigo": "090003000617"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 501 DE SAMAMBAIA",
+      "inicio_escala": "02022010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003000617"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 501 DE SAMAMBAIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "30042015",
+      "lotacao_codigo": "990260000016"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 501 DE SAMAMBAIA",
+      "inicio_escala": "01052015",
+      "fim_escala": "22022016",
+      "lotacao_codigo": "990260000016"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 412 DE SAMAMBAIA",
+      "inicio_escala": "23022016",
+      "fim_escala": "09082017",
+      "lotacao_codigo": "990260000034"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 412 DE SAMAMBAIA",
+      "inicio_escala": "10082017",
+      "fim_escala": "31122025",
+      "lotacao_codigo": "990260000034"
+    },
+    {
+      "matricula": "00375209",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 412 DE SAMAMBAIA",
+      "inicio_escala": "01012026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990260000034"
+    }
+  ]
+}

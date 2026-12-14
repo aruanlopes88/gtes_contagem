@@ -1,0 +1,75 @@
+{
+  "matricula": "02479052",
+  "criado_em": "2026-12-09T12:44:02.673Z",
+  "atualizado_em": "2026-12-09T12:44:02.673Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02479052",
+    "nome": "ARUAN RIBEIRO LOPES",
+    "sexo": "1",
+    "cpf": "69163553104",
+    "data_nascimento": "14081988",
+    "email": "ARUAN_LOPES@HOTMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "21062021",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "ANA.POL.PUB.G.E. AP ADMINIST",
+    "lotacao_principal_descricao": "GERENCIA DE TEMPO DE SERVICO"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02479052",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "21062021",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803020000"
+    },
+    {
+      "matricula": "02479052",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020100"
+    },
+    {
+      "matricula": "02479052",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020100"
+    },
+    {
+      "matricula": "02479052",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "214001020210"
+    }
+  ]
+}

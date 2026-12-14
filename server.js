@@ -1,4 +1,5 @@
 // server.js
+const { gerarJSONMatricula } = require('./utils/buscador');
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
@@ -371,6 +372,33 @@ app.post('/executar-robo', async (req, res) => {
   }
 });
 
+// Rota para salvar os dados da intervenção manual
+app.post('/api/salvar-intervencao', (req, res) => {
+    const { matricula, intervencoes } = req.body;
+    if (!matricula || !intervencoes) {
+        return res.status(400).json({ erro: 'Dados incompletos.' });
+    }
+
+    const alvo = normalizarMatricula(matricula);
+    const caminho = caminhoJSON(SUBPASTAS.servidor, alvo);
+
+    if (!fs.existsSync(caminho)) {
+        return res.status(404).json({ erro: 'JSON base do servidor não encontrado.' });
+    }
+
+    try {
+        const json = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+        
+        json.intervencoes_manuais = intervencoes;
+        json.atualizado_em = new Date().toISOString();
+        
+        fs.writeFileSync(caminho, JSON.stringify(json, null, 2), 'utf8');
+        res.json({ sucesso: true, mensagem: 'Intervenção salva com sucesso.' });
+    } catch (err) {
+        res.status(500).json({ erro: err.message });
+    }
+});
+
 app.post('/salvar-calculos', (req, res) => {
   const { matricula, calculos } = req.body;
   if (!matricula || !calculos) return res.status(400).json({ erro: 'Dados incompletos.' });
@@ -468,6 +496,22 @@ app.post('/cancelar', async (_req, res) => {
   setCancel(true);
   await fecharTodosBrowsers();
   res.json({ sucesso: true });
+});
+
+app.post('/api/contagem', async (req, res) => {
+  const { matricula } = req.body || {};
+  if (!matricula) return res.status(400).json({ erro: 'Matrícula não informada.' });
+  
+  try {
+    const json = await gerarJSONMatricula(PASTA_RELATORIOS, matricula);
+    if (!json.cadastro) {
+      return res.json({ sucesso: false, inexistente: true, mensagem: 'Matrícula não encontrada nos relatórios.' });
+    }
+    res.json({ sucesso: true, json });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erro: err.message });
+  }
 });
 
 function iniciarServidorHttp(porta) {

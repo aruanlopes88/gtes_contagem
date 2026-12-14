@@ -1,0 +1,398 @@
+{
+  "matricula": "02000059",
+  "criado_em": "2026-12-09T12:43:38.569Z",
+  "atualizado_em": "2026-12-09T12:43:38.569Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "ok",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02000059",
+    "nome": "MARILDA DE OLIVEIRA ARAUJO MENDES",
+    "sexo": "2",
+    "cpf": "38667282120",
+    "data_nascimento": "24101970",
+    "email": "M81408847@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "14041999",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "CAIC PROFESSOR WALTER JOSE DE MOURA"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [
+    {
+      "matricula": "02000059",
+      "data_inicio_aposentadoria": "21052018",
+      "data_termino_aposentadoria": "14062022",
+      "data_revisao_aposentadoria": "",
+      "dias_aposentado": "1486"
+    }
+  ],
+  "lotacoes": [
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "GRE/NUCLEO DE RECURSOS HUMANOS",
+      "inicio_escala": "15041999",
+      "fim_escala": "27092002",
+      "lotacao_codigo": "000000040010"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "GRE/NUCLEO DE RECURSOS HUMANOS",
+      "inicio_escala": "01071999",
+      "fim_escala": "27092002",
+      "lotacao_codigo": "000000040010"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 10-TAGUATINGA",
+      "inicio_escala": "28092002",
+      "fim_escala": "19022004",
+      "lotacao_codigo": "000000090210"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC-WALTER J. DE MOURA//TAG.",
+      "inicio_escala": "20022004",
+      "fim_escala": "25042004",
+      "lotacao_codigo": "000000090601"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 06-TAGUATINGA",
+      "inicio_escala": "26042004",
+      "fim_escala": "30042004",
+      "lotacao_codigo": "000000090206"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "GER.REG.DE ENS.DE TAGUATINGA",
+      "inicio_escala": "26042004",
+      "fim_escala": "14062004",
+      "lotacao_codigo": "000000090000"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 06-TAGUATINGA",
+      "inicio_escala": "01052004",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000090206"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "GRE/NUCL. DE EXPEDIENTE",
+      "inicio_escala": "15062004",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000090004"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 06 DE TAGUATINGA",
+      "inicio_escala": "01072004",
+      "fim_escala": "18072004",
+      "lotacao_codigo": "097032109602"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "NUCLEO DE EXPEDIENTE",
+      "inicio_escala": "01072004",
+      "fim_escala": "21072004",
+      "lotacao_codigo": "097032109001"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 11 DE TAGUATINGA",
+      "inicio_escala": "19072004",
+      "fim_escala": "21072004",
+      "lotacao_codigo": "097032109646"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "NUCLEO DE EXPEDIENTE",
+      "inicio_escala": "22072004",
+      "fim_escala": "21032005",
+      "lotacao_codigo": "097032109001"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "014",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 405 DO RECANTO DAS EMAS",
+      "inicio_escala": "22032005",
+      "fim_escala": "31102005",
+      "lotacao_codigo": "097032114612"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "A DISPOSICAO DO RH",
+      "inicio_escala": "01112005",
+      "fim_escala": "18122005",
+      "lotacao_codigo": "097032109954"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 11 DE TAGUATINGA",
+      "inicio_escala": "19122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032109605"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 11 DE TAGUATINGA",
+      "inicio_escala": "01032006",
+      "fim_escala": "01032006",
+      "lotacao_codigo": "090002900605"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 11 DE TAGUATINGA",
+      "inicio_escala": "02032006",
+      "fim_escala": "20062006",
+      "lotacao_codigo": "090002900605"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "21062006",
+      "fim_escala": "08102006",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "09102006",
+      "fim_escala": "04022007",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 29 DE TAGUATINGA",
+      "inicio_escala": "05022007",
+      "fim_escala": "22072007",
+      "lotacao_codigo": "090002900618"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 24 DE TAGUATINGA",
+      "inicio_escala": "23072007",
+      "fim_escala": "19082007",
+      "lotacao_codigo": "090002900615"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 19 DE TAGUATINGA",
+      "inicio_escala": "20082007",
+      "fim_escala": "10122007",
+      "lotacao_codigo": "090002900612"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "11122007",
+      "fim_escala": "06022008",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "07022008",
+      "fim_escala": "01022009",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "02022009",
+      "fim_escala": "02022010",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "03022010",
+      "fim_escala": "06022011",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "07022011",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002900637"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "14122011",
+      "fim_escala": "05022012",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "06022012",
+      "fim_escala": "01042012",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "02042012",
+      "fim_escala": "10032014",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "11032014",
+      "fim_escala": "04102017",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "05102017",
+      "fim_escala": "20052018",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "21052018",
+      "fim_escala": "19062022",
+      "lotacao_codigo": "990000000950"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "20062022",
+      "fim_escala": "05022023",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "06022023",
+      "fim_escala": "06022024",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "07022024",
+      "fim_escala": "14022024",
+      "lotacao_codigo": "990250000064"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CENTRO DE EDUCACAO INFANTIL 11 DE TAGUATINGA",
+      "inicio_escala": "15022024",
+      "fim_escala": "17032024",
+      "lotacao_codigo": "990250000086"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "ESCOLA CLASSE 13 DE TAGUATINGA",
+      "inicio_escala": "18032024",
+      "fim_escala": "04022025",
+      "lotacao_codigo": "990250000008"
+    },
+    {
+      "matricula": "02000059",
+      "cargo": "PROF",
+      "unidade_administrativa": "009",
+      "lotacao": "CAIC WALTER JOSE DE MOURA",
+      "inicio_escala": "05022025",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990250000064"
+    }
+  ]
+}

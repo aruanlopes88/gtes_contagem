@@ -1,0 +1,387 @@
+{
+  "matricula": "02025329",
+  "criado_em": "2026-12-09T12:43:42.243Z",
+  "atualizado_em": "2026-12-09T12:43:42.243Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02025329",
+    "nome": "MARLI DIAS RIBEIRO",
+    "sexo": "2",
+    "cpf": "78248906191",
+    "data_nascimento": "02011976",
+    "email": "MARLI.COM@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "19022001",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "CENTRO DE ENSINO ESPECIAL 01 DE PLANALTINA"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "02025329",
+      "data_inicio": "29051995",
+      "data_fim": "18022001",
+      "codigo_averbacao": "20",
+      "denominacao": "INCORPORACAO MAGISTERIO - FEDF",
+      "orgao_averbacao": "FEDF",
+      "cidade_origem": "BSB",
+      "uf_origem": "DF",
+      "numero_processo": "8000334401",
+      "numero_dodf": "999",
+      "data_publicacao_dodf": "19022001",
+      "pagina_dodf": "9999"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "DRE/SCP-SECAO COORD.PEDAGOGICA",
+      "inicio_escala": "19022001",
+      "fim_escala": "19022002",
+      "lotacao_codigo": "000000070007"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "ESCOLA CLASSE APRODARMAS",
+      "inicio_escala": "20022002",
+      "fim_escala": "08022004",
+      "lotacao_codigo": "000000071236"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO ARAPOANGA",
+      "inicio_escala": "09022004",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000070309"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL ARAPOANGA",
+      "inicio_escala": "01072004",
+      "fim_escala": "20062005",
+      "lotacao_codigo": "097032107664"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL ARAPOANGA",
+      "inicio_escala": "01072004",
+      "fim_escala": "01082004",
+      "lotacao_codigo": "097032107664"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFAST.REMUNERADO P/ ESTUDOS",
+      "inicio_escala": "02082004",
+      "fim_escala": "31102004",
+      "lotacao_codigo": "000000998105"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "01112004",
+      "fim_escala": "16122004",
+      "lotacao_codigo": "090000000961"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL ARAPOANGA",
+      "inicio_escala": "17122004",
+      "fim_escala": "20062005",
+      "lotacao_codigo": "097032107664"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 05 DE PLANALTINA",
+      "inicio_escala": "21062005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032107659"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 05 DE PLANALTINA",
+      "inicio_escala": "01032006",
+      "fim_escala": "31072006",
+      "lotacao_codigo": "090002700659"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO MEDIO STELLA DOS DOS CHERUBINS",
+      "inicio_escala": "01082006",
+      "fim_escala": "23052007",
+      "lotacao_codigo": "090002700672"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CAIC ASSIS CHATEAUBRIAND",
+      "inicio_escala": "24052007",
+      "fim_escala": "17062007",
+      "lotacao_codigo": "090002700654"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO MEDIO STELLA DOS DOS CHERUBINS",
+      "inicio_escala": "18062007",
+      "fim_escala": "01032010",
+      "lotacao_codigo": "090002700672"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO MEDIO STELLA DOS DOS CHERUBINS",
+      "inicio_escala": "02032010",
+      "fim_escala": "17052011",
+      "lotacao_codigo": "090002700672"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL SAO JOSE",
+      "inicio_escala": "18052011",
+      "fim_escala": "20122011",
+      "lotacao_codigo": "090002700668"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 04 DE PLANALTINA",
+      "inicio_escala": "21122011",
+      "fim_escala": "21122011",
+      "lotacao_codigo": "090002700658"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 04 DE PLANALTINA - COLEGIO CM",
+      "inicio_escala": "22122011",
+      "fim_escala": "01052012",
+      "lotacao_codigo": "990230000043"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 04 DE PLANALTINA - COLEGIO CM",
+      "inicio_escala": "02052012",
+      "fim_escala": "31032015",
+      "lotacao_codigo": "990230000043"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "COORDENACAO REGIONAL DE ENSINO DO PLANO PILOTO/CRUZEIRO",
+      "inicio_escala": "01042015",
+      "fim_escala": "01042015",
+      "lotacao_codigo": "990170000000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL CASEB",
+      "inicio_escala": "02042015",
+      "fim_escala": "01102015",
+      "lotacao_codigo": "990170000067"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE LOGISTICA",
+      "inicio_escala": "02102015",
+      "fim_escala": "31102015",
+      "lotacao_codigo": "990470100000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE DOCUMENTACAO, LOGISTICA E EXPEDIENTE",
+      "inicio_escala": "01112015",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "010502010000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE DOCUMENTACAO, LOGISTICA E EXPEDIENTE",
+      "inicio_escala": "01032016",
+      "fim_escala": "28022018",
+      "lotacao_codigo": "120502010000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "01032018",
+      "fim_escala": "30072018",
+      "lotacao_codigo": "990000000961"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "SERVIDORES AFASTADOS LEGALMENTE",
+      "inicio_escala": "31072018",
+      "fim_escala": "01082018",
+      "lotacao_codigo": "990000000954"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE ACOMP. DO ENSINO FUNDAMENTAL - ANOS FINAISNAIS",
+      "inicio_escala": "02082018",
+      "fim_escala": "04092018",
+      "lotacao_codigo": "150102020000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE ENSINO FUNDAMENTAL",
+      "inicio_escala": "05092018",
+      "fim_escala": "18112018",
+      "lotacao_codigo": "150102000000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE ACOMP. DO ENSINO FUNDAMENTAL - ANOS FINAISNAIS",
+      "inicio_escala": "19112018",
+      "fim_escala": "18022019",
+      "lotacao_codigo": "150102020000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE ENSINO FUNDAMENTAL",
+      "inicio_escala": "19022019",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "150102000000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE ENSINO FUNDAMENTAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "20072020",
+      "lotacao_codigo": "211302000000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE ACOMP DO ENSINO FUNDAMENTAL - ANOS FINAIS",
+      "inicio_escala": "21072020",
+      "fim_escala": "31082020",
+      "lotacao_codigo": "211302020000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GER PES AVAL FORM CONT GEST CAR ASSIST ORIENT EDUC EIXOS TR",
+      "inicio_escala": "01092020",
+      "fim_escala": "17092020",
+      "lotacao_codigo": "211701030000"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "AFASTADOS/LICENCIADOS",
+      "inicio_escala": "18092020",
+      "fim_escala": "31052023",
+      "lotacao_codigo": "990000000961"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO EDUCACIONAL STELLA DOS CHERUBINS GUIMARAES TROIS",
+      "inicio_escala": "02062023",
+      "fim_escala": "06022024",
+      "lotacao_codigo": "990230000069"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE EDUCACAO PROFISSIONAL-ESCOLA TECNICA SAUDE DE PLAN",
+      "inicio_escala": "07022024",
+      "fim_escala": "11092024",
+      "lotacao_codigo": "990230000067"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO ESPECIAL 01 DE PLANALTINA",
+      "inicio_escala": "12092024",
+      "fim_escala": "04022025",
+      "lotacao_codigo": "990230000066"
+    },
+    {
+      "matricula": "02025329",
+      "cargo": "PROF",
+      "unidade_administrativa": "007",
+      "lotacao": "CENTRO DE ENSINO ESPECIAL 01 DE PLANALTINA",
+      "inicio_escala": "05022025",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990230000066"
+    }
+  ]
+}

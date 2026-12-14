@@ -1,0 +1,388 @@
+{
+  "matricula": "00276421",
+  "criado_em": "2026-12-14T11:02:37.636Z",
+  "atualizado_em": "2026-12-14T11:02:37.636Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "ok",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00276421",
+    "nome": "PAULO GILENO RIBEIRO BOSCO",
+    "sexo": "1",
+    "cpf": "57942501191",
+    "data_nascimento": "05031972",
+    "email": "PAULOGILENO10@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "26121995",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "ESCOLA CLASSE 410 DE SAMAMBAIA"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00276421",
+      "data_inicio": "01061995",
+      "data_fim": "25071995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "01091995",
+      "data_fim": "29111995",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "02051995",
+      "data_fim": "31051995",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "07061994",
+      "data_fim": "22121994",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "09031995",
+      "data_fim": "29041995",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "14031993",
+      "data_fim": "22121993",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "15031994",
+      "data_fim": "15051994",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "16051991",
+      "data_fim": "13031993",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "16051994",
+      "data_fim": "06061994",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "23081995",
+      "data_fim": "31081995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "23121993",
+      "data_fim": "14031994",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "23121994",
+      "data_fim": "08031995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "26071995",
+      "data_fim": "22081995",
+      "codigo_averbacao": "104",
+      "denominacao": "CONTRATO TEMPORARIO",
+      "orgao_averbacao": "INSS (FEDF)",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "30041995",
+      "data_fim": "01051995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    },
+    {
+      "matricula": "00276421",
+      "data_inicio": "30111995",
+      "data_fim": "25121995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8201435697",
+      "numero_dodf": "93",
+      "data_publicacao_dodf": "17052002",
+      "pagina_dodf": "29"
+    }
+  ],
+  "exc_averbacoes": [
+    {
+      "matricula": "00276421",
+      "quantidade_dias_excluidos": "4",
+      "data_inicio_averbacao": "14031993",
+      "data_inicio_exclusao": "",
+      "data_fim_exclusao": ""
+    }
+  ],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE410-SAMAMBAIA",
+      "inicio_escala": "28021999",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100209"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032110611"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "31052006",
+      "lotacao_codigo": "090003000611"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01062006",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003000611"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "31032015",
+      "lotacao_codigo": "990260000011"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01042015",
+      "fim_escala": "31072015",
+      "lotacao_codigo": "990260000011"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01082015",
+      "fim_escala": "31122025",
+      "lotacao_codigo": "990260000011"
+    },
+    {
+      "matricula": "00276421",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 410 DE SAMAMBAIA",
+      "inicio_escala": "01012026",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "990260000011"
+    }
+  ],
+  "intervencoes_manuais": [
+    {
+      "exercicio": "Escola Classe 01",
+      "dataIni": "13/06/90",
+      "dataFim": "31/07/90",
+      "isEspecial": true,
+      "dias": 49,
+      "isErro": false
+    },
+    {
+      "exercicio": "Escola Classe 13",
+      "dataIni": "01/08/90",
+      "dataFim": "28/02/91",
+      "isEspecial": true,
+      "dias": 212,
+      "isErro": false
+    },
+    {
+      "exercicio": "Escola Classe 415",
+      "dataIni": "01/03/91",
+      "dataFim": "02/02/92",
+      "isEspecial": true,
+      "dias": 339,
+      "isErro": false
+    },
+    {
+      "exercicio": "Escola Classe 15",
+      "dataIni": "03/02/92",
+      "dataFim": "30/01/95",
+      "isEspecial": true,
+      "dias": 1093,
+      "isErro": false
+    },
+    {
+      "exercicio": "Escola Classe 21",
+      "dataIni": "31/01/95",
+      "dataFim": "15/02/95",
+      "isEspecial": true,
+      "dias": 16,
+      "isErro": false
+    },
+    {
+      "exercicio": "Centro de Ensino Fundamental 05",
+      "dataIni": "16/02/95",
+      "dataFim": "28/02/01",
+      "isEspecial": true,
+      "dias": 2205,
+      "isErro": false
+    },
+    {
+      "exercicio": "Centro Educacional 01",
+      "dataIni": "01/03/01",
+      "dataFim": "14/12/2026",
+      "isEspecial": true,
+      "dias": 9420,
+      "isErro": false
+    }
+  ]
+}

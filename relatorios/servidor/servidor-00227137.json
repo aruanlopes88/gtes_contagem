@@ -1,0 +1,382 @@
+{
+  "matricula": "00227137",
+  "criado_em": "2026-12-08T22:45:16.050Z",
+  "atualizado_em": "2026-12-08T22:49:12.118Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00227137",
+    "nome": "SEBASTIAO FRANCISCO MARQUES",
+    "sexo": "1",
+    "cpf": "22055991191",
+    "data_nascimento": "28021955",
+    "email": "MARQUESSEBASTIAOFRANCISCO@GMAIL.COM",
+    "carga_horaria_principal": "30",
+    "carga_horaria_secundaria": "10",
+    "status": "5 - DESLIGADO MES ANTERIOR",
+    "data_admissao": "10021994",
+    "data_aposentadoria": "19012022",
+    "data_desligamento": "02032023",
+    "dt_ref": "202611",
+    "cargo": "TEC.POL.PUB.G.E. VIGILANCIA",
+    "lotacao_principal_descricao": "APOSENTADOS"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00227137",
+      "data_inicio": "01031985",
+      "data_fim": "25031986",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "01061991",
+      "data_fim": "06061992",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "02121987",
+      "data_fim": "07041988",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "08041988",
+      "data_fim": "10091988",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "14121988",
+      "data_fim": "11051990",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "15011993",
+      "data_fim": "09021994",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "19041979",
+      "data_fim": "30091980",
+      "codigo_averbacao": "30",
+      "denominacao": "EMP.PUBL/SOCIED.ECONOMIA MISTA",
+      "orgao_averbacao": "EMPRESA BRAS. DE CORREIOS E TELEGRAFOS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "22071986",
+      "data_fim": "06101986",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    },
+    {
+      "matricula": "00227137",
+      "data_inicio": "29091990",
+      "data_fim": "29101990",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "BRASILIA",
+      "uf_origem": "DF",
+      "numero_processo": "8001245408",
+      "numero_dodf": "39",
+      "data_publicacao_dodf": "26022009",
+      "pagina_dodf": "16"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "GRE/VIGILANCIA",
+      "inicio_escala": "01072000",
+      "fim_escala": "31082000",
+      "lotacao_codigo": "000000120011"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "GRE/VIGILANCIA",
+      "inicio_escala": "01092000",
+      "fim_escala": "30042001",
+      "lotacao_codigo": "000000120011"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO ENSINO 213 SANTA MARIA",
+      "inicio_escala": "01052001",
+      "fim_escala": "06102002",
+      "lotacao_codigo": "000000120301"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO EDUCACIONAL 404 S.MARIA",
+      "inicio_escala": "07102002",
+      "fim_escala": "26082003",
+      "lotacao_codigo": "000000120402"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "ESCOLA CLASSE 100",
+      "inicio_escala": "27082003",
+      "fim_escala": "11112003",
+      "lotacao_codigo": "000000120208"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "GRE/A DISPOSICAO DA GRE",
+      "inicio_escala": "12112003",
+      "fim_escala": "31032004",
+      "lotacao_codigo": "000000120014"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO ENSINO 416 SANTA MARIA",
+      "inicio_escala": "01042004",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000120304"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 416 DE SANTA MARIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032112618"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 416 DE SANTA MARIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "30112006",
+      "lotacao_codigo": "090003200618"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 416 DE SANTA MARIA",
+      "inicio_escala": "01122006",
+      "fim_escala": "26032009",
+      "lotacao_codigo": "090003200618"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 416 DE SANTA MARIA",
+      "inicio_escala": "27032009",
+      "fim_escala": "05042010",
+      "lotacao_codigo": "090003200618"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "ESCOLA CLASSE 100 DE SANTA MARIA",
+      "inicio_escala": "06042010",
+      "fim_escala": "25062010",
+      "lotacao_codigo": "090003200601"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 418 DE SANTA MARIA",
+      "inicio_escala": "26062010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003200624"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 418 DE SANTA MARIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "01032017",
+      "lotacao_codigo": "990280000019"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE EDUCACAO INFANTIL 203 DE SANTA MARIA",
+      "inicio_escala": "02032017",
+      "fim_escala": "04042018",
+      "lotacao_codigo": "990280000029"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE EDUCACAO INFANTIL 203 DE SANTA MARIA",
+      "inicio_escala": "05042018",
+      "fim_escala": "18012022",
+      "lotacao_codigo": "990280000029"
+    },
+    {
+      "matricula": "00227137",
+      "cargo": "AGENTE09",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "19012022",
+      "fim_escala": "08122026",
+      "lotacao_codigo": "990000000950"
+    }
+  ],
+  "calculos": {
+    "idade": 71,
+    "sexo": "M",
+    "tempoContribuicaoDias": 14580,
+    "dataElegibilidade": "29/12/2021",
+    "tempoContribuicaoAMD": {
+      "anos": 39,
+      "meses": 11,
+      "dias": 1,
+      "texto": "39 anos, 11 meses e 1 dias"
+    },
+    "tempoServPubDias": 11990,
+    "tempoServPubAMD": {
+      "anos": 32,
+      "meses": 9,
+      "dias": 28,
+      "texto": "32 anos, 9 meses e 28 dias"
+    },
+    "tempoMagisterioDias": 0,
+    "tempoMagisterioAMD": {
+      "anos": 0,
+      "meses": 0,
+      "dias": 0,
+      "texto": "0 anos, 0 meses e 0 dias"
+    },
+    "diasGapMag": 0,
+    "tempoCarreiraDias": 11990,
+    "tempoCargoDias": 11990,
+    "regra": {
+      "id": "art3",
+      "nome": "Art. 3º EC 47/05 (Transição - Pontos)",
+      "fundamentacao": "Art.3º, incisos I, II e III, e § único da EC 47/05.",
+      "detalhes": [
+        {
+          "req": "Pontos (95)",
+          "atual": 110,
+          "ok": true
+        },
+        {
+          "req": "Contribuição (35 anos)",
+          "atual": 39,
+          "ok": true
+        },
+        {
+          "req": "Serviço Público (25 anos)",
+          "atual": 32,
+          "ok": true
+        },
+        {
+          "req": "Carreira (15 anos)",
+          "atual": 32,
+          "ok": true
+        },
+        {
+          "req": "Cargo (5 anos)",
+          "atual": 32,
+          "ok": true
+        }
+      ],
+      "elegivel": true,
+      "dataElegibilidade": "29/12/2021"
+    }
+  }
+}

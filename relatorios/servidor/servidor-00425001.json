@@ -1,0 +1,102 @@
+{
+  "matricula": "00425001",
+  "criado_em": "2026-12-14T10:49:14.226Z",
+  "atualizado_em": "2026-12-14T10:49:14.226Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00425001",
+    "nome": "CLAUDIA DE OLIVEIRA LIMA",
+    "sexo": "2",
+    "cpf": "41732030120",
+    "data_nascimento": "25021968",
+    "email": "CLAUDIANEWWOMAN@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "13061990",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "CENTRO EDUCACIONAL 01 DO GUARA"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT.ENSINO 1 G. 05 DO GUARA",
+      "inicio_escala": "22121999",
+      "fim_escala": "28022001",
+      "lotacao_codigo": "000000050305"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT. EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "01032001",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000050901"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032105619"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "01032006",
+      "fim_escala": "31082008",
+      "lotacao_codigo": "090002500619"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "01092008",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002500619"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "14122011",
+      "fim_escala": "22072019",
+      "lotacao_codigo": "990210000021"
+    },
+    {
+      "matricula": "00425001",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "23072019",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "990210000021"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "matricula": "00320277",
+  "criado_em": "2026-12-09T15:44:21.827Z",
+  "atualizado_em": "2026-12-09T15:56:57.463Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00320277",
+    "nome": "VIVIANE MAZZONI SALVADOR",
+    "sexo": "2",
+    "cpf": "81728506115",
+    "data_nascimento": "24021977",
+    "email": "VIVI.MAZONI@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "02041997",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "JARDIM DE INFANCIA 02 DO GAMA"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00320277",
+      "data_inicio": "01041995",
+      "data_fim": "20121996",
+      "codigo_averbacao": "10",
+      "denominacao": "MAGISTERIO PARTICULAR - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8000610808",
+      "numero_dodf": "159",
+      "data_publicacao_dodf": "15082008",
+      "pagina_dodf": "33"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 501-SAMAMBAIA",
+      "inicio_escala": "28021999",
+      "fim_escala": "31102000",
+      "lotacao_codigo": "000000100212"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "GRE/NUC.INT.ESC.COMUNIDAD",
+      "inicio_escala": "01112000",
+      "fim_escala": "05042001",
+      "lotacao_codigo": "000000100002"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "CENT.ENS.FUNDAMENTAL 414/SAM",
+      "inicio_escala": "06042001",
+      "fim_escala": "09072001",
+      "lotacao_codigo": "000000100310"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE410-SAMAMBAIA",
+      "inicio_escala": "10072001",
+      "fim_escala": "12052002",
+      "lotacao_codigo": "000000100209"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 510-SAMAMBAIA",
+      "inicio_escala": "13052002",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100213"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 510 DE SAMAMBAIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "22022005",
+      "lotacao_codigo": "097032110618"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "23022005",
+      "fim_escala": "07122005",
+      "lotacao_codigo": "097032110607"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "08122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032110607"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "05022007",
+      "lotacao_codigo": "090003000607"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "06022007",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003000607"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "31032015",
+      "lotacao_codigo": "990260000007"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "01042015",
+      "fim_escala": "01012017",
+      "lotacao_codigo": "990260000007"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 318 DE SAMAMBAIA",
+      "inicio_escala": "02012017",
+      "fim_escala": "31052019",
+      "lotacao_codigo": "990260000007"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "ESCOLA CLASSE 12 DO GAMA",
+      "inicio_escala": "01062019",
+      "fim_escala": "01022020",
+      "lotacao_codigo": "990200000013"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "COORDENACAO REGIONAL DE ENSINO DO GAMA",
+      "inicio_escala": "02022020",
+      "fim_escala": "02022020",
+      "lotacao_codigo": "990200000000"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "ESCOLA CLASSE 01 DO GAMA",
+      "inicio_escala": "03022020",
+      "fim_escala": "05022023",
+      "lotacao_codigo": "990200000006"
+    },
+    {
+      "matricula": "00320277",
+      "cargo": "PROF",
+      "unidade_administrativa": "004",
+      "lotacao": "JARDIM DE INFANCIA 02 DO GAMA",
+      "inicio_escala": "06022023",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990200000002"
+    }
+  ],
+  "calculos": {
+    "idade": 49,
+    "sexo": "F",
+    "tempoContribuicaoDias": 11474,
+    "dataElegibilidade": "24/02/2024",
+    "tempoContribuicaoAMD": {
+      "anos": 31,
+      "meses": 5,
+      "dias": 0,
+      "texto": "31 anos, 5 meses e 0 dias"
+    },
+    "tempoServPubDias": 10844,
+    "tempoServPubAMD": {
+      "anos": 29,
+      "meses": 8,
+      "dias": 8,
+      "texto": "29 anos, 8 meses e 8 dias"
+    },
+    "tempoMagisterioDias": 11473,
+    "tempoMagisterioAMD": {
+      "anos": 31,
+      "meses": 4,
+      "dias": 30,
+      "texto": "31 anos, 4 meses e 30 dias"
+    },
+    "diasGapMag": 697,
+    "tempoCarreiraDias": 10844,
+    "tempoCargoDias": 10844,
+    "regra": {
+      "id": "art3_mag",
+      "nome": "Art. 3º, III, EC 47/05 c/c Art. 40, § 5º, CF (Magistério)",
+      "fundamentacao": "Art. 3º, III, da EC 47/2005, combinado com o art. 40, § 5º, da CF.",
+      "detalhes": [
+        {
+          "req": "Pontos (75)",
+          "atual": 80,
+          "ok": true
+        },
+        {
+          "req": "Contribuição Magistério (25 anos)",
+          "atual": 31,
+          "ok": true
+        },
+        {
+          "req": "Idade (mín. 44 anos)",
+          "atual": 49,
+          "ok": true
+        },
+        {
+          "req": "Serviço Público (25 anos)",
+          "atual": 29,
+          "ok": true
+        },
+        {
+          "req": "Carreira (15 anos)",
+          "atual": 29,
+          "ok": true
+        },
+        {
+          "req": "Cargo (5 anos)",
+          "atual": 29,
+          "ok": true
+        }
+      ],
+      "elegivel": true,
+      "dataElegibilidade": "24/02/2024"
+    }
+  }
+}

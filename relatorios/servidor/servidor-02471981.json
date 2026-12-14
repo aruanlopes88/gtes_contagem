@@ -1,0 +1,102 @@
+{
+  "matricula": "02471981",
+  "criado_em": "2026-12-09T12:43:58.563Z",
+  "atualizado_em": "2026-12-09T12:43:58.563Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02471981",
+    "nome": "SABRINA AMARAL ILHA GUEDES",
+    "sexo": "2",
+    "cpf": "02889467155",
+    "data_nascimento": "19121993",
+    "email": "SABRIINAMARAL@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "18012021",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "GERENCIA DE TEMPO DE SERVICO"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "011",
+      "lotacao": "SERVIDORES AFASTADOS LEGALMENTE",
+      "inicio_escala": "18012021",
+      "fim_escala": "18012021",
+      "lotacao_codigo": "990003100999"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "011",
+      "lotacao": "CENTRO DE ENSINO MEDIO 01 DO PARANOA",
+      "inicio_escala": "19012021",
+      "fim_escala": "02032021",
+      "lotacao_codigo": "990270000028"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA - COLEGIO CIVICO-MILITAR",
+      "inicio_escala": "03032021",
+      "fim_escala": "15082021",
+      "lotacao_codigo": "990190000081"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "008",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 05 DE SOBRADINHO",
+      "inicio_escala": "16082021",
+      "fim_escala": "05022023",
+      "lotacao_codigo": "990240000035"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "UNIDADE REGIONAL DE EDUCACAO BASICA",
+      "inicio_escala": "06022023",
+      "fim_escala": "11112025",
+      "lotacao_codigo": "990170150000"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "12112025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020100"
+    },
+    {
+      "matricula": "02471981",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE TEMPO DE SERVICO",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "214001020210"
+    }
+  ]
+}

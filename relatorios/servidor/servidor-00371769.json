@@ -1,0 +1,201 @@
+{
+  "matricula": "00371769",
+  "criado_em": "2026-12-08T20:51:59.093Z",
+  "atualizado_em": "2026-12-08T20:51:59.093Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00371769",
+    "nome": "ARI KENNEDY PEREIRA NUNES",
+    "sexo": "1",
+    "cpf": "38855828487",
+    "data_nascimento": "15051964",
+    "email": "ari.kennedy@yahoo.com.br",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "9 - APOSENTADO OU PENSIONISTA",
+    "data_admissao": "25031998",
+    "data_aposentadoria": "04042007",
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "APOSENTADOS"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00371769",
+      "data_inicio": "01021984",
+      "data_fim": "01011987",
+      "codigo_averbacao": "10",
+      "denominacao": "MAGISTERIO PARTICULAR - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8200045999",
+      "numero_dodf": "99",
+      "data_publicacao_dodf": "25051999",
+      "pagina_dodf": "27"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "01091995",
+      "data_fim": "02071997",
+      "codigo_averbacao": "10",
+      "denominacao": "MAGISTERIO PARTICULAR - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8200045999",
+      "numero_dodf": "99",
+      "data_publicacao_dodf": "25051999",
+      "pagina_dodf": "27"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "02011987",
+      "data_fim": "04031990",
+      "codigo_averbacao": "2",
+      "denominacao": "OFICIAL MAGISTERIO",
+      "orgao_averbacao": "PREFEITURA MUNICIPAL",
+      "cidade_origem": "SANTA TEREZINHA",
+      "uf_origem": "PE",
+      "numero_processo": "8201143400",
+      "numero_dodf": "106",
+      "data_publicacao_dodf": "04062003",
+      "pagina_dodf": "19"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "03071997",
+      "data_fim": "24031998",
+      "codigo_averbacao": "20",
+      "denominacao": "INCORPORACAO MAGISTERIO - FEDF",
+      "orgao_averbacao": "FEDF",
+      "cidade_origem": "BSB",
+      "uf_origem": "DF",
+      "numero_processo": "8200623698",
+      "numero_dodf": "999",
+      "data_publicacao_dodf": "25031998",
+      "pagina_dodf": "9999"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "05031990",
+      "data_fim": "14031994",
+      "codigo_averbacao": "2",
+      "denominacao": "OFICIAL MAGISTERIO",
+      "orgao_averbacao": "SEC. DA EDUCACAO",
+      "cidade_origem": "S. JOSE DO EGITO",
+      "uf_origem": "PE",
+      "numero_processo": "8201723398",
+      "numero_dodf": "200",
+      "data_publicacao_dodf": "21101998",
+      "pagina_dodf": "25"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "15031994",
+      "data_fim": "22031994",
+      "codigo_averbacao": "10",
+      "denominacao": "MAGISTERIO PARTICULAR - INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8200045999",
+      "numero_dodf": "99",
+      "data_publicacao_dodf": "25051999",
+      "pagina_dodf": "27"
+    },
+    {
+      "matricula": "00371769",
+      "data_inicio": "23031994",
+      "data_fim": "25071995",
+      "codigo_averbacao": "11",
+      "denominacao": "PARTICULAR NAO MAGISTERIO INSS",
+      "orgao_averbacao": "INSS",
+      "cidade_origem": "TAGUATINGA",
+      "uf_origem": "DF",
+      "numero_processo": "8200045999",
+      "numero_dodf": "99",
+      "data_publicacao_dodf": "25051999",
+      "pagina_dodf": "27"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412-SAMAMBAIA",
+      "inicio_escala": "22021999",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100223"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412-SAMAMBAIA",
+      "inicio_escala": "07061999",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000100223"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412 DE SAMAMBAIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "07122005",
+      "lotacao_codigo": "097032110612"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412 DE SAMAMBAIA",
+      "inicio_escala": "08122005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032110612"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "010",
+      "lotacao": "ESCOLA CLASSE 412 DE SAMAMBAIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "03042007",
+      "lotacao_codigo": "090003000612"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "APOSENTADOS",
+      "inicio_escala": "04042007",
+      "fim_escala": "29022016",
+      "lotacao_codigo": "090000000950"
+    },
+    {
+      "matricula": "00371769",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "01032016",
+      "fim_escala": "08122026",
+      "lotacao_codigo": "990000000950"
+    }
+  ]
+}

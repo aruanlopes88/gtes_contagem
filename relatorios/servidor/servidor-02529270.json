@@ -1,0 +1,84 @@
+{
+  "matricula": "02529270",
+  "criado_em": "2026-12-09T12:44:07.587Z",
+  "atualizado_em": "2026-12-09T12:44:07.587Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "02529270",
+    "nome": "ELISA NASCIMENTO DE CARVALHO",
+    "sexo": "2",
+    "cpf": "69830436187",
+    "data_nascimento": "28071978",
+    "email": "EBISOU@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "5 - DESLIGADO MES ANTERIOR",
+    "data_admissao": "03042023",
+    "data_aposentadoria": null,
+    "data_desligamento": "05102026",
+    "dt_ref": "202611",
+    "cargo": "ANA.POL.PUB.G.E. AP ADMINIST",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "02529270",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "SERVIDORES AFASTADOS LEGALMENTE",
+      "inicio_escala": "03042023",
+      "fim_escala": "03042023",
+      "lotacao_codigo": "990000000954"
+    },
+    {
+      "matricula": "02529270",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "04042023",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "02529270",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "02529270",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "02529270",
+      "cargo": "TECNICO09",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

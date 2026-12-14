@@ -1,0 +1,138 @@
+{
+  "matricula": "00332267",
+  "criado_em": "2026-12-09T12:43:07.833Z",
+  "atualizado_em": "2026-12-09T12:43:07.833Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00332267",
+    "nome": "ANA ADELIA ROTTA",
+    "sexo": "2",
+    "cpf": "46182713100",
+    "data_nascimento": "29121968",
+    "email": "anarotta_02@hotmail.com",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "9 - APOSENTADO OU PENSIONISTA",
+    "data_admissao": "06051997",
+    "data_aposentadoria": "08062018",
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "APOSENTADOS"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 06 DE CEILANDIA",
+      "inicio_escala": "01071998",
+      "fim_escala": "19022002",
+      "lotacao_codigo": "000000030206"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 06 DE CEILANDIA",
+      "inicio_escala": "07022000",
+      "fim_escala": "19022002",
+      "lotacao_codigo": "000000030206"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT. EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "20022002",
+      "fim_escala": "20022002",
+      "lotacao_codigo": "000000050901"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT. EDUCACIONAL 01 DO GUARA",
+      "inicio_escala": "21022002",
+      "fim_escala": "30042002",
+      "lotacao_codigo": "000000050901"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT. EDUCACIONAL 02 DO GUARA",
+      "inicio_escala": "01052002",
+      "fim_escala": "04082003",
+      "lotacao_codigo": "000000050902"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENT. EDUCACIONAL 02 DO GUARA",
+      "inicio_escala": "05082003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000050902"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 02 DO GUARA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032105620"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 02 DO GUARA",
+      "inicio_escala": "01032006",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002500620"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 02 DO GUARA",
+      "inicio_escala": "14122011",
+      "fim_escala": "14032016",
+      "lotacao_codigo": "990210000022"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "005",
+      "lotacao": "CENTRO EDUCACIONAL 03 DO GUARA",
+      "inicio_escala": "15032016",
+      "fim_escala": "07062018",
+      "lotacao_codigo": "990210000023"
+    },
+    {
+      "matricula": "00332267",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "TESTE",
+      "inicio_escala": "08062018",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990000000950"
+    }
+  ]
+}

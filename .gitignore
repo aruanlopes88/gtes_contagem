@@ -6,15 +6,16 @@ chrome-win/
 diversos para ver/
 
 # Relatórios locais - não enviar ao GitHub
-/relatorios/afastamentos/
-/relatorios/cadastro/
-/relatorios/descricao_lotacoes/
-/relatorios/exclui_averbacoes/
-/relatorios/inclui_averbacoes/
-/relatorios/lotacoes/
-/relatorios/reversao_aposentadoria/
-/relatorios/servidor/
+# /relatorios/afastamentos/
+# /relatorios/cadastro/
+# /relatorios/descricao_lotacoes/
+# /relatorios/exclui_averbacoes/
+# /relatorios/inclui_averbacoes/
+# /relatorios/lotacoes/
+# /relatorios/reversao_aposentadoria/
+# /relatorios/servidor/
 
 # Outros
 .env
 *.log
+.git_backup/

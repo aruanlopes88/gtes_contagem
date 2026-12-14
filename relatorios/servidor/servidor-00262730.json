@@ -1,0 +1,57 @@
+{
+  "matricula": "00262730",
+  "criado_em": "2026-12-14T11:02:24.759Z",
+  "atualizado_em": "2026-12-14T11:02:24.759Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00262730",
+    "nome": "MARLI DIAS RIBEIRO",
+    "sexo": "2",
+    "cpf": "78248906191",
+    "data_nascimento": "02011976",
+    "email": "MARLI.COM@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "5 - DESLIGADO MES ANTERIOR",
+    "data_admissao": "29051995",
+    "data_aposentadoria": null,
+    "data_desligamento": "19022001",
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR NIVEL 1 40 HORAS",
+    "lotacao_principal_descricao": "DRE/SCP-SECAO COORD.PEDAGOGICA"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00262730",
+      "cargo": "MG1Q",
+      "unidade_administrativa": "007",
+      "lotacao": "DRE/SCP-SECAO COORD.PEDAGOGICA",
+      "inicio_escala": "28021999",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "000000070007"
+    },
+    {
+      "matricula": "00262730",
+      "cargo": "MG1Q",
+      "unidade_administrativa": "007",
+      "lotacao": "DRE/SCP-SECAO COORD.PEDAGOGICA",
+      "inicio_escala": "15121999",
+      "fim_escala": "14122026",
+      "lotacao_codigo": "000000070007"
+    }
+  ]
+}

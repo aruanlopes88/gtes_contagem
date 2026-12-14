@@ -1,0 +1,225 @@
+{
+  "matricula": "00389811",
+  "criado_em": "2026-12-09T12:43:19.738Z",
+  "atualizado_em": "2026-12-09T12:43:19.738Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "ok",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00389811",
+    "nome": "KENIA JOSE DA ROCHA",
+    "sexo": "2",
+    "cpf": "02607105633",
+    "data_nascimento": "05011974",
+    "email": "KENIAATHAM@GMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "22031999",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "GERENCIA DE CADASTRO FUNCIONAL"
+  },
+  "inc_averbacoes": [
+    {
+      "matricula": "00389811",
+      "data_inicio": "11041997",
+      "data_fim": "21031999",
+      "codigo_averbacao": "20",
+      "denominacao": "INCORPORACAO MAGISTERIO - FEDF",
+      "orgao_averbacao": "FEDF",
+      "cidade_origem": "BSB",
+      "uf_origem": "DF",
+      "numero_processo": "8200436599",
+      "numero_dodf": "999",
+      "data_publicacao_dodf": "22031999",
+      "pagina_dodf": "9999"
+    }
+  ],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO EDUCACIONAL 417 Sta Ma",
+      "inicio_escala": "25031999",
+      "fim_escala": "14032001",
+      "lotacao_codigo": "000000120401"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO EDUCACIONAL 417 Sta Ma",
+      "inicio_escala": "01041999",
+      "fim_escala": "14032001",
+      "lotacao_codigo": "000000120401"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO EDUCACIONAL 417 Sta Ma",
+      "inicio_escala": "15032001",
+      "fim_escala": "31052003",
+      "lotacao_codigo": "000000120901"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO EDUCACIONAL 417 Sta Ma",
+      "inicio_escala": "01062003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000120401"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO MEDIO 417 DE SANTA MARIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032112621"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO MEDIO 417 DE SANTA MARIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "31032008",
+      "lotacao_codigo": "090003200621"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 308 DE SANTA MARIA",
+      "inicio_escala": "01042008",
+      "fim_escala": "01042008",
+      "lotacao_codigo": "090003200616"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 308 DE SANTA MARIA",
+      "inicio_escala": "01042008",
+      "fim_escala": "26032009",
+      "lotacao_codigo": "090003200616"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 308 DE SANTA MARIA",
+      "inicio_escala": "10032009",
+      "fim_escala": "26032009",
+      "lotacao_codigo": "090003200616"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 308 DE SANTA MARIA",
+      "inicio_escala": "27032009",
+      "fim_escala": "02022010",
+      "lotacao_codigo": "090003200616"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 316 DE SANTA MARIA",
+      "inicio_escala": "03022010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090003200626"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "012",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 316 DE SANTA MARIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "31052017",
+      "lotacao_codigo": "990280000020"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL DE PESSOAL",
+      "inicio_escala": "01062017",
+      "fim_escala": "14042019",
+      "lotacao_codigo": "180202000000"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "DIRETORIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "15042019",
+      "fim_escala": "12052021",
+      "lotacao_codigo": "211803000000"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "NUCLEO DE CADASTRO FUNCIONAL",
+      "inicio_escala": "13052021",
+      "fim_escala": "07112022",
+      "lotacao_codigo": "211803010100"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "08112022",
+      "fim_escala": "31012025",
+      "lotacao_codigo": "211803040000"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "01022025",
+      "fim_escala": "01062025",
+      "lotacao_codigo": "211813020300"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "02062025",
+      "fim_escala": "21092026",
+      "lotacao_codigo": "211815020300"
+    },
+    {
+      "matricula": "00389811",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "GERENCIA DE CADASTRO FUNCIONAL",
+      "inicio_escala": "22092026",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "214001020230"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "matricula": "00240168",
+  "criado_em": "2026-12-09T15:20:03.126Z",
+  "atualizado_em": "2026-12-09T15:20:03.126Z",
+  "status_robos": {
+    "robo1": "ok",
+    "robo2": "vazio",
+    "robo3": "vazio",
+    "robo4": "vazio",
+    "robo5": "vazio",
+    "robo6": "ok"
+  },
+  "completo": true,
+  "mensagens": {},
+  "cadastro": {
+    "orgao": "652",
+    "matricula": "00240168",
+    "nome": "RITA DE CASSIA MENEZES",
+    "sexo": "2",
+    "cpf": "77930037134",
+    "data_nascimento": "25111975",
+    "email": "RTMENEZES2004@HOTMAIL.COM",
+    "carga_horaria_principal": "20",
+    "carga_horaria_secundaria": "20",
+    "status": "2 - NORMAL",
+    "data_admissao": "25051994",
+    "data_aposentadoria": null,
+    "data_desligamento": null,
+    "dt_ref": "202611",
+    "cargo": "PROFESSOR DE EDUC. BASICA",
+    "lotacao_principal_descricao": "CENTRO EDUCACIONAL 01 DE BRASILIA"
+  },
+  "inc_averbacoes": [],
+  "exc_averbacoes": [],
+  "afastamentos": [],
+  "reversao_aposentadoria": [],
+  "lotacoes": [
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "099",
+      "lotacao": "PESS.EM BOLSA DE ESTUDO C/ONUS",
+      "inicio_escala": "01071998",
+      "fim_escala": "24072000",
+      "lotacao_codigo": "000000000803"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 21 DE CEILANDIA",
+      "inicio_escala": "07022000",
+      "fim_escala": "04072000",
+      "lotacao_codigo": "000000030221"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "GER.REG.DE ENS.CEILANDIA",
+      "inicio_escala": "05072000",
+      "fim_escala": "25072000",
+      "lotacao_codigo": "000000030000"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 29 DE CEILANDIA",
+      "inicio_escala": "25072000",
+      "fim_escala": "28022001",
+      "lotacao_codigo": "000000030229"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 29 DE CEILANDIA",
+      "inicio_escala": "26072000",
+      "fim_escala": "28022001",
+      "lotacao_codigo": "000000030229"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO ENSINO MA.ROSARIO G.S.",
+      "inicio_escala": "01032001",
+      "fim_escala": "08032001",
+      "lotacao_codigo": "000000030322"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO ENSINO 1 G 19 DE CEIL.",
+      "inicio_escala": "09032001",
+      "fim_escala": "24022002",
+      "lotacao_codigo": "000000030319"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO ENSINO 1 G 17 DE CEIL.",
+      "inicio_escala": "25022002",
+      "fim_escala": "12092002",
+      "lotacao_codigo": "000000030317"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 47 DE CEILANDIA",
+      "inicio_escala": "25022002",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000030247"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 34 DE CEILANDIA",
+      "inicio_escala": "13092002",
+      "fim_escala": "16022003",
+      "lotacao_codigo": "000000030234"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEIL",
+      "inicio_escala": "18022003",
+      "fim_escala": "30062004",
+      "lotacao_codigo": "000000030901"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "ESCOLA CLASSE 47 DE CEILANDIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "09022005",
+      "lotacao_codigo": "097032103638"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA",
+      "inicio_escala": "01072004",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032103683"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 11 DE CEILANDIA",
+      "inicio_escala": "10022005",
+      "fim_escala": "28022006",
+      "lotacao_codigo": "097032103658"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 11 DE CEILANDIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "02032006",
+      "lotacao_codigo": "090002300658"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA",
+      "inicio_escala": "01032006",
+      "fim_escala": "01032006",
+      "lotacao_codigo": "090002300683"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA",
+      "inicio_escala": "02032006",
+      "fim_escala": "03062007",
+      "lotacao_codigo": "090002300683"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 16 DE CEILANDIA",
+      "inicio_escala": "03032006",
+      "fim_escala": "03032006",
+      "lotacao_codigo": "090002300663"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 17 DE CEILANDIA",
+      "inicio_escala": "04032006",
+      "fim_escala": "04022007",
+      "lotacao_codigo": "090002300664"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA",
+      "inicio_escala": "05022007",
+      "fim_escala": "14052007",
+      "lotacao_codigo": "090002300683"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 24 DE CEILANDIA",
+      "inicio_escala": "15052007",
+      "fim_escala": "27072008",
+      "lotacao_codigo": "090002300670"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA",
+      "inicio_escala": "04062007",
+      "fim_escala": "08022008",
+      "lotacao_codigo": "090002300679"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 24 DE CEILANDIA",
+      "inicio_escala": "09022008",
+      "fim_escala": "27072008",
+      "lotacao_codigo": "090002300670"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO MEDIO 12 DE CEILANDIA",
+      "inicio_escala": "28072008",
+      "fim_escala": "28022009",
+      "lotacao_codigo": "090002300688"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 25 DE CEILANDIA",
+      "inicio_escala": "01032009",
+      "fim_escala": "01022010",
+      "lotacao_codigo": "090002300687"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 25 DE CEILANDIA",
+      "inicio_escala": "02022010",
+      "fim_escala": "13122011",
+      "lotacao_codigo": "090002300687"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO DE ENSINO FUNDAMENTAL 25 DE CEILANDIA",
+      "inicio_escala": "14122011",
+      "fim_escala": "22022016",
+      "lotacao_codigo": "990190000069"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "003",
+      "lotacao": "CENTRO EDUCACIONAL 07 DE CEILANDIA - COLEGIO CIVICO-MILITAR",
+      "inicio_escala": "23022016",
+      "fim_escala": "03022018",
+      "lotacao_codigo": "990190000081"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "COORDENACAO REGIONAL DE ENSINO DO PLANO PILOTO/CRUZEIRO",
+      "inicio_escala": "04022018",
+      "fim_escala": "04022018",
+      "lotacao_codigo": "990170000000"
+    },
+    {
+      "matricula": "00240168",
+      "cargo": "PROF",
+      "unidade_administrativa": "001",
+      "lotacao": "CENTRO EDUCACIONAL 01 DE BRASILIA",
+      "inicio_escala": "05022018",
+      "fim_escala": "09122026",
+      "lotacao_codigo": "990170000117"
+    }
+  ]
+}
