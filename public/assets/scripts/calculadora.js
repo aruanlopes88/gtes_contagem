@@ -12,11 +12,29 @@ function parseDate(s) {
     const str = String(s).trim();
     if (str === '99999999' || str === '99/99/9999') return new Date();
 
+    // Tenta DD/MM/AAAA
     let m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(str);
     if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
 
+    // Tenta DD/MM/AA
+    m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(str);
+    if (m) {
+        let ano = Number(m[3]);
+        ano = ano > 50 ? ano + 1900 : ano + 2000;
+        return new Date(ano, Number(m[2]) - 1, Number(m[1]));
+    }
+
+    // Tenta DDMMAAAA
     m = /^(\d{2})(\d{2})(\d{4})$/.exec(str);
     if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+
+    // Tenta DDMMAA
+    m = /^(\d{2})(\d{2})(\d{2})$/.exec(str);
+    if (m) {
+        let ano = Number(m[3]);
+        ano = ano > 50 ? ano + 1900 : ano + 2000;
+        return new Date(ano, Number(m[2]) - 1, Number(m[1]));
+    }
 
     return null;
 }
@@ -118,7 +136,7 @@ function calcularTempos(dadosFicha, checkboxes) {
     // =========================================================================
     const CODIGOS_PUBLICOS = [20, 27, 106, 1, 2, 5, 104, 52, 55, 3, 4, 6, 7, 8, 12, 13, 18, 19, 21, 22, 23, 30, 54, 56, 58, 203, 105, 107, 997];
     let averbacoesPublicas = [];
-    
+
     if (isProfessor && dataAdm) {
         incs.forEach((l, i) => {
             if (checkboxes[`inc-${i}-averbado`]) {
@@ -190,6 +208,8 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // 3.1 Cálculo do Gap para professores (Admissão Efetiva até a 1ª Lotação)
     let diasGapMag = 0;
+    let diasGapOriginal = 0; // <--- ADICIONE ESTA
+    let diasIntervencaoNaoEspecial = 0; // <--- ADICIONE ESTA
     const intervalosGapMag = [];
 
     if (isProfessor && dataAdmissaoEfetiva && lots.length > 0) {
@@ -208,8 +228,115 @@ function calcularTempos(dadosFicha, checkboxes) {
             if (dataAdmissaoEfetiva <= fimGap) {
                 intervalosGapMag.push({ inicio: dataAdmissaoEfetiva, fim: fimGap });
                 diasGapMag = diffDias(dataAdmissaoEfetiva, fimGap);
+                diasGapOriginal = diasGapMag
+                // INÍCIO DA REGRA DE INTERVENÇÃO MANUAL (DEDUÇÃO NO GAP)
+                if (dadosFicha.intervencoes_manuais && dadosFicha.intervencoes_manuais.length > 0) {
+                    const naoEspeciais = dadosFicha.intervencoes_manuais.filter(i => !i.isEspecial);
+                    const especiais = dadosFicha.intervencoes_manuais.filter(i => i.isEspecial);
+
+                    // Monta intervalos dos especiais (zonas de exclusão)
+                    const intervalosEsp = [];
+                    especiais.forEach(item => {
+                        const ini = parseDate(item.dataIni);
+                        const fim = parseDate(item.dataFim);
+                        if (ini && fim) intervalosEsp.push({ inicio: ini, fim });
+                    });
+
+                    // Para cada não especial, remove a sobreposição com os especiais
+                    const naoEspEfetivos = [];
+                    naoEspeciais.forEach(item => {
+                        const ini = parseDate(item.dataIni);
+                        const fim = parseDate(item.dataFim);
+                        if (!ini || !fim) return;
+
+                        let restantes = [{ inicio: ini, fim }];
+                        intervalosEsp.forEach(esp => {
+                            const novos = [];
+                            restantes.forEach(seg => {
+                                if (seg.fim < esp.inicio || seg.inicio > esp.fim) {
+                                    novos.push(seg);
+                                    return;
+                                }
+                                if (seg.inicio < esp.inicio) {
+                                    const fimAntes = new Date(esp.inicio);
+                                    fimAntes.setDate(fimAntes.getDate() - 1);
+                                    novos.push({ inicio: seg.inicio, fim: fimAntes });
+                                }
+                                if (seg.fim > esp.fim) {
+                                    const iniDepois = new Date(esp.fim);
+                                    iniDepois.setDate(iniDepois.getDate() + 1);
+                                    novos.push({ inicio: iniDepois, fim: seg.fim });
+                                }
+                            });
+                            restantes = novos;
+                        });
+                        restantes.forEach(seg => naoEspEfetivos.push(seg));
+                    });
+
+                    // Unir os não especiais efetivos (evita dupla contagem)
+                    const naoEspUnidos = unirIntervalos(naoEspEfetivos);
+
+                    // Intersectar com o gap e somar
+                    let diasDeduzidos = 0;
+                    naoEspUnidos.forEach(seg => {
+                        const iniSobreposto = new Date(Math.max(dataAdmissaoEfetiva.getTime(), seg.inicio.getTime()));
+                        const fimSobreposto = new Date(Math.min(fimGap.getTime(), seg.fim.getTime()));
+                        if (iniSobreposto <= fimSobreposto) {
+                            diasDeduzidos += diffDias(iniSobreposto, fimSobreposto);
+                        }
+                    });
+
+                    if (diasDeduzidos > 0) {
+                        diasIntervencaoNaoEspecial = diasDeduzidos;
+
+                        // Recalcula o gap removendo as deduções (pode dividir em múltiplos segmentos)
+                        let gapRestante = [{ inicio: dataAdmissaoEfetiva, fim: fimGap }];
+                        naoEspUnidos.forEach(ded => {
+                            const novos = [];
+                            gapRestante.forEach(seg => {
+                                const iniDed = new Date(Math.max(seg.inicio.getTime(), ded.inicio.getTime()));
+                                const fimDed = new Date(Math.min(seg.fim.getTime(), ded.fim.getTime()));
+                                if (iniDed > fimDed) {
+                                    novos.push(seg);
+                                    return;
+                                }
+                                if (seg.inicio < iniDed) {
+                                    const fimAntes = new Date(iniDed);
+                                    fimAntes.setDate(fimAntes.getDate() - 1);
+                                    novos.push({ inicio: seg.inicio, fim: fimAntes });
+                                }
+                                if (seg.fim > fimDed) {
+                                    const iniDepois = new Date(fimDed);
+                                    iniDepois.setDate(iniDepois.getDate() + 1);
+                                    novos.push({ inicio: iniDepois, fim: seg.fim });
+                                }
+                            });
+                            gapRestante = novos;
+                        });
+
+                        intervalosGapMag.length = 0;
+                        gapRestante.forEach(seg => intervalosGapMag.push(seg));
+                        diasGapMag = 0;
+                        gapRestante.forEach(seg => {
+                            diasGapMag += diffDias(seg.inicio, seg.fim);
+                        });
+                    }
+                }
+                // FIM DA REGRA DE INTERVENÇÃO MANUAL
             }
         }
+    }
+
+    // 3.2 LICENÇAS MÉDICAS (Art. 134) - dedução no tempo de magistério
+    const intervalosLicencasMedicas = [];
+    if (isProfessor && dadosFicha.licencas_medicas_manuais && dadosFicha.licencas_medicas_manuais.length > 0) {
+        dadosFicha.licencas_medicas_manuais.forEach(item => {
+            if (item.isEspecial) {
+                const ini = parseDate(item.dataIni);
+                const fim = parseDate(item.dataFim);
+                if (ini && fim) intervalosLicencasMedicas.push({ inicio: ini, fim });
+            }
+        });
     }
 
     // 4. EXCLUSÕES
@@ -256,9 +383,18 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // Deduções aplicáveis ao magistério: exclusões + afastamentos + reversões (unificadas)
     // (unir primeiro para não deduzir duas vezes caso haja sobreposição)
-    const intervalosDeducaoMag = unirIntervalos([...intervalosExc, ...intervalosAfa, ...intervalosRev]);
+    // Deduções aplicáveis ao magistério SEM licenças médicas (base para o cálculo da dedução efetiva)
+    const intervalosDeducaoMagSemLic = unirIntervalos([...intervalosExc, ...intervalosAfa, ...intervalosRev]);
+    const intersecoesSemLic = intersectarIntervalos(intervalosMagUnificados, intervalosDeducaoMagSemLic);
+    const totalMagExcSemLic = somarIntervalos(intersecoesSemLic);
+
+    // Deduções aplicáveis ao magistério COM licenças médicas (Art. 134)
+    const intervalosDeducaoMag = unirIntervalos([...intervalosExc, ...intervalosAfa, ...intervalosRev, ...intervalosLicencasMedicas]);
     const intersecoesMag = intersectarIntervalos(intervalosMagUnificados, intervalosDeducaoMag);
     const totalMagExc = somarIntervalos(intersecoesMag);
+
+    // Dedução efetiva causada pelas licenças médicas (evita dupla contagem com exclusões/afastamentos)
+    const diasLicencasDeduzidos = Math.max(0, totalMagExc - totalMagExcSemLic);
 
     // Exclusões sem datas que incidem sobre averbações marcadas como magistério
     let diasExcSemDatasMag = 0;
@@ -303,7 +439,7 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // 8. ENQUADRAMENTO NA FUNDAMENTAÇÃO LEGAL
     let candidatas = [];
-        const anoAdm = dataAdmissaoEfetiva ? dataAdmissaoEfetiva.getFullYear() : 9999;
+    const anoAdm = dataAdmissaoEfetiva ? dataAdmissaoEfetiva.getFullYear() : 9999;
 
     // --- ADICIONADO: Variáveis necessárias para o cálculo futuro ---
     const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
@@ -583,6 +719,9 @@ function calcularTempos(dadosFicha, checkboxes) {
         tempoMagisterioDias,
         tempoMagisterioAMD: diasParaAMD(tempoMagisterioDias),
         diasGapMag,
+        diasGapOriginal,
+        diasIntervencaoNaoEspecial,
+        diasLicencasDeduzidos,
         tempoCarreiraDias,
         tempoCargoDias,
         regra: regraFinal
