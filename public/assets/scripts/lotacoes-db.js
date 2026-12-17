@@ -79,7 +79,7 @@ window.LOTACOES_KEYWORDS = {
 
         // Centros de Ensino / Educação (variações com erros de digitação do banco)
         'CENTRO DE ENSINO', 'CENTRO EDUCACIONAL', 'CENTRO DE EDUCACAO',
-        'CENT ENS', 'CENTR ENS', 'CENT EDUC', 'CENT ED',
+        'CENT ENS', 'CENTR ENS', 'CENT EDUC', 'CENT ED', 'CENTRO EDUC.',
         'C. ENS', 'C. EDUC', 'C. ED.', 'C.E. FUND',
 
         // Educação Infantil e Creches
