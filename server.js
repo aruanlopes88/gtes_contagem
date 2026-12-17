@@ -373,10 +373,16 @@ app.post('/executar-robo', async (req, res) => {
 });
 
 // Rota para salvar os dados da intervenção manual
-// Rota para salvar os dados da intervenção manual
 app.post('/api/salvar-intervencao', (req, res) => {
-  const { matricula, intervencoes, tipo } = req.body;
-  if (!matricula || !intervencoes) {
+  const { matricula, intervencoes, tipo, faltas_relatorio, faltas_manuais } = req.body;
+  if (!matricula) {
+    return res.status(400).json({ erro: 'Matrícula não informada.' });
+  }
+  if (tipo === 'falta') {
+    if (faltas_relatorio === undefined && faltas_manuais === undefined) {
+      return res.status(400).json({ erro: 'Dados de faltas não informados.' });
+    }
+  } else if (!intervencoes) {
     return res.status(400).json({ erro: 'Dados incompletos.' });
   }
 
@@ -392,6 +398,11 @@ app.post('/api/salvar-intervencao', (req, res) => {
 
     if (tipo === 'licenca_medica') {
       json.licencas_medicas_manuais = intervencoes;
+    } else if (tipo === 'falta_manual') {
+      json.faltas_manuais = intervencoes;
+    } else if (tipo === 'falta') {
+      json.faltas_relatorio = faltas_relatorio || [];
+      json.faltas_manuais = faltas_manuais || [];
     } else {
       json.intervencoes_manuais = intervencoes;
     }

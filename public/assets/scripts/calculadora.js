@@ -116,6 +116,97 @@ function calcularIdade(dataNasc, ref) {
     return idade;
 }
 
+// ===== FUNÇÕES DE REQUISITOS (FONTE ÚNICA DE VERDADE) =====
+// Cada função recebe { sexo, idade, contribDias, spDias, carreiraDias, cargoDias, magDias }
+// e devolve a lista de requisitos { req, atual, ok } para uma data de referência.
+// Usadas TANTO na avaliação da tela QUANTO em isElegivelEm (previsão).
+
+function requisitosArt3({ sexo, idade, contribDias, spDias, carreiraDias, cargoDias }) {
+    const minPts = sexo === 'F' ? 85 : 95;
+    const minContrib = sexo === 'F' ? 30 : 35;
+    const pontos = idade + Math.floor(contribDias / 365);
+    return [
+        { req: `Pontos (${minPts})`, atual: pontos, ok: pontos >= minPts },
+        { req: `Contribuição (${minContrib} anos)`, atual: Math.floor(contribDias / 365), ok: contribDias >= minContrib * 365 },
+        { req: 'Serviço Público (25 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 25 * 365 },
+        { req: 'Carreira (15 anos)', atual: Math.floor(carreiraDias / 365), ok: carreiraDias >= 15 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosArt3Mag({ sexo, idade, magDias, spDias, carreiraDias, cargoDias }) {
+    const minContribMag = sexo === 'F' ? 25 : 30;
+    const anosMag = Math.floor(magDias / 365);
+    const reducaoIdade = Math.max(0, anosMag - minContribMag);
+    const idadeMinimaMag = (sexo === 'F' ? 50 : 55) - reducaoIdade;
+    const minPts = sexo === 'F' ? 75 : 85;
+    const pontosMag = idade + anosMag;
+    return [
+        { req: `Pontos (${minPts})`, atual: pontosMag, ok: pontosMag >= minPts },
+        { req: `Contribuição Magistério (${minContribMag} anos)`, atual: anosMag, ok: anosMag >= minContribMag },
+        { req: `Idade (mín. ${idadeMinimaMag} anos)`, atual: idade, ok: idade >= idadeMinimaMag },
+        { req: 'Serviço Público (25 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 25 * 365 },
+        { req: 'Carreira (15 anos)', atual: Math.floor(carreiraDias / 365), ok: carreiraDias >= 15 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosArt6({ sexo, idade, contribDias, spDias, carreiraDias, cargoDias }) {
+    const minIdade = sexo === 'F' ? 55 : 60;
+    const minContrib = sexo === 'F' ? 30 : 35;
+    return [
+        { req: `Idade (${minIdade} anos)`, atual: idade, ok: idade >= minIdade },
+        { req: `Contribuição (${minContrib} anos)`, atual: Math.floor(contribDias / 365), ok: contribDias >= minContrib * 365 },
+        { req: 'Serviço Público (20 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 20 * 365 },
+        { req: 'Carreira (10 anos)', atual: Math.floor(carreiraDias / 365), ok: carreiraDias >= 10 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosArt6Mag({ sexo, idade, magDias, spDias, carreiraDias, cargoDias }) {
+    const minIdade = sexo === 'F' ? 50 : 55;
+    const minMag = sexo === 'F' ? 25 : 30;
+    return [
+        { req: `Idade (${minIdade} anos)`, atual: idade, ok: idade >= minIdade },
+        { req: `Magistério (${minMag} anos)`, atual: Math.floor(magDias / 365), ok: magDias >= minMag * 365 },
+        { req: 'Serviço Público (20 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 20 * 365 },
+        { req: 'Carreira (10 anos)', atual: Math.floor(carreiraDias / 365), ok: carreiraDias >= 10 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosGeral({ sexo, idade, contribDias, spDias, cargoDias }) {
+    const minIdade = sexo === 'F' ? 55 : 60;
+    const minContrib = sexo === 'F' ? 30 : 35;
+    return [
+        { req: `Idade (${minIdade})`, atual: idade, ok: idade >= minIdade },
+        { req: `Contribuição (${minContrib} anos)`, atual: Math.floor(contribDias / 365), ok: contribDias >= minContrib * 365 },
+        { req: 'Serviço Público (10 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 10 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosGeralIdade({ sexo, idade, spDias, cargoDias }) {
+    const minIdade = sexo === 'F' ? 60 : 65;
+    return [
+        { req: `Idade (${minIdade})`, atual: idade, ok: idade >= minIdade },
+        { req: 'Serviço Público (10 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 10 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+function requisitosMagisterio({ sexo, idade, magDias, spDias, cargoDias }) {
+    const minIdade = sexo === 'F' ? 50 : 55;
+    const minMag = sexo === 'F' ? 25 : 30;
+    return [
+        { req: `Idade (${minIdade})`, atual: idade, ok: idade >= minIdade },
+        { req: `Magistério (${minMag} anos)`, atual: Math.floor(magDias / 365), ok: magDias >= minMag * 365 },
+        { req: 'Serviço Público (10 anos)', atual: Math.floor(spDias / 365), ok: spDias >= 10 * 365 },
+        { req: 'Cargo (5 anos)', atual: Math.floor(cargoDias / 365), ok: cargoDias >= 5 * 365 }
+    ];
+}
+
+
 function calcularTempos(dadosFicha, checkboxes) {
     const hoje = new Date();
     const dataNasc = parseDate(dadosFicha.cadastro?.data_nascimento);
@@ -446,76 +537,38 @@ function calcularTempos(dadosFicha, checkboxes) {
     const nascZero = dataNasc ? new Date(dataNasc.getFullYear(), dataNasc.getMonth(), dataNasc.getDate()) : null;
 
     // Função auxiliar que verifica se a pessoa é elegível em uma data futura/passada
+    // Função auxiliar que verifica se a pessoa é elegível em uma data futura/passada
     const isElegivelEm = (dataRef, regraId) => {
         const diasPassados = diffDias(hojeZero, dataRef) - 1;
         const tcFuturo = tempoContribuicaoDias + diasPassados;
         const spFuturo = tempoServPubDias + diasPassados;
         const carreiraFutura = tempoCarreiraDias + diasPassados;
         const cargoFuturo = tempoCargoDias + diasPassados;
-
-        // Verifica se a regra exige tempo de magistério
         const isMag = regraId.includes('mag') || regraId === 'magisterio';
         const magFuturo = tempoMagisterioDias + (isMag ? diasPassados : 0);
         const idadeFutura = nascZero ? calcularIdade(nascZero, dataRef) : 0;
 
-        let okIdade = true, okContrib = true, okSP = true, okCarreira = true, okCargo = true, okMag = true, okPontos = true;
+        const base = {
+            sexo,
+            idade: idadeFutura,
+            contribDias: tcFuturo,
+            spDias: spFuturo,
+            carreiraDias: carreiraFutura,
+            cargoDias: cargoFuturo,
+            magDias: magFuturo
+        };
 
-        if (regraId === 'art3') {
-            const pontosFuturos = idadeFutura + Math.floor(tcFuturo / 365);
-            okPontos = pontosFuturos >= (sexo === 'F' ? 85 : 95);
-            okContrib = tcFuturo >= (sexo === 'F' ? 30 : 35) * 365;
-            okSP = spFuturo >= 25 * 365;
-            okCarreira = carreiraFutura >= 15 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'art3_mag') {
-            const pontosFuturos = idadeFutura + Math.floor(magFuturo / 365);
-            okPontos = pontosFuturos >= (sexo === 'F' ? 75 : 85);
-            const minContribMag = sexo === 'F' ? 25 : 30;
-            const anosContrib = Math.floor(magFuturo / 365);
-            const reducaoIdade = Math.max(0, anosContrib - minContribMag);
-            const idadeMinima = (sexo === 'F' ? 50 : 55) - reducaoIdade;
-            okIdade = idadeFutura >= idadeMinima;
-            okContrib = magFuturo >= minContribMag * 365;
-            okSP = spFuturo >= 25 * 365;
-            okCarreira = carreiraFutura >= 15 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'art6') {
-            const minContrib = sexo === 'F' ? 30 : 35;
-            const minIdadeBase = sexo === 'F' ? 55 : 60;
-            const anosContrib = Math.floor(tcFuturo / 365);
-            const anosExcedentes = Math.max(0, anosContrib - minContrib);
-            const reducaoIdade = Math.min(anosExcedentes, 5);
-            okIdade = idadeFutura >= (minIdadeBase - reducaoIdade);
-            okContrib = tcFuturo >= minContrib * 365;
-            okSP = spFuturo >= 20 * 365;
-            okCarreira = carreiraFutura >= 10 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'art6_mag') {
-            const minContribMag = sexo === 'F' ? 25 : 30;
-            const minIdadeMag = sexo === 'F' ? 50 : 55;
-            const anosContrib = Math.floor(magFuturo / 365);
-            const reducaoIdade = Math.min(Math.max(0, anosContrib - minContribMag), 5);
-            okIdade = idadeFutura >= (minIdadeMag - reducaoIdade);
-            okContrib = magFuturo >= minContribMag * 365;
-            okSP = spFuturo >= 20 * 365;
-            okCarreira = carreiraFutura >= 10 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'geral') {
-            okIdade = idadeFutura >= (sexo === 'F' ? 55 : 60);
-            okContrib = tcFuturo >= (sexo === 'F' ? 30 : 35) * 365;
-            okSP = spFuturo >= 10 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'geral_idade') {
-            okIdade = idadeFutura >= (sexo === 'F' ? 60 : 65);
-            okSP = spFuturo >= 10 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        } else if (regraId === 'magisterio') {
-            okIdade = idadeFutura >= (sexo === 'F' ? 50 : 55);
-            okMag = magFuturo >= (sexo === 'F' ? 25 : 30) * 365;
-            okSP = spFuturo >= 10 * 365;
-            okCargo = cargoFuturo >= 5 * 365;
-        }
-        return okIdade && okContrib && okSP && okCarreira && okCargo && okMag && okPontos;
+        let reqs;
+        if (regraId === 'art3') reqs = requisitosArt3(base);
+        else if (regraId === 'art3_mag') reqs = requisitosArt3Mag(base);
+        else if (regraId === 'art6') reqs = requisitosArt6(base);
+        else if (regraId === 'art6_mag') reqs = requisitosArt6Mag(base);
+        else if (regraId === 'geral') reqs = requisitosGeral(base);
+        else if (regraId === 'geral_idade') reqs = requisitosGeralIdade(base);
+        else if (regraId === 'magisterio') reqs = requisitosMagisterio(base);
+        else reqs = [];
+
+        return reqs.every(d => d.ok);
     };
 
     // Função auxiliar para calcular a data de elegibilidade de uma regra específica
@@ -547,44 +600,34 @@ function calcularTempos(dadosFicha, checkboxes) {
     };
 
     // --- AVALIAÇÃO DAS REGRAS POR DATA DE ADMISSÃO ---
+    const baseHoje = {
+        sexo,
+        idade,
+        contribDias: tempoContribuicaoDias,
+        spDias: tempoServPubDias,
+        carreiraDias: tempoCarreiraDias,
+        cargoDias: tempoCargoDias,
+        magDias: tempoMagisterioDias
+    };
+
     if (anoAdm <= 1998) {
         // 1. Regra Normal (Art. 3º EC 47/05)
-        const pontosAssist = idade + Math.floor(tempoContribuicaoDias / 365);
         const regraArt3 = {
             id: 'art3',
             nome: 'Art. 3º EC 47/05 (Transição - Pontos)',
             fundamentacao: 'Art.3º, incisos I, II e III, e § único da EC 47/05.',
-            detalhes: [
-                { req: `Pontos (${sexo === 'F' ? 85 : 95})`, atual: pontosAssist, ok: pontosAssist >= (sexo === 'F' ? 85 : 95) },
-                { req: `Contribuição (${sexo === 'F' ? 30 : 35} anos)`, atual: Math.floor(tempoContribuicaoDias / 365), ok: tempoContribuicaoDias >= (sexo === 'F' ? 30 : 35) * 365 },
-                { req: 'Serviço Público (25 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 25 * 365 },
-                { req: 'Carreira (15 anos)', atual: Math.floor(tempoCarreiraDias / 365), ok: tempoCarreiraDias >= 15 * 365 },
-                { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-            ]
+            detalhes: requisitosArt3(baseHoje)
         };
         regraArt3.elegivel = regraArt3.detalhes.every(d => d.ok);
         candidatas.push({ ...regraArt3, dataElegibilidade: calcularDataElegibilidade(regraArt3) });
 
         // 2. Regra Especial Magistério (Art. 3º III c/c 40 §5º)
         if (tempoMagisterioDias > 0) {
-            const pontosMag = idade + Math.floor(tempoMagisterioDias / 365);
-            const minContribMag = sexo === 'F' ? 25 : 30;
-            const anosMag = Math.floor(tempoMagisterioDias / 365);
-            const reducaoIdade = Math.max(0, anosMag - minContribMag);
-            const idadeMinimaMag = (sexo === 'F' ? 50 : 55) - reducaoIdade;
-
             const regraArt3Mag = {
                 id: 'art3_mag',
                 nome: 'Art. 3º, III, EC 47/05 c/c Art. 40, § 5º, CF (Magistério)',
                 fundamentacao: 'Art. 3º, III, da EC 47/2005, combinado com o art. 40, § 5º, da CF.',
-                detalhes: [
-                    { req: `Pontos (${sexo === 'F' ? 75 : 85})`, atual: pontosMag, ok: pontosMag >= (sexo === 'F' ? 75 : 85) },
-                    { req: `Contribuição Magistério (${minContribMag} anos)`, atual: anosMag, ok: anosMag >= minContribMag },
-                    { req: `Idade (mín. ${idadeMinimaMag} anos)`, atual: idade, ok: idade >= idadeMinimaMag },
-                    { req: 'Serviço Público (25 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 25 * 365 },
-                    { req: 'Carreira (15 anos)', atual: Math.floor(tempoCarreiraDias / 365), ok: tempoCarreiraDias >= 15 * 365 },
-                    { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-                ]
+                detalhes: requisitosArt3Mag(baseHoje)
             };
             regraArt3Mag.elegivel = regraArt3Mag.detalhes.every(d => d.ok);
             candidatas.push({ ...regraArt3Mag, dataElegibilidade: calcularDataElegibilidade(regraArt3Mag) });
@@ -592,43 +635,22 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     } else if (anoAdm <= 2003) {
         // 3. Regra Normal (Art. 6º EC 41/03)
-        const minContrib = sexo === 'F' ? 30 : 35;
-        const minIdadeBase = sexo === 'F' ? 55 : 60;
-        const anosContribuicao = Math.floor(tempoContribuicaoDias / 365);
-        const anosExcedentes = Math.max(0, anosContribuicao - minContrib);
-        const reducaoIdade = Math.min(anosExcedentes, 5);
-        const idadeMinimaReduzida = minIdadeBase - reducaoIdade;
-
         const regraArt6 = {
             id: 'art6',
             nome: 'Art. 6º EC 41/03 (Transição)',
             fundamentacao: 'Artigo 6º da EC Nº 41/2003, combinado com o art. 2º da EC Nº 47/2005.',
-            detalhes: [
-                { req: `Idade (${minIdadeBase} anos, reduzida p/ ${idadeMinimaReduzida})`, atual: idade, ok: idade >= idadeMinimaReduzida },
-                { req: `Contribuição (${minContrib} anos)`, atual: anosContribuicao, ok: tempoContribuicaoDias >= minContrib * 365 },
-                { req: 'Serviço Público (20 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 20 * 365 },
-                { req: 'Carreira (10 anos)', atual: Math.floor(tempoCarreiraDias / 365), ok: tempoCarreiraDias >= 10 * 365 },
-                { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-            ]
+            detalhes: requisitosArt6(baseHoje)
         };
         regraArt6.elegivel = regraArt6.detalhes.every(d => d.ok);
         candidatas.push({ ...regraArt6, dataElegibilidade: calcularDataElegibilidade(regraArt6) });
 
         // 4. Regra Magistério (Art. 6º c/c 40 §5º)
         if (tempoMagisterioDias >= (sexo === 'F' ? 25 : 30) * 365) {
-            const minIdadeMag = sexo === 'F' ? 50 : 55;
-            const idadeMinimaMagReduzida = minIdadeMag - reducaoIdade;
             const regraArt6Mag = {
                 id: 'art6_mag',
                 nome: 'Art. 6º EC 41/03 (Especial Magistério)',
                 fundamentacao: 'Art. 6º EC 41/2003, art. 2º EC 47/2005 e art. 40, § 5º, CRFB.',
-                detalhes: [
-                    { req: `Idade (${minIdadeMag} anos, reduzida p/ ${idadeMinimaMagReduzida})`, atual: idade, ok: idade >= idadeMinimaMagReduzida },
-                    { req: `Magistério (${sexo === 'F' ? 25 : 30} anos)`, atual: Math.floor(tempoMagisterioDias / 365), ok: tempoMagisterioDias >= (sexo === 'F' ? 25 : 30) * 365 },
-                    { req: 'Serviço Público (20 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 20 * 365 },
-                    { req: 'Carreira (10 anos)', atual: Math.floor(tempoCarreiraDias / 365), ok: tempoCarreiraDias >= 10 * 365 },
-                    { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-                ]
+                detalhes: requisitosArt6Mag(baseHoje)
             };
             regraArt6Mag.elegivel = regraArt6Mag.detalhes.every(d => d.ok);
             candidatas.push({ ...regraArt6Mag, dataElegibilidade: calcularDataElegibilidade(regraArt6Mag) });
@@ -636,25 +658,17 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     } else {
         // 5. Regra Geral
-        const minIdade = sexo === 'F' ? 55 : 60;
-        const minContrib = sexo === 'F' ? 30 : 35;
-        const idadeIdadePura = sexo === 'F' ? 60 : 65;
-
         const regraGeral = {
             id: 'geral',
             nome: 'Regra Geral (Tempo de Contribuição e Idade)',
             fundamentacao: 'Art. 40, §1º, III, "a", §§ 3º, 8º e 17 CRFB (EC 41/2003), e arts. 46 e 51 LC 769/2008.',
-            detalhes: [
-                { req: `Idade (${minIdade})`, atual: idade, ok: idade >= minIdade },
-                { req: `Contribuição (${minContrib} anos)`, atual: Math.floor(tempoContribuicaoDias / 365), ok: tempoContribuicaoDias >= minContrib * 365 },
-                { req: 'Serviço Público (10 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 10 * 365 },
-                { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-            ]
+            detalhes: requisitosGeral(baseHoje)
         };
         regraGeral.elegivel = regraGeral.detalhes.every(d => d.ok);
         candidatas.push({ ...regraGeral, dataElegibilidade: calcularDataElegibilidade(regraGeral) });
 
         // 6. Regra Geral por Idade
+        const idadeIdadePura = sexo === 'F' ? 60 : 65;
         const temServPubl = tempoServPubDias >= 10 * 365;
         const temCargo = tempoCargoDias >= 5 * 365;
         if (idade >= idadeIdadePura && temServPubl && temCargo) {
@@ -662,11 +676,7 @@ function calcularTempos(dadosFicha, checkboxes) {
                 id: 'geral_idade',
                 nome: 'Regra Geral por Idade',
                 fundamentacao: 'Art. 40, §1º, III, "b", §§ 3º, 8º e 17 CRFB (EC 41/2003), e arts. 46 e 51 LC 769/2008.',
-                detalhes: [
-                    { req: `Idade (${idadeIdadePura})`, atual: idade, ok: idade >= idadeIdadePura },
-                    { req: 'Serviço Público (10 anos)', atual: Math.floor(tempoServPubDias / 365), ok: temServPubl },
-                    { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: temCargo }
-                ]
+                detalhes: requisitosGeralIdade(baseHoje)
             };
             regraGeralIdade.elegivel = regraGeralIdade.detalhes.every(d => d.ok);
             candidatas.push({ ...regraGeralIdade, dataElegibilidade: calcularDataElegibilidade(regraGeralIdade) });
@@ -678,12 +688,7 @@ function calcularTempos(dadosFicha, checkboxes) {
                 id: 'magisterio',
                 nome: 'Especial de Magistério',
                 fundamentacao: 'Art. 40, §1º, III, "a", e §§ 3º, 5º, 8º e 17 CRFB, e arts. 46 e 51 LC 769/2008.',
-                detalhes: [
-                    { req: `Idade (${sexo === 'F' ? 50 : 55})`, atual: idade, ok: true },
-                    { req: `Magistério (${sexo === 'F' ? 25 : 30} anos)`, atual: Math.floor(tempoMagisterioDias / 365), ok: true },
-                    { req: 'Serviço Público (10 anos)', atual: Math.floor(tempoServPubDias / 365), ok: tempoServPubDias >= 10 * 365 },
-                    { req: 'Cargo (5 anos)', atual: Math.floor(tempoCargoDias / 365), ok: tempoCargoDias >= 5 * 365 }
-                ]
+                detalhes: requisitosMagisterio(baseHoje)
             };
             regraMag.elegivel = regraMag.detalhes.every(d => d.ok);
             candidatas.push({ ...regraMag, dataElegibilidade: calcularDataElegibilidade(regraMag) });
