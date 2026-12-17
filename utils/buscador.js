@@ -98,6 +98,27 @@ async function gerarJSONMatricula(pastaRelatorios, matricula) {
         });
     }
 
+    // Ler zbd_faltas.txt
+    const faltasFile = await buscarArquivo('zbd_faltas.txt', 'faltas', 3);
+    let faltas_relatorio = [];
+    if (faltasFile.linhas.length > 0 && faltasFile.header) {
+        faltas_relatorio = faltasFile.linhas.map(line => {
+            const cols = line.split('|').map(c => c.trim());
+            const mes = parseInt(cols[0], 10) || 0;
+            const ano = parseInt(cols[1], 10) || 0;
+            const versao = cols[2] || '';
+            const faltasQtd = parseInt(cols[4], 10) || 0;
+            const refStr = `${String(mes).padStart(2, '0')}/${ano}`;
+            return {
+                descricao: 'Tab. Relatório',
+                versao: versao,
+                referencia: refStr,
+                faltas: faltasQtd,
+                selected: true
+            };
+        }).filter(item => item.faltas > 0); // Filtra faltas 0 (não faz sentido salvar)
+    }
+
     const agora = new Date().toISOString();
     const jsonFinal = {
         matricula: alvo,
@@ -118,7 +139,8 @@ async function gerarJSONMatricula(pastaRelatorios, matricula) {
         exc_averbacoes,
         afastamentos,
         reversao_aposentadoria,
-        lotacoes
+        lotacoes,
+        faltas_relatorio
     };
 
     if (cadastro) {
@@ -136,6 +158,24 @@ async function gerarJSONMatricula(pastaRelatorios, matricula) {
                 }
                 if (jsonAntigo.licencas_medicas_manuais) {
                     jsonFinal.licencas_medicas_manuais = jsonAntigo.licencas_medicas_manuais;
+                }
+                if (jsonAntigo.faltas_manuais) {
+                    jsonFinal.faltas_manuais = jsonAntigo.faltas_manuais;
+                }
+                // Merge do faltas_relatorio: preserva o 'selected' dos itens já existentes
+                if (jsonAntigo.faltas_relatorio && jsonFinal.faltas_relatorio) {
+                    const mapa = new Map();
+                    jsonAntigo.faltas_relatorio.forEach(item => {
+                        const chave = `${item.versao}|${item.referencia}|${item.faltas}`;
+                        mapa.set(chave, item.selected !== false);
+                    });
+                    jsonFinal.faltas_relatorio = jsonFinal.faltas_relatorio.map(item => {
+                        const chave = `${item.versao}|${item.referencia}|${item.faltas}`;
+                        return {
+                            ...item,
+                            selected: mapa.has(chave) ? mapa.get(chave) : true
+                        };
+                    });
                 }
             } catch (e) {
                 console.error('Erro ao ler JSON antigo:', e.message);

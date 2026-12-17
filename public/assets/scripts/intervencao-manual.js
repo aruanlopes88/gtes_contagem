@@ -4,6 +4,11 @@ let dadosIntervencao = [];
 let dadosLicenca = [];
 let dirtyIntervencao = false;
 let dirtyLicenca = false;
+let dadosFaltaRelatorio = [];
+let dadosFaltaManual = [];
+let dadosFaltaRelatorioOriginal = [];
+let dadosFaltaManualOriginal = [];
+let dirtyFalta = false;
 
 // ===== FUNÇÃO AUXILIAR DE MODAL (SUBSTITUI O ALERT) =====
 function mostrarAviso(titulo, mensagem, callbackOk, callbackCancelar) {
@@ -58,21 +63,57 @@ function carregarDadosDoJSON() {
     if (typeof dadosFicha !== 'undefined' && dadosFicha) {
         dadosIntervencao = Array.isArray(dadosFicha.intervencoes_manuais) ? [...dadosFicha.intervencoes_manuais] : [];
         dadosLicenca = Array.isArray(dadosFicha.licencas_medicas_manuais) ? [...dadosFicha.licencas_medicas_manuais] : [];
+        dadosFaltaRelatorio = Array.isArray(dadosFicha.faltas_relatorio) ? [...dadosFicha.faltas_relatorio] : [];
+        dadosFaltaManual = Array.isArray(dadosFicha.faltas_manuais) ? [...dadosFicha.faltas_manuais] : [];
     } else {
         dadosIntervencao = [];
         dadosLicenca = [];
+        dadosFaltaRelatorio = [];
+        dadosFaltaManual = [];
     }
 }
 
 // ===== BOLINHA DE ALERTA NO BOTÃO "INTERVENÇÃO MANUAL" =====
+function setBadgeAba(el, temDados, tooltip) {
+    if (!el) return;
+    let badge = el.querySelector('.badge-aba');
+    if (!temDados) {
+        if (badge) badge.remove();
+        return;
+    }
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'badge-aba';
+        badge.textContent = '!';
+        el.appendChild(badge);
+    }
+    badge.title = tooltip;
+}
+
 function atualizarBolinhaIntervencao() {
     const badge = document.getElementById('badgeIntervencao');
-    if (!badge) return;
-    const temDados = (typeof dadosFicha !== 'undefined' && dadosFicha && (
-        (Array.isArray(dadosFicha.intervencoes_manuais) && dadosFicha.intervencoes_manuais.length > 0) ||
-        (Array.isArray(dadosFicha.licencas_medicas_manuais) && dadosFicha.licencas_medicas_manuais.length > 0)
-    ));
-    badge.style.display = temDados ? 'flex' : 'none';
+    const f = (typeof dadosFicha !== 'undefined' && dadosFicha) ? dadosFicha : {};
+
+    const tooltip = 'Existem dados carregados.';
+
+    const temLotacao = Array.isArray(f.intervencoes_manuais) && f.intervencoes_manuais.length > 0;
+    const temLicenca = Array.isArray(f.licencas_medicas_manuais) && f.licencas_medicas_manuais.length > 0;
+    const temFaltaRel = Array.isArray(f.faltas_relatorio) && f.faltas_relatorio.length > 0;
+    const temFaltaMan = Array.isArray(f.faltas_manuais) && f.faltas_manuais.length > 0;
+    const temFalta = temFaltaRel || temFaltaMan;
+    const temAlgum = temLotacao || temLicenca || temFalta;
+
+    if (badge) {
+        badge.style.display = temAlgum ? 'flex' : 'none';
+        badge.title = tooltip;
+    }
+
+    setBadgeAba(document.querySelector('[data-aba="lotacao"]'), temLotacao, tooltip);
+    setBadgeAba(document.querySelector('[data-aba="licenca"]'), temLicenca, tooltip);
+    setBadgeAba(document.querySelector('[data-aba="falta"]'), temFalta, tooltip);
+
+    setBadgeAba(document.querySelector('.subaba-btn[data-subaba="relatorio"]'), temFaltaRel, tooltip);
+    setBadgeAba(document.querySelector('.subaba-btn[data-subaba="manual"]'), temFaltaMan, tooltip);
 }
 
 // Observa mudanças no botão "Intervenção Manual" (disabled) para atualizar a bolinha
@@ -104,19 +145,24 @@ function isProfessorCarreira() {
 function trocarAba(aba) {
     const abaLot = document.getElementById('aba-lotacao');
     const abaLic = document.getElementById('aba-licenca');
+    const abaFalta = document.getElementById('aba-falta');
     const tabLot = document.querySelector('[data-aba="lotacao"]');
     const tabLic = document.querySelector('[data-aba="licenca"]');
+    const tabFalta = document.querySelector('[data-aba="falta"]');
     const isProf = isProfessorCarreira();
 
-    if (aba === 'licenca') {
-        abaLot.style.display = 'none';
-        abaLic.style.display = 'flex';
-        tabLot.classList.remove('active');
-        tabLic.classList.add('active');
+    if (abaLot) abaLot.style.display = 'none';
+    if (abaLic) abaLic.style.display = 'none';
+    if (abaFalta) abaFalta.style.display = 'none';
+    if (tabLot) tabLot.classList.remove('active');
+    if (tabLic) tabLic.classList.remove('active');
+    if (tabFalta) tabFalta.classList.remove('active');
 
+    if (aba === 'licenca') {
+        abaLic.style.display = 'flex';
+        tabLic.classList.add('active');
         const avisoLic = document.getElementById('aviso-carreira-licenca');
         const btnInserirLic = document.getElementById('btnInserirLicenca');
-
         if (!isProf) {
             if (avisoLic) avisoLic.style.display = 'block';
             if (btnInserirLic) btnInserirLic.disabled = true;
@@ -125,16 +171,16 @@ function trocarAba(aba) {
             if (btnInserirLic) btnInserirLic.disabled = false;
         }
         atualizarTabelaLicenca();
+    } else if (aba === 'falta') {
+        abaFalta.style.display = 'flex';
+        tabFalta.classList.add('active');
+        atualizarTabelaFalta();
     } else {
         abaLot.style.display = 'flex';
-        abaLic.style.display = 'none';
-        tabLic.classList.remove('active');
         tabLot.classList.add('active');
-
         const avisoLot = document.getElementById('aviso-carreira-lotacao');
         const btnInserirLot = document.querySelector('button[onclick="abrirModalInserirTexto()"]');
         const tbody = document.getElementById('tbody-intervencao');
-
         if (!isProf) {
             if (avisoLot) avisoLot.style.display = 'block';
             if (btnInserirLot) {
@@ -154,7 +200,6 @@ function trocarAba(aba) {
             if (avisoLot) avisoLot.style.display = 'none';
             const diasGap = (window.calculosGlobais && window.calculosGlobais.diasGapMag) ? window.calculosGlobais.diasGapMag : 0;
             if (dadosIntervencao.length > 0) {
-                // Se há dados salvos no JSON, mostra mesmo com gap 0 (só bloqueia "Inserir Dados")
                 if (btnInserirLot) {
                     btnInserirLot.disabled = diasGap <= 0;
                     btnInserirLot.title = diasGap <= 0 ? 'Este servidor não possui Lotações não contabilizadas para intervir.' : '';
@@ -189,11 +234,15 @@ function abrirModalIntervencao() {
     carregarDadosDoJSON();
     dirtyIntervencao = false;
     dirtyLicenca = false;
+    dirtyFalta = false;
+    dadosFaltaRelatorioOriginal = JSON.parse(JSON.stringify(dadosFaltaRelatorio));
+    dadosFaltaManualOriginal = JSON.parse(JSON.stringify(dadosFaltaManual));
+    atualizarBolinhaIntervencao();
     trocarAba('lotacao');
 }
 
 function cancelarIntervencao() {
-    const temDados = dadosIntervencao.length > 0 || dadosLicenca.length > 0;
+    const temDados = dadosIntervencao.length > 0 || dadosLicenca.length > 0 || dirtyFalta;
     if (temDados) {
         mostrarAviso(
             'Cancelar Intervenção',
@@ -201,8 +250,12 @@ function cancelarIntervencao() {
             () => {
                 dadosIntervencao = [];
                 dadosLicenca = [];
+                dadosFaltaRelatorio = JSON.parse(JSON.stringify(dadosFaltaRelatorioOriginal));
+                dadosFaltaManual = JSON.parse(JSON.stringify(dadosFaltaManualOriginal));
+                dirtyFalta = false;
                 atualizarTabelaIntervencao();
                 atualizarTabelaLicenca();
+                atualizarTabelaFalta();
                 document.getElementById('modalIntervencao').classList.remove('active');
                 document.body.classList.remove('modal-open');
             }
@@ -830,3 +883,377 @@ function aplicarLicenca() {
             btn.disabled = false;
         });
 }
+
+// ===== FALTAS =====
+
+function abrirModalAjudaFalta() {
+    document.getElementById('modalAjudaFalta').classList.add('active');
+}
+function fecharModalAjudaFalta() {
+    document.getElementById('modalAjudaFalta').classList.remove('active');
+}
+
+function abrirModalInserirFalta() {
+    document.getElementById('texto-falta').value = '';
+    document.getElementById('modalInserirFalta').classList.add('active');
+    document.body.classList.add('modal-open');
+}
+function fecharModalInserirFalta() {
+    document.getElementById('modalInserirFalta').classList.remove('active');
+    if (!document.getElementById('modalIntervencao').classList.contains('active')) {
+        document.body.classList.remove('modal-open');
+    }
+}
+function cancelarInserirFalta() { fecharModalInserirFalta(); }
+function limparTextoFalta() {
+    document.getElementById('texto-falta').value = '';
+    document.getElementById('texto-falta').focus();
+}
+
+function trocarSubAbaFalta(sub) {
+    const mapa = {
+        relatorio: document.getElementById('subaba-falta-relatorio'),
+        manual: document.getElementById('subaba-falta-manual'),
+        consolidado: document.getElementById('subaba-falta-consolidado')
+    };
+    const btns = document.querySelectorAll('.subaba-btn[data-subaba]');
+    Object.values(mapa).forEach(el => { if (el) el.style.display = 'none'; });
+    btns.forEach(b => b.classList.remove('active'));
+    if (mapa[sub]) mapa[sub].style.display = 'block';
+    const btnAtivo = document.querySelector(`.subaba-btn[data-subaba="${sub}"]`);
+    if (btnAtivo) btnAtivo.classList.add('active');
+}
+
+function ordenarFaltas(lista) {
+    function parseRef(ref) {
+        if (!ref) return { ano: 9999, mes: 99 };
+        const m = /(\d{1,2})[\/\-.](\d{2,4})/.exec(ref);
+        if (m) {
+            let ano = parseInt(m[2], 10);
+            if (m[2].length === 2) ano += ano < 50 ? 2000 : 1900;
+            return { ano, mes: parseInt(m[1], 10) };
+        }
+        const m2 = /^(\d{2})(\d{4})$/.exec(ref);
+        if (m2) return { ano: parseInt(m2[2], 10), mes: parseInt(m2[1], 10) };
+        return { ano: 9999, mes: 99 };
+    }
+    return [...lista].sort((a, b) => {
+        const ra = parseRef(a.referencia);
+        const rb = parseRef(b.referencia);
+        if (ra.ano !== rb.ano) return ra.ano - rb.ano;
+        return ra.mes - rb.mes;
+    });
+}
+
+function parseFaltaLine(linha) {
+    let texto = linha.trim();
+    if (!texto) return null;
+
+    let qty = null;
+    let ref = '-----';
+    let versao = '-----';
+    let desc = '-----';
+
+    // 1) Quantidade
+    const mQty = texto.match(/(\d+)\s*faltas?\b/i);
+    if (mQty) {
+        qty = parseInt(mQty[1], 10);
+        texto = texto.replace(mQty[0], ' ').trim();
+    } else {
+        const mTrail = texto.match(/(?:^|\s)(\d+)\s*$/);
+        if (mTrail) {
+            qty = parseInt(mTrail[1], 10);
+            texto = texto.replace(/(?:^|\s)\d+\s*$/, '').trim();
+        }
+    }
+    if (qty === null) {
+        return { descricao: '-----', versao: '-----', referencia: '-----', faltas: 0, isErro: true, textoOriginal: linha };
+    }
+
+    // 2) Referência (MM/AAAA, M/AAAA, MM-AAAA, MM.AAAA, M/AA, MM/AA, MMAAAA)
+    let mRef = texto.match(/\b(\d{1,2})[\/\-.](\d{2,4})\b/);
+    if (mRef) {
+        let mes = mRef[1].padStart(2, '0');
+        let ano = mRef[2];
+        if (ano.length === 2) {
+            const n = parseInt(ano, 10);
+            ano = String(n < 50 ? 2000 + n : 1900 + n);
+        }
+        ref = `${mes}/${ano}`;
+        texto = texto.replace(mRef[0], ' ').trim();
+    } else {
+        const mRefNoSep = texto.match(/\b(\d{2})(\d{4})\b/);
+        if (mRefNoSep) {
+            ref = `${mRefNoSep[1]}/${mRefNoSep[2]}`;
+            texto = texto.replace(mRefNoSep[0], ' ').trim();
+        }
+    }
+
+    // 3) Versão (número curto ao final)
+    texto = texto.trim();
+    const mVer = texto.match(/(?:^|\s)(\d{1,3})\s*$/);
+    if (mVer) {
+        versao = mVer[1];
+        texto = texto.replace(/(?:^|\s)\d{1,3}\s*$/, '').trim();
+    }
+
+    // 4) Descrição
+    if (texto) desc = texto;
+
+    return { descricao: desc, versao: versao, referencia: ref, faltas: qty, isErro: false, textoOriginal: linha };
+}
+
+function processarTextoFalta() {
+    const texto = document.getElementById('texto-falta').value;
+    if (!texto.trim()) {
+        mostrarAviso('Aviso', 'O campo de texto está vazio. Cole os dados antes de prosseguir.');
+        return;
+    }
+
+    const linhas = texto.split('\n').map(l => l.trim()).filter(l => l !== '');
+    const novos = [];
+    linhas.forEach(linha => {
+        if (!/\d/.test(linha)) return; // ignora cabeçalhos sem números
+        const p = parseFaltaLine(linha);
+        if (p) novos.push(p);
+    });
+
+    if (novos.length === 0) {
+        mostrarAviso('Erro de Formatação', 'Não foi possível identificar as faltas. Verifique o formato e tente novamente.');
+        return;
+    }
+
+    dadosFaltaManual = novos.map(item => ({ ...item, selected: item.selected !== false }));
+    // Remove entradas com 0 faltas (não fazem sentido e não devem ir ao JSON)
+    dadosFaltaManual = dadosFaltaManual.filter(i => i.isErro || (parseInt(i.faltas, 10) || 0) > 0);
+    dirtyFalta = true;
+
+    fecharModalInserirFalta();
+    trocarSubAbaFalta('manual');
+    atualizarTabelaFalta();
+}
+
+function atualizarTabelaFalta() {
+    const tbodyRel = document.getElementById('tbody-falta-relatorio');
+    const tbodyMan = document.getElementById('tbody-falta-manual');
+    const tbodyCons = document.getElementById('tbody-falta-consolidado');
+    const btnAplicar = document.getElementById('btnAplicarFalta');
+    if (!tbodyRel || !tbodyMan || !tbodyCons || !btnAplicar) return;
+
+    // Filtra faltas 0 (defensivo — não devem aparecer nem ser salvas)
+    dadosFaltaRelatorio = dadosFaltaRelatorio.filter(i => (parseInt(i.faltas, 10) || 0) > 0);
+    dadosFaltaManual = dadosFaltaManual.filter(i => i.isErro || (parseInt(i.faltas, 10) || 0) > 0);
+
+    // Ordena
+    dadosFaltaRelatorio = ordenarFaltas(dadosFaltaRelatorio);
+    dadosFaltaManual = ordenarFaltas(dadosFaltaManual);
+
+    // ===== RELATÓRIO =====
+    let totalRel = 0;
+    if (dadosFaltaRelatorio.length === 0) {
+        tbodyRel.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">Não há dados.</td></tr>';
+    } else {
+        tbodyRel.innerHTML = '';
+        dadosFaltaRelatorio.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            const checked = item.selected !== false ? 'checked' : '';
+            const disabled = (window.configUnlocked && window.configUnlocked.intervencao) ? '' : 'disabled';
+            tr.innerHTML = `
+                <td style="text-align: center;">
+                    <input type="checkbox" class="check-falta-relatorio" data-idx="${index}" ${checked} ${disabled}>
+                </td>
+                <td>${item.descricao || 'Tab. Relatório'}</td>
+                <td>${item.referencia || '-----'}</td>
+                <td style="text-align: right;">${item.faltas} dias</td>
+            `;
+            tbodyRel.appendChild(tr);
+            if (item.selected !== false) totalRel += parseInt(item.faltas, 10) || 0;
+        });
+        tbodyRel.querySelectorAll('.check-falta-relatorio').forEach(chk => {
+            chk.addEventListener('change', (e) => {
+                const idx = parseInt(e.target.dataset.idx);
+                dadosFaltaRelatorio[idx].selected = e.target.checked;
+                dirtyFalta = true;
+                const tr = e.target.closest('tr');
+                if (tr) tr.style.background = '#ffe699';
+                atualizarTabelaFalta();
+            });
+        });
+    }
+    document.getElementById('total-falta-relatorio').textContent = `${totalRel} dias`;
+
+    // ===== MANUAL =====
+    let totalMan = 0;
+    if (dadosFaltaManual.length === 0) {
+        tbodyMan.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">Não foram incluídos dados.</td></tr>';
+    } else {
+        tbodyMan.innerHTML = '';
+        dadosFaltaManual.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            if (item.isErro) {
+                tr.style.backgroundColor = '#fce4e4';
+                tr.style.color = '#c0392b';
+                tr.title = 'Não foi possível interpretar esta linha. Padrão esperado: "descrição versão MM/AAAA quantidade_de_faltas" (ex.: CADPES45 1 01/2001 3 faltas).';
+                tr.style.cursor = 'help';
+                tr.innerHTML = `
+                    <td style="text-align: center;">—</td>
+                    <td>${item.textoOriginal || '?'}</td>
+                    <td>-----</td>
+                    <td style="text-align: right;"><strong>Erro</strong></td>
+                `;
+            } else {
+                const checked = item.selected !== false ? 'checked' : '';
+                const disabled = (window.configUnlocked && window.configUnlocked.intervencao) ? '' : 'disabled';
+                tr.innerHTML = `
+                    <td style="text-align: center;">
+                        <input type="checkbox" class="check-falta-manual" data-idx="${index}" ${checked} ${disabled}>
+                    </td>
+                    <td>${item.descricao || '-----'}</td>
+                    <td>${item.referencia || '-----'}</td>
+                    <td style="text-align: right;">${item.faltas} dias</td>
+                `;
+                totalMan += (item.selected !== false) ? (parseInt(item.faltas, 10) || 0) : 0;
+            }
+            tbodyMan.appendChild(tr);
+        });
+        tbodyMan.querySelectorAll('.check-falta-manual').forEach(chk => {
+            chk.addEventListener('change', (e) => {
+                const idx = parseInt(e.target.dataset.idx);
+                dadosFaltaManual[idx].selected = e.target.checked;
+                dirtyFalta = true;
+                const tr = e.target.closest('tr');
+                if (tr) tr.style.background = '#ffe699';
+                atualizarTabelaFalta();
+            });
+        });
+    }
+    document.getElementById('total-falta-manual').textContent = `${totalMan} dias`;
+
+    // ===== CONSOLIDADO (somente marcados, somente leitura) =====
+    const relMarcados = dadosFaltaRelatorio.filter(i => i.selected !== false);
+    const manMarcados = dadosFaltaManual.filter(i => !i.isErro && i.selected !== false);
+    const consolidado = ordenarFaltas([...relMarcados, ...manMarcados]);
+    let totalCons = 0;
+    if (consolidado.length === 0) {
+        tbodyCons.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma falta marcada.</td></tr>';
+    } else {
+        tbodyCons.innerHTML = '';
+        consolidado.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${item.descricao || '-----'}</td>
+                <td>${item.referencia || '-----'}</td>
+                <td style="text-align: right;">${item.faltas} dias</td>
+            `;
+            tbodyCons.appendChild(tr);
+            totalCons += parseInt(item.faltas, 10) || 0;
+        });
+    }
+    document.getElementById('total-falta-consolidado').textContent = `${totalCons} dias`;
+
+    // ===== TOTAIS GERAIS =====
+    const somaTotal = totalRel + totalMan;
+    document.getElementById('total-falta').textContent = somaTotal.toLocaleString('pt-BR');
+    document.getElementById('total-falta-rel').textContent = totalRel.toLocaleString('pt-BR');
+    document.getElementById('total-falta-man').textContent = totalMan.toLocaleString('pt-BR');
+    document.getElementById('total-falta-geral').textContent = somaTotal.toLocaleString('pt-BR');
+
+    btnAplicar.disabled = !dirtyFalta;
+}
+
+function limparFalta() {
+    if (dadosFaltaManual.length === 0) {
+        mostrarAviso('Aviso', 'Não há dados manuais para limpar.');
+        return;
+    }
+    mostrarAviso(
+        'Limpar Manual',
+        'Deseja realmente limpar todos os dados manuais?',
+        () => {
+            dadosFaltaManual = [];
+            dirtyFalta = true;
+            atualizarTabelaFalta();
+        }
+    );
+}
+
+function cancelarFalta() {
+    if (dirtyFalta) {
+        mostrarAviso(
+            'Cancelar Faltas',
+            'Deseja realmente cancelar? Os dados não aplicados serão perdidos.',
+            () => {
+                dadosFaltaManual = [];
+                dirtyFalta = false;
+                atualizarTabelaFalta();
+                document.getElementById('modalIntervencao').classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+        );
+    } else {
+        document.getElementById('modalIntervencao').classList.remove('active');
+        document.body.classList.remove('modal-open');
+    }
+}
+
+function aplicarFalta() {
+    if (!dirtyFalta) return;
+    if (dadosFaltaManual.some(i => i.isErro)) {
+        mostrarAviso('Erro na Tabela', 'Existem linhas com erros (fundo vermelho). Corrija o texto colado antes de aplicar.');
+        return;
+    }
+
+    const matricula = document.getElementById('pesquisa').value.trim();
+    if (!matricula) {
+        mostrarAviso('Erro', 'Não foi possível identificar a matrícula atual.');
+        return;
+    }
+
+    const btn = document.getElementById('btnAplicarFalta');
+    const originalText = btn.textContent;
+    btn.textContent = 'Salvando...';
+    btn.disabled = true;
+
+    const savedRel = [...dadosFaltaRelatorio];
+    const savedMan = [...dadosFaltaManual];
+
+    fetch('/api/salvar-intervencao', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            matricula,
+            tipo: 'falta',
+            faltas_relatorio: savedRel,
+            faltas_manuais: savedMan
+        })
+    })
+        .then(async resp => {
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.erro || 'Erro ao salvar no servidor.');
+            return data;
+        })
+        .then(data => {
+            if (typeof dadosFicha !== 'undefined' && dadosFicha) {
+                dadosFicha.faltas_relatorio = savedRel;
+                dadosFicha.faltas_manuais = savedMan;
+            }
+            atualizarBolinhaIntervencao();
+            document.getElementById('modalIntervencao').classList.remove('active');
+            document.body.classList.remove('modal-open');
+            mostrarAviso('Sucesso', 'Faltas salvas com sucesso!', () => {
+                dadosFaltaManual = [];
+                dirtyFalta = false;
+                document.getElementById('btnBuscar').click();
+            });
+        })
+        .catch(err => {
+            mostrarAviso('Erro ao Salvar', err.message);
+        })
+        .finally(() => {
+            btn.textContent = originalText;
+            btn.disabled = false;
+        });
+}
+
+// Handler de colagem para o textarea de faltas
+attachPasteHandler('texto-falta');

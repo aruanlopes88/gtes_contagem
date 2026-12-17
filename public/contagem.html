@@ -50,8 +50,7 @@
       <div class="busca-direita">
         <button class="btn btn-intervencao" id="btnIntervencaoManual" onclick="abrirModalIntervencao()" disabled
           style="position: relative;">
-          <span class="badge-intervencao" id="badgeIntervencao" style="display:none;"
-            title="Existem dados de intervenção manual carregados afetando a contagem.">!</span>
+          <span class="badge-intervencao" id="badgeIntervencao" style="display:none;" title="Existem dados de intervenção manual carregados afetando a contagem.">!</span>
           Intervenção Manual
         </button>
         <button class="btn btn-documento" id="btnVisualizarTopo" onclick="abrirVisualizador()" disabled>
@@ -121,14 +120,15 @@
       </div>
 
       <div class="tabs-header">
-        <button class="tab-btn active" data-aba="lotacao" onclick="trocarAba('lotacao')">Lotação</button>
+        <button class="tab-btn active" data-aba="lotacao" onclick="trocarAba('lotacao')">Inclusão de lotação</button>
         <button class="tab-btn" data-aba="licenca" onclick="trocarAba('licenca')">Licenças Médicas</button>
+        <button class="tab-btn" data-aba="falta" onclick="trocarAba('falta')">Faltas</button>
         <button class="tab-btn" disabled title="Disponível em breve">Outra mecânica (em breve)</button>
       </div>
 
       <div class="modal-content modal-intervencao-content">
 
-        <!-- ABA 1: LOTAÇÃO -->
+        <!-- ABA 1: INCLUSÃO DE LOTAÇÃO -->
         <div class="aba-conteudo" id="aba-lotacao">
 
           <div id="aviso-carreira-lotacao"
@@ -221,6 +221,121 @@
             <button class="btn btn-aplicar" id="btnAplicarLicenca" onclick="aplicarLicenca()" disabled>Aplicar</button>
           </div>
         </div>
+
+        <!-- ABA 3: FALTAS -->
+        <div class="aba-conteudo" id="aba-falta" style="display: none;">
+
+          <div class="intervencao-resumo">
+            <div class="indicador">Faltas: <strong id="total-falta">0</strong> dias</div>
+          </div>
+
+          <div class="subabas-falta">
+            <button class="subaba-btn active" data-subaba="relatorio"
+              onclick="trocarSubAbaFalta('relatorio')">Relatório</button>
+            <button class="subaba-btn" data-subaba="manual" onclick="trocarSubAbaFalta('manual')">Manual</button>
+            <button class="subaba-btn" data-subaba="consolidado"
+              onclick="trocarSubAbaFalta('consolidado')">Consolidado</button>
+          </div>
+
+          <div class="falta-meio">
+
+            <!-- Sub-aba Relatório -->
+            <div class="subaba-conteudo" id="subaba-falta-relatorio">
+              <div class="tabela-intervencao-container">
+                <table class="tabela-intervencao">
+                  <thead>
+                    <tr>
+                      <th style="width: 40px; text-align: center;">Sel.</th>
+                      <th>Descrição</th>
+                      <th style="width: 120px;">Referência</th>
+                      <th style="width: 100px; text-align: right;">Faltas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-falta-relatorio">
+                    <tr>
+                      <td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">Não há dados.</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3" style="text-align: right; font-weight: bold;">Total de faltas:</td>
+                      <td id="total-falta-relatorio" style="text-align: right; font-weight: bold;">0 dias</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sub-aba Manual -->
+            <div class="subaba-conteudo" id="subaba-falta-manual" style="display: none;">
+              <div class="tabela-intervencao-container">
+                <table class="tabela-intervencao">
+                  <thead>
+                    <tr>
+                      <th style="width: 40px; text-align: center;">Sel.</th>
+                      <th>Descrição</th>
+                      <th style="width: 120px;">Referência</th>
+                      <th style="width: 100px; text-align: right;">Faltas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-falta-manual">
+                    <tr>
+                      <td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">Não foram incluídos
+                        dados.</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3" style="text-align: right; font-weight: bold;">Total de faltas:</td>
+                      <td id="total-falta-manual" style="text-align: right; font-weight: bold;">0 dias</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sub-aba Consolidado -->
+            <div class="subaba-conteudo" id="subaba-falta-consolidado" style="display: none;">
+              <div class="tabela-intervencao-container">
+                <table class="tabela-intervencao">
+                  <thead>
+                    <tr>
+                      <th>Descrição</th>
+                      <th style="width: 120px;">Referência</th>
+                      <th style="width: 100px; text-align: right;">Faltas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-falta-consolidado">
+                    <tr>
+                      <td colspan="3" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma falta marcada.
+                      </td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="2" style="text-align: right; font-weight: bold;">Total de faltas:</td>
+                      <td id="total-falta-consolidado" style="text-align: right; font-weight: bold;">0 dias</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="falta-total-geral">
+            <strong>Total Geral: <span id="total-falta-rel">0</span> + <span id="total-falta-man">0</span> = <span
+                id="total-falta-geral">0</span></strong>
+          </div>
+
+          <div class="intervencao-footer">
+            <button class="btn btn-inserir" onclick="abrirModalInserirFalta()">Inserir Dados</button>
+            <button class="btn btn-limpar" onclick="limparFalta()">Limpar</button>
+            <button class="btn btn-cancelar" onclick="cancelarFalta()">Cancelar</button>
+            <button class="btn btn-aplicar" id="btnAplicarFalta" onclick="aplicarFalta()" disabled>Aplicar</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -297,6 +412,88 @@
           <button class="btn btn-cancelar" style="width: auto;" onclick="cancelarInserirLicenca()">Cancelar</button>
           <button class="btn btn-primary" style="width: auto;" onclick="processarTextaLicenca()">Prosseguir</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Secundário: Inserir Texto (Faltas) -->
+  <div class="modal-overlay" id="modalInserirFalta">
+    <div class="modal-win" style="width: 600px;">
+      <div class="modal-title">
+        <span>Inserir Dados de Faltas</span>
+        <div class="window-controls">
+          <button onclick="cancelarInserirFalta()">✕</button>
+        </div>
+      </div>
+      <div class="modal-content" style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
+        <div style="display: flex; align-items: flex-start; gap: 8px;">
+          <p style="font-size: 0.9rem; color: #475569; margin: 0; flex: 1;">
+            Cole abaixo o texto recebido. O sistema identificará as faltas automaticamente.
+          </p>
+          <button type="button" class="btn-help" onclick="abrirModalAjudaFalta()" title="Como preencher?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </button>
+        </div>
+
+        <textarea id="texto-falta" class="form-input"
+          style="flex: 1; min-height: 150px; resize: none; font-family: monospace;"
+          placeholder="Cole os dados aqui..."></textarea>
+
+        <div style="display:flex; justify-content:flex-end; gap: 10px; margin-top: auto;">
+          <button class="btn btn-limpar" style="width: auto;" onclick="limparTextoFalta()">Limpar</button>
+          <button class="btn btn-cancelar" style="width: auto;" onclick="cancelarInserirFalta()">Cancelar</button>
+          <button class="btn btn-primary" style="width: auto;" onclick="processarTextoFalta()">Prosseguir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Ajuda (Faltas) -->
+  <div class="modal-overlay" id="modalAjudaFalta">
+    <div class="modal-win modal-ajuda-win">
+      <div class="modal-title">
+        <span>Como preencher</span>
+        <div class="window-controls">
+          <button onclick="fecharModalAjudaFalta()" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="modal-content ajuda-conteudo">
+        <h3>Formatos aceitos</h3>
+        <p>Você pode inserir informações de diferentes maneiras:</p>
+        <ul>
+          <li>copiando e colando tabelas de outros programas, como SEI, Excel e Word, ou;</li>
+          <li>digitando o conteúdo livremente.</li>
+        </ul>
+        <p>O sistema identificará e extrairá as informações automaticamente.</p>
+
+        <p>Digite uma linha para cada falta, no formato:</p>
+        <blockquote>descrição MM/AAAA quantidade_de_faltas</blockquote>
+
+        <p>Exemplo de formato sugerido:</p>
+        <blockquote>CADPES35 122026 17</blockquote>
+
+        <h4>1. Formato completo</h4>
+        <blockquote>CADPES45 01/2001 3 faltas</blockquote>
+        <blockquote>CADPES45 122026 17</blockquote>
+        <p>A palavra <strong>"falta"</strong> é opcional, mas usá-la ajuda na identificação do valor que deve ser
+          considerado falta.</p>
+
+        <h4>2. Formatos parciais</h4>
+        <p>Os campos não informados são preenchidos com "-----":</p>
+        <blockquote>01/2001 3 faltas</blockquote>
+        <blockquote>3 faltas</blockquote>
+
+        <h4>3. Referência (mês/ano)</h4>
+        <p>Aceita variações:</p>
+        <blockquote>01/2001 · 1/2001 · 01-2001 · 01.2001 · 012001 · 1/14</blockquote>
+
+        <p class="texto-atencao"><strong>Atenção:</strong> O padrão esperado é <strong>descrição [versão] MM/AAAA
+            quantidade_de_faltas</strong>. Sem a quantidade de faltas não é possível registrar a linha.</p>
       </div>
     </div>
   </div>

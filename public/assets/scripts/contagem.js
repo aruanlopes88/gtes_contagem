@@ -466,14 +466,14 @@ function renderizarConfig() {
             const unlocked = configUnlocked[g];
             let selector;
             if (g === 'inc') selector = '.linha-check-inc';
-            else if (g === 'intervencao') selector = '.check-intervencao, .check-licenca';
+            else if (g === 'intervencao') selector = '.check-intervencao, .check-licenca, .check-falta-relatorio, .check-falta-manual';
             else selector = `.linha-check[data-grupo="${g}"]`;
             document.querySelectorAll(selector).forEach(el => { el.disabled = !unlocked; });
         });
     });
     document.getElementById('btnResetarConfig').addEventListener('click', () => {
         Object.keys(configUnlocked).forEach(k => configUnlocked[k] = false);
-        document.querySelectorAll('.linha-check, .linha-check-inc, .check-intervencao, .check-licenca').forEach(ch => ch.disabled = true);
+        document.querySelectorAll('.linha-check, .linha-check-inc, .check-intervencao, .check-licenca, .check-falta-relatorio, .check-falta-manual').forEach(ch => ch.disabled = true);
         renderizarConfig();
     });
 }
