@@ -879,7 +879,7 @@ body.modal-open {
 }
 
 #modalErro {
-  z-index: 2000 !important;
+    z-index: 9999999 !important;
 }
 
 /* ===== AJUDA DO MODAL DE INTERVENÇÃO ===== */
@@ -1291,4 +1291,55 @@ tr.linha-concomitante td {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     cursor: help;
     flex-shrink: 0;
+}
+
+/* ===== CORES DAS ABAS POR ESTADO ===== */
+.tab-btn.estado-editado { color: #dc2626; }
+.tab-btn.estado-editado.active { color: #dc2626; border-bottom-color: #dc2626; }
+.tab-btn.estado-aplicado { color: #2563eb; }
+.tab-btn.estado-aplicado.active { color: #2563eb; border-bottom-color: #2563eb; }
+
+/* ===== BOTÃO FECHAR (NEUTRO) ===== */
+.btn-fechar {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+.btn-fechar:hover:not(:disabled) {
+    background: #cbd5e1 !important;
+}
+
+/* ===== RODAPÉ DE INTERVENÇÃO: 5 BOTÕES COMPACTOS ===== */
+.intervencao-footer .btn {
+    flex: 1;
+    width: 100%;
+    padding: 10px 6px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* ===== TOAST (AVISO RÁPIDO) ===== */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    background: #1e293b;
+    color: #f1f5f9;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    z-index: 5000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90vw;
+    text-align: center;
+}
+.toast.toast--visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
