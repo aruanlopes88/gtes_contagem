@@ -73,7 +73,7 @@ window.LOTACOES_KEYWORDS = {
         'GR.OLIVEIRAS', 'QUEBR.DOS', 'AGUILHADA-S.SEB',
 
         // Escolas e Colégios (variações e abreviações)
-        'ESCOLA', 'ESC.', 'ESC ', 'E.C ',
+        'ESCOLA', 'ESC.', 'ESC ', 'E.C ', 
         'COLEGIO', 'COL.', 'COL ',
         'POLIVALENTE', 'CIVICO-MILITAR', 'CIVICO MILITAR',
 
