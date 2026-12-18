@@ -10,6 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="assets/estilos/ampulheta.css">
   <link rel="stylesheet" href="assets/estilos/contagem.css">
 </head>
 
@@ -50,7 +51,8 @@
       <div class="busca-direita">
         <button class="btn btn-intervencao" id="btnIntervencaoManual" onclick="abrirModalIntervencao()" disabled
           style="position: relative;">
-          <span class="badge-intervencao" id="badgeIntervencao" style="display:none;" title="Existem dados de intervenção manual carregados afetando a contagem.">!</span>
+          <span class="badge-intervencao" id="badgeIntervencao" style="display:none;"
+            title="Existem dados de intervenção manual carregados afetando a contagem.">!</span>
           Intervenção Manual
         </button>
         <button class="btn btn-documento" id="btnVisualizarTopo" onclick="abrirVisualizador()" disabled>
@@ -115,7 +117,7 @@
       <div class="modal-title">
         <span>Intervenção Manual</span>
         <div class="window-controls">
-          <button onclick="cancelarIntervencao()" aria-label="Fechar">✕</button>
+          <button onclick="fecharModalIntervencao()" aria-label="Fechar">✕</button>
         </div>
       </div>
 
@@ -167,12 +169,12 @@
             </table>
           </div>
 
-          <div class="intervencao-footer">
+          <div class="intervencao-footer"> <!-- Lotação -->
             <button class="btn btn-inserir" onclick="abrirModalInserirTexto()">Inserir Dados</button>
             <button class="btn btn-limpar" onclick="limparIntervencao()">Limpar</button>
-            <button class="btn btn-cancelar" onclick="cancelarIntervencao()">Cancelar</button>
-            <button class="btn btn-aplicar" id="btnAplicarIntervencao" onclick="aplicarIntervencao()"
-              disabled>Aplicar</button>
+            <button class="btn btn-cancelar" id="btnCancelarLotacao" onclick="cancelarLotacao()" disabled>Cancelar</button>
+            <button class="btn btn-aplicar" id="btnAplicarIntervencao" onclick="aplicarIntervencao()" disabled>Aplicar</button>
+            <button class="btn btn-fechar" onclick="fecharModalIntervencao()">Fechar</button>
           </div>
         </div>
 
@@ -213,12 +215,12 @@
             </table>
           </div>
 
-          <div class="intervencao-footer">
-            <button class="btn btn-inserir" id="btnInserirLicenca" onclick="abrirModalInserirLicenca()">Inserir
-              Dados</button>
+          <div class="intervencao-footer"> <!-- Licença -->
+            <button class="btn btn-inserir" id="btnInserirLicenca" onclick="abrirModalInserirLicenca()">Inserir Dados</button>
             <button class="btn btn-limpar" onclick="limparLicenca()">Limpar</button>
-            <button class="btn btn-cancelar" onclick="cancelarLicenca()">Cancelar</button>
+            <button class="btn btn-cancelar" id="btnCancelarLicenca" onclick="cancelarLicenca()" disabled>Cancelar</button>
             <button class="btn btn-aplicar" id="btnAplicarLicenca" onclick="aplicarLicenca()" disabled>Aplicar</button>
+            <button class="btn btn-fechar" onclick="fecharModalIntervencao()">Fechar</button>
           </div>
         </div>
 
@@ -328,11 +330,12 @@
                 id="total-falta-geral">0</span></strong>
           </div>
 
-          <div class="intervencao-footer">
+          <div class="intervencao-footer"> <!-- Faltas -->
             <button class="btn btn-inserir" onclick="abrirModalInserirFalta()">Inserir Dados</button>
             <button class="btn btn-limpar" onclick="limparFalta()">Limpar</button>
-            <button class="btn btn-cancelar" onclick="cancelarFalta()">Cancelar</button>
+            <button class="btn btn-cancelar" id="btnCancelarFalta" onclick="cancelarFalta()" disabled>Cancelar</button>
             <button class="btn btn-aplicar" id="btnAplicarFalta" onclick="aplicarFalta()" disabled>Aplicar</button>
+            <button class="btn btn-fechar" onclick="fecharModalIntervencao()">Fechar</button>
           </div>
         </div>
 
@@ -667,6 +670,7 @@
   <script src="assets/scripts/unidades-administrativas-db.js"></script>
   <script src="assets/scripts/calculadora.js"></script>
   <script src="assets/scripts/contagem.js"></script>
+  <script src="assets/scripts/ampulheta.js"></script>
   <script src="assets/scripts/intervencao-manual.js"></script>
   <script>
     document.querySelector('.ano-atual').textContent = new Date().getFullYear();

@@ -31,6 +31,22 @@ function mostrarModal(titulo, mensagem, callback) {
     btnOk.onclick = function () { document.getElementById('modalErro').classList.remove('active'); if (callback) callback(); };
 }
 
+function mostrarToast(msg, durMs) {
+    let el = document.getElementById('toastGlobal');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'toastGlobal';
+        el.className = 'toast';
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('toast--visivel');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => {
+        el.classList.remove('toast--visivel');
+    }, durMs || 2600);
+}
+
 // ===== BUSCA DE DADOS =====
 document.getElementById('btnBuscar').addEventListener('click', async function () {
     const matricula = document.getElementById('pesquisa').value.trim();
@@ -453,6 +469,9 @@ function renderizarConfig() {
         { key: 'lot', label: 'Lotações' },
         { key: 'intervencao', label: 'Intervenção Manual' }
     ];
+    let mascoteAtivo = false;
+    try { mascoteAtivo = localStorage.getItem('ampulheta_mascote') === 'true'; } catch (e) { }
+
     content.innerHTML = `
         <div class="cfg-section">
             <div class="cfg-section-title">🔓 Edição de Checkboxes</div>
@@ -461,10 +480,29 @@ function renderizarConfig() {
         </div>
         <hr class="cfg-divider">
         <div class="cfg-section">
+            <div class="cfg-section-title">⏳ Ampulheta</div>
+            <label class="cfg-toggle" style="grid-column: 1 / -1;">
+                <input type="checkbox" id="cfgMascoteAmpulheta" ${mascoteAtivo ? 'checked' : ''}>
+                <span>Exibir mascote na ampulheta</span>
+            </label>
+            <div class="cfg-hint">Mascote animado que aparece na ampulheta de processamento. Aplicado na próxima vez que a ampulheta aparecer.</div>
+        </div>
+        <hr class="cfg-divider">
+        <div class="cfg-section">
             <div class="cfg-section-title">↺ Restaurar</div>
             <button class="cfg-btn" id="btnResetarConfig">Restaurar configuração padrão</button>
         </div>
     `;
+
+    const chkMascote = document.getElementById('cfgMascoteAmpulheta');
+    if (chkMascote) {
+        chkMascote.addEventListener('change', (e) => {
+            try { localStorage.setItem('ampulheta_mascote', e.target.checked ? 'true' : 'false'); } catch (_) { }
+            mostrarToast('Será aplicado na próxima vez que a ampulheta aparecer.');
+        });
+    }
+
+
     content.querySelectorAll('input[data-config-grupo]').forEach(ch => {
         ch.addEventListener('change', (e) => {
             const g = e.target.dataset.configGrupo; configUnlocked[g] = e.target.checked;
@@ -479,6 +517,7 @@ function renderizarConfig() {
     document.getElementById('btnResetarConfig').addEventListener('click', () => {
         Object.keys(configUnlocked).forEach(k => configUnlocked[k] = false);
         document.querySelectorAll('.linha-check, .linha-check-inc, .check-intervencao, .check-licenca, .check-falta-relatorio, .check-falta-manual').forEach(ch => ch.disabled = true);
+        try { localStorage.setItem('ampulheta_mascote', 'false'); } catch (_) { }
         renderizarConfig();
     });
 }
