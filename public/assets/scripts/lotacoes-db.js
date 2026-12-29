@@ -78,7 +78,7 @@ window.LOTACOES_KEYWORDS = {
         'POLIVALENTE', 'CIVICO-MILITAR', 'CIVICO MILITAR',
 
         // Centros de Ensino / Educação (variações com erros de digitação do banco)
-        'CENTRO DE ENSINO', 'CENTRO EDUCACIONAL', 'CENTRO DE EDUCACAO',
+        'CENTRO DE ENSINO', 'CENTRO ENSINO', 'CENTRO EDUCACIONAL', 'CENTRO DE EDUCACAO',
         'CENT ENS', 'CENTR ENS', 'CENT EDUC', 'CENT ED', 'CENTRO EDUC.',
         'C. ENS', 'C. EDUC', 'C. ED.', 'C.E. FUND',
 
