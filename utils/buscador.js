@@ -6,7 +6,7 @@ const { parseFichaTXT } = require('./ficha');
 const { parseIncAverbacoes, parseExcAverbacoes, parseAfastamentos, parseRevAposentadoria, parseLotacoes } = require('./parsersRobos');
 
 function normMat(m) {
-    return String(m || '').trim().replace(/[^0-9A-Z]/g, '').padStart(8, '0');
+    return String(m || '').trim().toUpperCase().replace(/[^0-9A-Z]/g, '').padStart(8, '0');
 }
 
 async function lerLinhas(filePath, matriculaAlvo, indexMatricula) {

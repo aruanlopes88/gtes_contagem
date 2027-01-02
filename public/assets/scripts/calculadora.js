@@ -241,24 +241,26 @@ function calcularTempos(dadosFicha, checkboxes) {
         });
     }
 
-    let dataAdmissaoEfetiva = dataAdm;
-    if (isProfessor && averbacoesPublicas.length > 0 && dataAdm) {
-        let mudou = true;
-        // Loop para "puxar" a data de admissão para trás enquanto houver averbações contínuas
+    // Puxa a admissão para trás enquanto houver averbações contínuas na lista informada
+    const recuarAdmissao = (periodos) => {
+        let admissao = dataAdm;
+        let mudou = !!(isProfessor && dataAdm);
         while (mudou) {
             mudou = false;
-            for (const p of averbacoesPublicas) {
-                // Verifica se a averbação termina no mesmo dia ou até 1 dia antes da admissão efetiva atual
-                const gap = Math.round((dataAdmissaoEfetiva - p.fim) / (1000 * 60 * 60 * 24));
-                if (gap >= 0 && gap <= 1) {
-                    if (p.inicio < dataAdmissaoEfetiva) {
-                        dataAdmissaoEfetiva = p.inicio; // A admissão efetiva passa a ser o início dessa averbação
-                        mudou = true;
-                    }
+            for (const p of periodos) {
+                // Averbação que termina no mesmo dia ou 1 dia antes da admissão atual
+                const gap = Math.round((admissao - p.fim) / (1000 * 60 * 60 * 24));
+                if (gap >= 0 && gap <= 1 && p.inicio < admissao) {
+                    admissao = p.inicio;
+                    mudou = true;
                 }
             }
         }
-    }
+        return admissao;
+    };
+
+    // Serviço público / contribuição: todas as averbações públicas
+    const dataAdmissaoEfetiva = recuarAdmissao(averbacoesPublicas);
     // =========================================================================
 
     // 1. TEMPO DE SERVIÇO PÚBLICO (agora usa dataAdmissaoEfetiva)
@@ -282,11 +284,6 @@ function calcularTempos(dadosFicha, checkboxes) {
         }
     });
 
-    // Adiciona as averbações públicas contínuas ao Magistério
-    if (isProfessor) {
-        averbacoesPublicas.forEach(p => intervalosIncMag.push(p));
-    }
-
     // 3. LOTAÇÕES DE MAGISTÉRIO
     const intervalosLotMag = [];
     lots.forEach((l, i) => {
@@ -297,13 +294,13 @@ function calcularTempos(dadosFicha, checkboxes) {
         }
     });
 
-    // 3.1 Cálculo do Gap para professores (Admissão Efetiva até a 1ª Lotação)
+    // 3.1 Cálculo do Gap para professores (Admissão até a 1ª Lotação)
     let diasGapMag = 0;
     let diasGapOriginal = 0; // <--- ADICIONE ESTA
     let diasIntervencaoNaoEspecial = 0; // <--- ADICIONE ESTA
     const intervalosGapMag = [];
 
-    if (isProfessor && dataAdmissaoEfetiva && lots.length > 0) {
+    if (isProfessor && dataAdm && lots.length > 0) {
         let primeiraLotacaoInicio = null;
         lots.forEach(l => {
             const ini = parseDate(l.inicio_escala);
@@ -312,13 +309,13 @@ function calcularTempos(dadosFicha, checkboxes) {
             }
         });
 
-        if (primeiraLotacaoInicio && dataAdmissaoEfetiva < primeiraLotacaoInicio) {
+        if (primeiraLotacaoInicio && dataAdm < primeiraLotacaoInicio) {
             const fimGap = new Date(primeiraLotacaoInicio);
             fimGap.setDate(fimGap.getDate() - 1);
 
-            if (dataAdmissaoEfetiva <= fimGap) {
-                intervalosGapMag.push({ inicio: dataAdmissaoEfetiva, fim: fimGap });
-                diasGapMag = diffDias(dataAdmissaoEfetiva, fimGap);
+            if (dataAdm <= fimGap) {
+                intervalosGapMag.push({ inicio: dataAdm, fim: fimGap });
+                diasGapMag = diffDias(dataAdm, fimGap);
                 diasGapOriginal = diasGapMag
                 // INÍCIO DA REGRA DE INTERVENÇÃO MANUAL (DEDUÇÃO NO GAP)
                 if (dadosFicha.intervencoes_manuais && dadosFicha.intervencoes_manuais.length > 0) {
@@ -370,7 +367,7 @@ function calcularTempos(dadosFicha, checkboxes) {
                     // Intersectar com o gap e somar
                     let diasDeduzidos = 0;
                     naoEspUnidos.forEach(seg => {
-                        const iniSobreposto = new Date(Math.max(dataAdmissaoEfetiva.getTime(), seg.inicio.getTime()));
+                        const iniSobreposto = new Date(Math.max(dataAdm.getTime(), seg.inicio.getTime()));
                         const fimSobreposto = new Date(Math.min(fimGap.getTime(), seg.fim.getTime()));
                         if (iniSobreposto <= fimSobreposto) {
                             diasDeduzidos += diffDias(iniSobreposto, fimSobreposto);
@@ -381,7 +378,7 @@ function calcularTempos(dadosFicha, checkboxes) {
                         diasIntervencaoNaoEspecial = diasDeduzidos;
 
                         // Recalcula o gap removendo as deduções (pode dividir em múltiplos segmentos)
-                        let gapRestante = [{ inicio: dataAdmissaoEfetiva, fim: fimGap }];
+                        let gapRestante = [{ inicio: dataAdm, fim: fimGap }];
                         naoEspUnidos.forEach(ded => {
                             const novos = [];
                             gapRestante.forEach(seg => {
@@ -469,8 +466,48 @@ function calcularTempos(dadosFicha, checkboxes) {
 
     // 5.2 CÁLCULO DO TEMPO ESPECIAL (MAGISTÉRIO COM DEDUÇÃO DE EXCLUSÕES)
     // adicionado os intervalosGapMag na unificação
+    // Cópias das fontes ANTES de unir (unirIntervalos altera os objetos originais)
+    const fontes = [
+        ['Averbações de magistério', intervalosIncMag],
+        ['Lotações não contabilizadas', intervalosGapMag],
+        ['Lotações contabilizadas', intervalosLotMag]
+    ].map(([nome, lista]) => {
+        const periodos = unirIntervalos(lista.map(p => ({ ...p })));
+        return { nome, periodos, dias: somarIntervalos(periodos.map(p => ({ ...p }))) };
+    });
     const intervalosMagUnificados = unirIntervalos([...intervalosIncMag, ...intervalosLotMag, ...intervalosGapMag]);
     const totalMagBruto = somarIntervalos(intervalosMagUnificados);
+
+    // Detalhamento dos descontos para o rodapé (não altera o tempo especial)
+    const copiar = lista => lista.map(p => ({ ...p }));
+    const descontos = [
+        ['Licenças médicas', intervalosLicencasMedicas],
+        ['Afastamentos', intervalosAfa],
+        ['Exclusão de Averbações', intervalosExc],
+        ['Reversão de Aposentadoria', intervalosRev]
+    ].map(([nome, lista]) => {
+        const periodos = intersectarIntervalos(intervalosMagUnificados, unirIntervalos(copiar(lista)));
+        return { nome, periodos, dias: somarIntervalos(copiar(periodos)) };
+    });
+
+    // Sobreposição: percorre os dias e agrupa os que aparecem em 2 ou mais itens
+    const sobreposicoes = [];
+    [fontes, descontos].forEach(grupo => {
+        intervalosMagUnificados.forEach(mag => {
+            for (let d = new Date(mag.inicio); d <= mag.fim; d.setDate(d.getDate() + 1)) {
+                const nomes = grupo.filter(x => x.periodos.some(p => d >= p.inicio && d <= p.fim)).map(x => x.nome);
+                if (nomes.length < 2) continue;
+                const chave = nomes.join(' × ');
+                const ultimo = sobreposicoes[sobreposicoes.length - 1];
+                if (ultimo && ultimo.chave === chave && diffDias(ultimo.fim, d) === 2) {
+                    ultimo.fim = new Date(d);
+                } else {
+                    sobreposicoes.push({ chave, inicio: new Date(d), fim: new Date(d), vezes: nomes.length - 1 });
+                }
+            }
+        });
+    });
+    sobreposicoes.forEach(s => { s.dias = diffDias(s.inicio, s.fim) * s.vezes; });
 
     // Deduções aplicáveis ao magistério: exclusões + afastamentos + reversões (unificadas)
     // (unir primeiro para não deduzir duas vezes caso haja sobreposição)
@@ -746,6 +783,14 @@ function calcularTempos(dadosFicha, checkboxes) {
         tempoMagisterioDias,
         tempoMagisterioAMD: diasParaAMD(tempoMagisterioDias),
         diasGapMag,
+        diasAverbMag: fontes[0].dias,
+        diasLotacoesMag: fontes[2].dias,
+        diasLicMag: descontos[0].dias,
+        diasAfaMag: descontos[1].dias,
+        diasExcMag: descontos[2].dias + diasExcSemDatasMag,
+        diasRevMag: descontos[3].dias,
+        sobreposicoes,
+        diasSobreposicao: sobreposicoes.reduce((total, s) => total + s.dias, 0),
         diasGapOriginal,
         diasIntervencaoNaoEspecial,
         diasLicencasDeduzidos,

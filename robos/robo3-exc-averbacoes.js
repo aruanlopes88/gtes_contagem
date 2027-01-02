@@ -1,13 +1,11 @@
 // robos/robo3-exc-averbacoes.js
 const fs = require('fs');
 const path = require('path');
-const { checkCancel, log, normalizarMatricula, clicarNoFrame, abrirBrowser } = require('../utils/helpers');
+const { checkCancel, log, clicarNoFrame, abrirBrowser, detectarLoginNoContexto } = require('../utils/helpers');
 const { loginSIGRH } = require('../utils/login');
-const { parseExcAverbacoes } = require('../utils/parsersRobos');
 
-async function executarRobo3(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS) {
-  const alvo = normalizarMatricula(pesquisa);
-  const nomeArquivo = `exc-averbacoes-${alvo}.txt`;
+async function executarRobo3(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS) {
+  const nomeArquivo = 'zbd_exclui_averbacoes.txt';
   const caminhoArquivo = path.join(SUBPASTAS.exclui_averbacoes, nomeArquivo);
   let browserInstance = null;
 
@@ -45,12 +43,12 @@ async function executarRobo3(orgao, matricula, senha, pesquisa, onProgress, PAST
     await page.waitForTimeout(2000);
     checkCancel();
 
-    setProg(30, '🔎 Procurando o modelo "sw_exclui_averbacoes"...');
+    setProg(30, '🔎 Procurando o modelo "zbd_exclui_averbacoes"...');
     let achou = false;
     for (const frame of page.frames()) {
       const inputBusca = await frame.$('#ctl00_ConteudoCamposConsultar_txtDescricao');
       if (inputBusca) {
-        await inputBusca.fill('sw_exclui_averbacoes');
+        await inputBusca.fill('zbd_exclui_averbacoes');
         await page.waitForTimeout(1000);
         await frame.click('#ctl00_ConteudoCamposConsultar_btnConsultar');
         achou = true;
@@ -64,117 +62,153 @@ async function executarRobo3(orgao, matricula, senha, pesquisa, onProgress, PAST
     await page.waitForTimeout(2000);
     stopHB();
 
-    setProg(40, '🖱️ Selecionando o modelo sw_exclui_averbacoes...');
-    await clicarNoFrame(page, 'sw_exclui_averbacoes', true);
+    setProg(40, '🖱️ Selecionando o modelo zbd_exclui_averbacoes...');
+    await clicarNoFrame(page, 'zbd_exclui_averbacoes', true);
     checkCancel();
 
     setProg(44, '🔧 Abrindo filtros...');
     await clicarNoFrame(page, 'Filtros', true);
     await page.waitForTimeout(1500);
 
-    setProg(48, '🔧 Preenchendo filtros (matrícula)...');
-    let filtrosOk = false;
-    for (const frame of page.frames()) {
-      const inputMatr = await frame.$('#ctl00_ConteudoCampos_grdFiltro_ctl05_txtValor');
-      if (inputMatr) {
-        await inputMatr.click({ clickCount: 3 });
-        await inputMatr.fill(alvo);
-        await page.waitForTimeout(400);
-        filtrosOk = true;
-        break;
-      }
-    }
-    if (!filtrosOk) throw new Error('Campos de filtro não encontrados (ctl05)');
-    
+    // Campos (652 / ctl07=0) já vêm preenchidos pelo SIGRH. Não preencher nada.
+    checkCancel();
+
     setProg(50, '⚙️ Agrupando valores...');
     await clicarNoFrame(page, '#ctl00_ConteudoCampos_lnkAgrupamentos');
     await page.waitForTimeout(1500);
-    
+
     setProg(51, '⚙️ Adicionando filtro à consulta...');
     await clicarNoFrame(page, '#ctl00_ConteudoCampos_btnAddTodos');
     await page.waitForTimeout(1500);
-    
     checkCancel();
 
     setProg(52, '📊 Executando a consulta...');
     await clicarNoFrame(page, 'Execução', true);
     await page.waitForTimeout(1500);
 
+    // ✅ FIX A
+    const downloadPromise = context.waitForEvent('download', { timeout: 300000 });
+    downloadPromise.catch(() => { });
+
     setProg(56, '🔄 Gerando relatório no SIGRH...');
     startHB(69, '🔄 Gerando relatório no SIGRH...');
     const [novaJanela] = await Promise.all([
-      context.waitForEvent('page', { timeout: 120000 }),
+      context.waitForEvent('page', { timeout: 600000 }),
       clicarNoFrame(page, '#ctl00_ConteudoCampos_btnConfirmar')
     ]);
-    await novaJanela.waitForLoadState('networkidle');
-    await page.waitForTimeout(1500);
+    try {
+      await novaJanela.waitForLoadState('networkidle', { timeout: 60000 });
+    } catch (_) { }
+    await page.waitForTimeout(3000);
     stopHB();
     checkCancel();
 
-    setProg(72, '📥 Baixando o arquivo TXT...');
-    await novaJanela.waitForSelector('#btnTXT');
-    await page.waitForTimeout(800);
-    const [download] = await Promise.all([
-      novaJanela.waitForEvent('download'),
-      novaJanela.click('#btnTXT')
-    ]);
-    await download.saveAs(caminhoArquivo);
+    // ✅ Detecção imediata de sessão expirada (login popup)
+    if (detectarLoginNoContexto(context)) {
+      throw new Error('Sessão expirada no SIGRH');
+    }
+
+    novaJanela.on('console', (msg) => {
+      try { const t = msg.text(); if (t && t.length < 300) log(`[robo3][console] ${t}`); } catch (_) { }
+    });
+    novaJanela.on('pageerror', (err) => log(`[robo3][pageerror] ${err.message}`));
+
+    setProg(72, '📥 Aguardando relatório e download...');
+
+    async function tentarBaixar() {
+      let urlAtual = '';
+      try { urlAtual = novaJanela.url() || ''; } catch (_) { }
+      if (urlAtual.includes('ERRO.aspx')) {
+        return { ok: false, motivo: 'SIGRH retornou página de erro (ERRO.aspx)' };
+      }
+
+      // ✅ Polling: aguarda #btnTXT visível OU detecta login popup (sessão expirada)
+      const inicioWait = Date.now();
+      let btnTxtVisivel = false;
+      while (Date.now() - inicioWait < 120000) {
+        if (detectarLoginNoContexto(context)) {
+          throw new Error('Sessão expirada no SIGRH');
+        }
+        try {
+          if (await novaJanela.locator('#btnTXT').isVisible()) {
+            btnTxtVisivel = true;
+            break;
+          }
+        } catch (_) { }
+        await new Promise(r => setTimeout(r, 1000));
+      }
+
+      if (btnTxtVisivel) {
+        log(`[roboN] #btnTXT visível — aguardando 3s antes de clicar...`);
+        await novaJanela.waitForTimeout(3000);
+        log(`[roboN] Clicando em #btnTXT...`);
+        await novaJanela.click('#btnTXT');
+        log(`[roboN] Botão clicado — aguardando download...`);
+      } else {
+        log(`[roboN] #btnTXT não apareceu em 120s — aguardando auto-download (arquivo grande)...`);
+      }
+
+      let download;
+      try {
+        download = await downloadPromise;
+      } catch (errDownload) {
+        let urlDepois = '';
+        try { urlDepois = novaJanela.url() || ''; } catch (_) { }
+        if (urlDepois.includes('ERRO.aspx')) {
+          return { ok: false, motivo: 'SIGRH retornou página de erro (ERRO.aspx)' };
+        }
+        return { ok: false, motivo: `Timeout aguardando download: ${errDownload.message}` };
+      }
+
+      const tmp = caminhoArquivo + '.tmp';
+      try {
+        await download.saveAs(tmp);
+        const conteudo = fs.readFileSync(tmp, 'utf8');
+        const linhas = conteudo.split(/\r?\n/).filter(l => l.trim() !== '');
+        if (linhas.length < 2) {
+          try { fs.unlinkSync(tmp); } catch (_) { }
+          return { ok: false, motivo: 'Arquivo baixado está vazio (sem linhas de dados)' };
+        }
+        fs.renameSync(tmp, caminhoArquivo);
+        return { ok: true };
+      } catch (err) {
+        try { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); } catch (_) { }
+        return { ok: false, motivo: `Erro ao salvar arquivo: ${err.message}` };
+      }
+    }
+
+    let res = await tentarBaixar();
+    if (!res.ok) throw new Error(`Falha no download: ${res.motivo}`);
+
     await page.waitForTimeout(800);
     await browser.close();
     browserInstance = null;
     checkCancel();
 
-    setProg(92, '📝 Atualizando JSON unificado...');
+    setProg(92, '📝 Consolidando arquivo...');
     let estadoFinal = 'vazio';
     let mensagemFinal = 'TXT sem linha de dados.';
-    let dadosJson = null;
-
-    try {
-      const { atualizarBloco } = require('../utils/jsonFicha');
-      if (fs.existsSync(caminhoArquivo)) {
-        const conteudoFinal = fs.readFileSync(caminhoArquivo, 'utf8');
-        dadosJson = parseExcAverbacoes(conteudoFinal);
-
-        if (dadosJson && dadosJson.length > 0) {
-          await atualizarBloco(SUBPASTAS.servidor, alvo, 'robo3', {
-            estado: 'ok', dados: dadosJson, mensagem: 'Exclusões obtidas.'
-          });
-          estadoFinal = 'ok';
-          mensagemFinal = 'Exclusões obtidas.';
-          log(`JSON unificado atualizado (robo3 ok).`);
-        } else {
-          await atualizarBloco(SUBPASTAS.servidor, alvo, 'robo3', {
-            estado: 'vazio', dados: [], mensagem: 'Sem exclusões para esta matrícula.'
-          });
-          estadoFinal = 'vazio';
-          mensagemFinal = 'Sem exclusões.';
-          log(`JSON unificado atualizado (robo3 vazio).`);
-        }
+    if (fs.existsSync(caminhoArquivo)) {
+      const conteudoFinal = fs.readFileSync(caminhoArquivo, 'utf8');
+      const linhas = conteudoFinal.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (linhas.length >= 2) {
+        estadoFinal = 'ok'; mensagemFinal = 'Exclusões obtidas.';
       } else {
-        await atualizarBloco(SUBPASTAS.servidor, alvo, 'robo3', {
-          estado: 'erro', mensagem: 'Arquivo TXT não foi baixado.'
-        });
-        estadoFinal = 'erro';
-        mensagemFinal = 'Arquivo TXT não foi baixado.';
+        estadoFinal = 'vazio'; mensagemFinal = 'Sem exclusões.';
       }
-    } catch (e) {
-      log(`Erro ao atualizar JSON: ${e.message}`);
-      estadoFinal = 'erro';
-      mensagemFinal = e.message;
+    } else {
+      estadoFinal = 'erro'; mensagemFinal = 'Arquivo TXT não foi baixado.';
     }
 
-    setProg(100, estadoFinal === 'ok' ? '✅ Exclusões baixadas!' : '⚠ Finalizado.');
-    return { estado: estadoFinal, arquivo: nomeArquivo, mensagem: mensagemFinal, dados: dadosJson };
+    setProg(100, estadoFinal === 'ok' ? '✅ Exc. Averbações baixadas!' : '⚠ Finalizado.');
+    return { estado: estadoFinal, arquivo: nomeArquivo, mensagem: mensagemFinal };
 
   } catch (error) {
     stopHB();
     log(`Erro no Robô 3: ${error.message}`);
     if (browserInstance) await browserInstance.close().catch(() => { });
-    try {
-      const { atualizarBloco } = require('../utils/jsonFicha');
-      await atualizarBloco(SUBPASTAS.servidor, alvo, 'robo3', { estado: 'erro', mensagem: error.message });
-    } catch (_) { }
-    return { estado: 'erro', erro: error.message, arquivo: nomeArquivo, mensagem: error.message, dados: null };
+    return { estado: 'erro', erro: error.message, arquivo: nomeArquivo, mensagem: error.message };
   }
 }
+
 module.exports = { executarRobo3 };

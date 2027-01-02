@@ -4,22 +4,25 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const {
-  setCancelRequested, getCancelRequested, log,
+  setCancelRequested, getCancelRequested,
   normalizarMatricula, fecharTodosBrowsers, garantirChromium,
-  setShowBrowser, getShowBrowser, setSilenciarLogTerminal
+  setShowBrowser, getShowBrowser, setSilenciarLogTerminal,
+  setRobosAtivos, getRobosAtivos,
+  setRetryInfinito, getRetryInfinito
 } = require('./utils/helpers');
 
-// IMPORTS DOS ROBÔS REAIS
+// IMPORTS DOS ROBÔS
 const { executarRobo1 } = require('./robos/robo1-ficha');
 const { executarRobo2 } = require('./robos/robo2-inc-averbacoes');
 const { executarRobo3 } = require('./robos/robo3-exc-averbacoes');
 const { executarRobo4 } = require('./robos/robo4-afastamentos');
 const { executarRobo5 } = require('./robos/robo5-reversao-aposentadoria');
 const { executarRobo6 } = require('./robos/robo6-lotacoes');
+const { executarRobo7 } = require('./robos/robo7-lotacao-descricao');
 
 const {
-  ROBOS, lerJSON, criarSeNaoExistir,
-  atualizarBloco, podeExibirJSON, caminhoJSON
+  ROBOS, lerJSON,
+  podeExibirJSON, caminhoJSON
 } = require('./utils/jsonFicha');
 const {
   sleep, desenharBarra, concluirLinhaBarra,
@@ -41,7 +44,8 @@ const SUBPASTAS = {
   afastamentos: path.join(PASTA_RELATORIOS, 'afastamentos'),
   reversao_aposentadoria: path.join(PASTA_RELATORIOS, 'reversao_aposentadoria'),
   lotacoes: path.join(PASTA_RELATORIOS, 'lotacoes'),
-  descricao_lotacoes: path.join(PASTA_RELATORIOS, 'descricao_lotacoes')
+  lotacoes_descricao: path.join(PASTA_RELATORIOS, 'lotacoes_descricao'),
+  faltas: path.join(PASTA_RELATORIOS, 'faltas')
 };
 
 Object.values(SUBPASTAS).forEach(p => { if (!fs.existsSync(p)) fs.mkdirSync(p, { recursive: true }); });
@@ -52,7 +56,8 @@ app.use('/relatorios/exclui_averbacoes', express.static(SUBPASTAS.exclui_averbac
 app.use('/relatorios/afastamentos', express.static(SUBPASTAS.afastamentos));
 app.use('/relatorios/reversao_aposentadoria', express.static(SUBPASTAS.reversao_aposentadoria));
 app.use('/relatorios/lotacoes', express.static(SUBPASTAS.lotacoes));
-app.use('/relatorios/descricao_lotacoes', express.static(SUBPASTAS.descricao_lotacoes));
+app.use('/relatorios/lotacoes_descricao', express.static(SUBPASTAS.lotacoes_descricao));
+app.use('/relatorios/faltas', express.static(SUBPASTAS.faltas));
 
 app.get('/relatorios/servidor/:arquivo', (req, res, next) => {
   const m = /^servidor-(.+)\.json$/.exec(req.params.arquivo);
@@ -65,102 +70,46 @@ app.get('/relatorios/servidor/:arquivo', (req, res, next) => {
 
 function setCancel(v) { setCancelRequested(v); }
 
-// Escalas de 0% a 100%:
-// - Assistência: robo1..robo5 somam 100% (fluxo mais curto, sem robo6)
-// - Magistério: robo1..robo6 somam 100%
-const ESCALAS_CARREIRA = {
-  assistencia: {
-    robo1: [0, 20],
-    robo2: [20, 40],
-    robo3: [40, 60],
-    robo4: [60, 80],
-    robo5: [80, 100],
-    robo6: [100, 100]
-  },
-  magisterio: {
-    robo1: [0, 17],
-    robo2: [17, 34],
-    robo3: [34, 51],
-    robo4: [51, 68],
-    robo5: [68, 85],
-    robo6: [85, 100]
-  }
-};
-
-function ehCargoMagisterio(cargo) {
-  return /PROFESSOR|MAGIST|MAGISTERIO|DOCENTE|PROF\./i.test(String(cargo || ''));
-}
-
-function calcularPctCarreira(perfil, robo, pctRobo) {
-  const mapa = ESCALAS_CARREIRA[perfil] || ESCALAS_CARREIRA.assistencia;
-  const [ini, fim] = mapa[robo] || [0, 100];
-  const frac = Math.min(Math.max((Number(pctRobo) || 0) / 100, 0), 1);
-  return Math.min(100, Math.round(ini + (fim - ini) * frac));
-}
+// F1: robo7 não entra em jsonFicha.ROBOS (não persiste em servidor-*.json).
+// Aqui controlamos a lista de extração (Extrair Todos) que inclui o robo7.
+const ROBOS_EXTRACAO = [...ROBOS, 'robo7'];
 
 const EXECUTORES = {
-  robo1: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo1(orgao, matricula, senha, pesquisa, null, onProgress, PASTA_RELATORIOS, SUBPASTAS),
-  robo2: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo2(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS),
-  robo3: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo3(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS),
-  robo4: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo4(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS),
-  robo5: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo5(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS),
-  robo6: async (orgao, matricula, senha, pesquisa, onProgress) =>
-    executarRobo6(orgao, matricula, senha, pesquisa, onProgress, PASTA_RELATORIOS, SUBPASTAS)
+  robo1: async (orgao, matricula, senha, onProgress) =>
+    executarRobo1(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo2: async (orgao, matricula, senha, onProgress) =>
+    executarRobo2(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo3: async (orgao, matricula, senha, onProgress) =>
+    executarRobo3(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo4: async (orgao, matricula, senha, onProgress) =>
+    executarRobo4(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo5: async (orgao, matricula, senha, onProgress) =>
+    executarRobo5(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo6: async (orgao, matricula, senha, onProgress) =>
+    executarRobo6(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS),
+  robo7: async (orgao, matricula, senha, onProgress, ua) =>
+    executarRobo7(orgao, matricula, senha, onProgress, PASTA_RELATORIOS, SUBPASTAS, ua),
 };
 
-async function executarUmRobo(robo, ctx, onProgress, onPerfilDetectado) {
-  const { orgao, matricula, senha, pesquisa, alvo } = ctx;
+async function executarUmRobo(robo, ctx, onProgress) {
+  const { orgao, matricula, senha, ua } = ctx;
   const exec = EXECUTORES[robo];
   if (!exec) throw new Error(`Sem executor para ${robo}`);
 
-  if (robo === 'robo6') {
-    const jsonAtual = lerJSON(SUBPASTAS.servidor, alvo);
-    const isProfessor = ehCargoMagisterio(jsonAtual?.cadastro?.cargo);
-
-    if (!isProfessor) {
-      if (typeof onPerfilDetectado === 'function') onPerfilDetectado('assistencia');
-      onProgress(100, 'ℹ️ Cargo de assistência (sem lotações de magistério).');
-      const resultado = {
-        estado: 'vazio',
-        dados: [],
-        mensagem: 'Cargo não é de magistério. Lotações ignoradas.',
-        arquivo: null
-      };
-      const json = atualizarBloco(SUBPASTAS.servidor, alvo, 'robo6', resultado);
-      return { robo, ...resultado, json };
-    }
-
-    if (typeof onPerfilDetectado === 'function') onPerfilDetectado('magisterio');
-  }
-
-  let resultado;
   try {
-    const r = await exec(orgao, matricula, senha, pesquisa, onProgress);
-    resultado = {
+    const r = (robo === 'robo7')
+      ? await exec(orgao, matricula, senha, onProgress, ua)
+      : await exec(orgao, matricula, senha, onProgress);
+    return {
+      robo,
       estado: r.estado || (r.sucesso ? 'ok' : 'erro'),
-      dados: r.dados,
       mensagem: r.mensagem || r.erro || '',
-      arquivo: r.arquivo
+      arquivo: r.arquivo,
+      ok: r.ok,
+      falhas: r.falhas
     };
   } catch (err) {
-    resultado = { estado: 'erro', dados: null, mensagem: err.message, arquivo: null };
-  }
-
-  try {
-    const json = atualizarBloco(SUBPASTAS.servidor, alvo, robo, {
-      estado: resultado.estado,
-      dados: resultado.dados,
-      mensagem: resultado.mensagem
-    });
-    return { robo, ...resultado, json };
-  } catch (err) {
-    log(`[${robo}] Erro ao atualizar JSON: ${err.message}`);
-    return { robo, ...resultado, json: lerJSON(SUBPASTAS.servidor, alvo) };
+    return { robo, estado: 'erro', mensagem: err.message, arquivo: null };
   }
 }
 
@@ -170,29 +119,21 @@ app.post('/executar', async (req, res) => {
   if (executandoNoServidor) {
     return res.status(429).json({ erro: 'Já existe uma execução em andamento no servidor.' });
   }
-  const { orgao, matricula, senha, pesquisa, robos } = req.body || {};
-  if (!orgao || !matricula || !senha || !pesquisa) {
+  const { orgao, matricula, senha, robos } = req.body || {};
+  if (!orgao || !matricula || !senha) {
     return res.status(400).json({ erro: 'Preencha todos os campos.' });
   }
-  const lista = Array.isArray(robos) && robos.length ? robos.filter(r => ROBOS.includes(r)) : ROBOS;
+  const lista = Array.isArray(robos) && robos.length
+    ? robos.filter(r => ROBOS_EXTRACAO.includes(r))
+    : ROBOS_EXTRACAO;
   if (!lista.length) return res.status(400).json({ erro: 'Nenhum robô selecionado.' });
 
   setCancel(false);
-  setShowBrowser(false);
-  await fecharTodosBrowsers();
+  await fecharTodosBrowsers();  // setShowBrowser(false) removido — respeita config
 
   executandoNoServidor = true;
   silenciarLogsTerminal(true);
   setSilenciarLogTerminal(true);
-  process.stdout.write(`Matrícula: ${pesquisa}\n`);
-
-  const alvo = normalizarMatricula(pesquisa);
-
-  const caminhoJSONAlvo = caminhoJSON(SUBPASTAS.servidor, alvo);
-  if (fs.existsSync(caminhoJSONAlvo)) {
-    try { fs.unlinkSync(caminhoJSONAlvo); } catch (_) { }
-  }
-  criarSeNaoExistir(SUBPASTAS.servidor, alvo);
 
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
@@ -200,51 +141,36 @@ app.post('/executar', async (req, res) => {
   res.flushHeaders();
 
   const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
-  const ctx = { orgao, matricula, senha, pesquisa, alvo };
+  const ctx = { orgao, matricula, senha };
   const resultados = {};
-  let matriculaInexistente = false;
-  let perfilCarreira = 'assistencia';
   let ultimaMsgRobo = {};
 
   try {
-    ROBOS.forEach(r => {
+    ROBOS_EXTRACAO.forEach(r => {
       enviar({
         tipo: 'progresso', robo: r, status: lista.includes(r) ? 'iniciando' : 'pendente',
         mensagem: lista.includes(r) ? '⏳ Na fila...' : '⏸ Não selecionado', progresso: 0
       });
     });
 
-    for (const robo of ROBOS) {
+    for (const robo of ROBOS_EXTRACAO) {
       if (!lista.includes(robo)) continue;
       if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
 
-      if (matriculaInexistente) {
-        enviar({
-          tipo: 'progresso', robo, status: 'concluido',
-          mensagem: '⏭ Não executado — matrícula inexistente.',
-          progresso: 100
-        });
-        continue;
-      }
-
       enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: '▶ Executando...', progresso: 0 });
 
-      const onProgress = (pct, msg) => {
+      const onProgress = (pct, msg, extra) => {
         ultimaMsgRobo[robo] = msg;
         const pctLimpo = Math.min(100, Math.max(0, Math.round(Number(pct) || 0)));
-        enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: msg, progresso: pctLimpo });
+        enviar({
+          tipo: 'progresso', robo, status: (extra && extra.status) || 'processando',
+          mensagem: msg, progresso: pctLimpo, ...(extra || {})
+        });
         desenharBarra(pctLimpo, `[${robo}] ${msg}`);
       };
 
-      const r = await executarUmRobo(robo, ctx, onProgress, (novoPerfil) => {
-        perfilCarreira = novoPerfil;
-      });
+      const r = await executarUmRobo(robo, ctx, onProgress);
       resultados[robo] = r;
-
-      if (robo === 'robo1' && r.estado === 'vazio') {
-        matriculaInexistente = true;
-        log(`[ROBO1] Matrícula ${alvo} inexistente — cadastro vazio. Demais robôs não serão executados. JSON e TXT do cadastro serão apagados ao fim.`);
-      }
 
       const textoLimpo = String(ultimaMsgRobo[robo] || r.mensagem || '')
         .replace(/\.\s*$/, '')
@@ -259,23 +185,129 @@ app.post('/executar', async (req, res) => {
         tipo: 'progresso', robo, status: statusSSE,
         mensagem: msgSSE,
         progresso: 100,
-        dados: { estado: r.estado, mensagem: r.mensagem, arquivo: r.arquivo, json: r.json }
+        dados: { estado: r.estado, mensagem: r.mensagem, arquivo: r.arquivo }
       });
     }
 
-    const jsonFinal = lerJSON(SUBPASTAS.servidor, alvo);
-    let msgFinal;
-    if (matriculaInexistente) {
-      msgFinal = `❌ Matrícula ${alvo} inexistente (cadastro vazio). Nenhum relatório gerado.`;
-    } else if (jsonFinal && jsonFinal.completo) {
-      msgFinal = '✅ Ficha completa!';
-    } else {
-      msgFinal = '⚠ Ficha incompleta (alguns robôs pendentes/erro).';
+    // ✅ MODO PERSISTENTE: retry robôs que falharam até todos concluírem
+    if (getRetryInfinito()) {
+      let numeroTentativa = 0;
+      while (true) {
+        if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
+
+        // Coletar pendentes: robos 1-6 com estado 'erro'; robo7 com falhas em UAs
+        const pendentes = [];
+        for (const robo of lista) {
+          const r = resultados[robo];
+          if (!r) continue;
+          if (robo === 'robo7') {
+            if (Array.isArray(r.falhas) && r.falhas.length > 0) {
+              pendentes.push({ robo, uasFalhadas: r.falhas.map(f => f.ua) });
+            }
+          } else if (r.estado === 'erro') {
+            pendentes.push({ robo });
+          }
+        }
+        if (pendentes.length === 0) break;
+
+        numeroTentativa++;
+        enviar({
+          tipo: 'progresso', robo: 'sistema', status: 'processando',
+          mensagem: `🔁 Nova tentativa #${numeroTentativa} — pendentes: ${pendentes.map(p => p.robo).join(', ')}`,
+          progresso: 0
+        });
+
+        // Pausa 5s (em chunks para permitir cancelamento)
+        for (let i = 0; i < 5; i++) {
+          if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
+          await new Promise(r => setTimeout(r, 1000));
+        }
+
+        // Executar apenas pendentes
+        for (const pendente of pendentes) {
+          if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
+          const robo = pendente.robo;
+
+          if (robo === 'robo7' && pendente.uasFalhadas) {
+            // Retry por UA falhada
+            for (const ua of pendente.uasFalhadas) {
+              if (getCancelRequested()) throw new Error('EXECUCAO_CANCELADA');
+              enviar({
+                tipo: 'progresso', robo, status: 'processando',
+                mensagem: `🔁 [UA ${ua}] Nova tentativa...`, progresso: 0, ua
+              });
+              const ctxUa = { ...ctx, ua };
+              const onProgressUa = (pct, msg, extra) => {
+                const pctLimpo = Math.min(100, Math.max(0, Math.round(Number(pct) || 0)));
+                enviar({
+                  tipo: 'progresso', robo, status: (extra && extra.status) || 'processando',
+                  mensagem: msg, progresso: pctLimpo, ...(extra || {})
+                });
+                desenharBarra(pctLimpo, `[${robo}][UA ${ua}] ${msg}`);
+              };
+              const rUa = await executarUmRobo(robo, ctxUa, onProgressUa);
+              if (rUa.estado === 'ok' && Array.isArray(rUa.ok) && rUa.ok.includes(ua)) {
+                const idx = resultados[robo].falhas.findIndex(f => f.ua === ua);
+                if (idx >= 0) resultados[robo].falhas.splice(idx, 1);
+                if (!resultados[robo].ok.includes(ua)) resultados[robo].ok.push(ua);
+              }
+            }
+            // Recalcular consolidado
+            const totalOk = resultados[robo].ok.length;
+            const totalFalhas = resultados[robo].falhas.length;
+            resultados[robo].mensagem = totalFalhas === 0
+              ? `${totalOk} UA(s) processada(s) com sucesso.`
+              : `${totalOk} OK, ${totalFalhas} falha(s): ${resultados[robo].falhas.map(f => f.ua).join(', ')}`;
+            resultados[robo].estado = totalFalhas === 0 ? 'ok' : (totalOk > 0 ? 'ok' : 'erro');
+
+            // Emitir mensagem consolidada atualizada
+            const msgConsol = totalFalhas === 0
+              ? '[UA 001 a 014 e 099] ✅ Concluído'
+              : '[UA 001 a 014 e 099] ⚠ Concluído com falhas';
+            ultimaMsgRobo[robo] = msgConsol;
+            enviar({
+              tipo: 'progresso', robo, status: 'concluido',
+              mensagem: msgConsol, progresso: 100
+            });
+            concluirLinhaBarra(100, `[${robo}] ${msgConsol}`, { estado: resultados[robo].estado });
+          } else {
+            enviar({
+              tipo: 'progresso', robo, status: 'processando',
+              mensagem: '🔁 Nova tentativa...', progresso: 0
+            });
+            const onProgressRetry = (pct, msg, extra) => {
+              ultimaMsgRobo[robo] = msg;
+              const pctLimpo = Math.min(100, Math.max(0, Math.round(Number(pct) || 0)));
+              enviar({
+                tipo: 'progresso', robo, status: (extra && extra.status) || 'processando',
+                mensagem: msg, progresso: pctLimpo, ...(extra || {})
+              });
+              desenharBarra(pctLimpo, `[${robo}] ${msg}`);
+            };
+            const rRetry = await executarUmRobo(robo, ctx, onProgressRetry);
+            resultados[robo] = rRetry;
+
+            const statusSSE = rRetry.estado === 'erro' ? 'erro' : 'concluido';
+            const msgSSE = rRetry.estado === 'ok' ? '✅ Sucesso' :
+              rRetry.estado === 'vazio' ? 'ℹ️ Sem registros' :
+                `❌ ${rRetry.mensagem}`;
+            enviar({
+              tipo: 'progresso', robo, status: statusSSE,
+              mensagem: msgSSE, progresso: 100,
+              dados: { estado: rRetry.estado, mensagem: rRetry.mensagem, arquivo: rRetry.arquivo }
+            });
+            const textoLimpo2 = String(ultimaMsgRobo[robo] || rRetry.mensagem || '')
+              .replace(/\.\s*$/, '').replace(/⚠(?!\s)/g, '⚠ ');
+            concluirLinhaBarra(100, `[${robo}] ${textoLimpo2}`, { estado: rRetry.estado });
+          }
+        }
+      }
     }
+
     enviar({
       tipo: 'final',
-      mensagem: msgFinal,
-      resultados: { jsonUnificado: jsonFinal, porRobo: resultados }
+      mensagem: '✅ Extração concluída!',
+      resultados: { porRobo: resultados }
     });
   } catch (err) {
     if (err.message === 'EXECUCAO_CANCELADA') {
@@ -287,33 +319,11 @@ app.post('/executar', async (req, res) => {
     finalizarLinhaAtual();
     silenciarLogsTerminal(false);
     setSilenciarLogTerminal(false);
-    process.stdout.write('\n📡 Aguardando requisições...\n\n');
-
+    process.stdout.write('\n📡 Aguardando requisições...\n\n');   // ← FIX 1
     setCancel(false);
     await fecharTodosBrowsers();
     executandoNoServidor = false;
     res.end();
-
-    if (matriculaInexistente) {
-      try {
-        const caminhoJSONDelete = caminhoJSON(SUBPASTAS.servidor, alvo);
-        if (fs.existsSync(caminhoJSONDelete)) {
-          fs.unlinkSync(caminhoJSONDelete);
-          log(`[LIMPEZA] JSON apagado (matrícula inexistente): ${caminhoJSONDelete}`);
-        }
-      } catch (e) {
-        log(`[LIMPEZA] Erro ao apagar JSON: ${e.message}`);
-      }
-      try {
-        const caminhoTXTDelete = path.join(SUBPASTAS.cadastro, `cadastro-${alvo}.txt`);
-        if (fs.existsSync(caminhoTXTDelete)) {
-          fs.unlinkSync(caminhoTXTDelete);
-          log(`[LIMPEZA] TXT de cadastro apagado (matrícula inexistente): ${caminhoTXTDelete}`);
-        }
-      } catch (e) {
-        log(`[LIMPEZA] Erro ao apagar TXT: ${e.message}`);
-      }
-    }
   }
 });
 
@@ -321,19 +331,15 @@ app.post('/executar-robo', async (req, res) => {
   if (executandoNoServidor) {
     return res.status(429).json({ erro: 'Já existe uma execução em andamento no servidor.' });
   }
-  const { robo, orgao, matricula, senha, pesquisa } = req.body || {};
-  if (!robo || !ROBOS.includes(robo)) return res.status(400).json({ erro: 'Robô inválido.' });
-  if (!orgao || !matricula || !senha || !pesquisa) {
+  const { robo, orgao, matricula, senha, ua } = req.body || {};
+  if (!robo || !ROBOS_EXTRACAO.includes(robo)) return res.status(400).json({ erro: 'Robô inválido.' });
+  if (!orgao || !matricula || !senha) {
     return res.status(400).json({ erro: 'Preencha todos os campos.' });
   }
 
   setCancel(false);
-  setShowBrowser(false);
-  await fecharTodosBrowsers();
+  await fecharTodosBrowsers();  // setShowBrowser(false) removido — respeita config
   executandoNoServidor = true;
-
-  const alvo = normalizarMatricula(pesquisa);
-  criarSeNaoExistir(SUBPASTAS.servidor, alvo);
 
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
@@ -341,12 +347,15 @@ app.post('/executar-robo', async (req, res) => {
   res.flushHeaders();
 
   const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
-  const ctx = { orgao, matricula, senha, pesquisa, alvo };
+  const ctx = { orgao, matricula, senha, ua };
 
   try {
     enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: '▶ Executando...', progresso: 0 });
-    const onProgress = (pct, msg) => {
-      enviar({ tipo: 'progresso', robo, status: 'processando', mensagem: msg, progresso: pct });
+    const onProgress = (pct, msg, extra) => {
+      enviar({
+        tipo: 'progresso', robo, status: (extra && extra.status) || 'processando',
+        mensagem: msg, progresso: pct, ...(extra || {})
+      });
       desenharBarra(pct, `[${robo}] ${msg}`);
     };
     const r = await executarUmRobo(robo, ctx, onProgress);
@@ -359,12 +368,13 @@ app.post('/executar-robo', async (req, res) => {
       tipo: 'progresso', robo, status: statusSSE,
       mensagem: msgSSE,
       progresso: 100,
-      dados: { estado: r.estado, mensagem: r.mensagem, arquivo: r.arquivo, json: r.json }
+      dados: { estado: r.estado, mensagem: r.mensagem, arquivo: r.arquivo, ok: r.ok, falhas: r.falhas }
     });
-    enviar({ tipo: 'final', sucesso: r.estado !== 'erro', resultados: { jsonUnificado: r.json } });
+    enviar({ tipo: 'final', sucesso: r.estado !== 'erro', resultados: { porRobo: { [robo]: r } } });
   } catch (err) {
     enviar({ tipo: 'erro', mensagem: err.message });
   } finally {
+    process.stdout.write('\n📡 Aguardando requisições...\n\n');   // ← FIX 1
     setCancel(false);
     await fecharTodosBrowsers();
     executandoNoServidor = false;
@@ -496,16 +506,47 @@ app.post('/carregar', (req, res) => {
 
 // ===== CONFIGURAÇÕES DO SERVIDOR =====
 app.get('/config', (req, res) => {
-  res.json({ showBrowser: getShowBrowser() });
+  res.json({
+    showBrowser: getShowBrowser(),
+    robos: getRobosAtivos(),
+    retryInfinito: getRetryInfinito()
+  });
 });
 
 app.post('/config', (req, res) => {
-  const { showBrowser } = req.body || {};
-  if (typeof showBrowser !== 'boolean') {
-    return res.status(400).json({ erro: 'showBrowser deve ser booleano.' });
+  const { showBrowser, robos, retryInfinito } = req.body || {};
+  const alterou = {};
+
+  if (showBrowser !== undefined) {
+    if (typeof showBrowser !== 'boolean') {
+      return res.status(400).json({ erro: 'showBrowser deve ser booleano.' });
+    }
+    setShowBrowser(showBrowser);
+    alterou.showBrowser = showBrowser;
   }
-  setShowBrowser(showBrowser);
-  res.json({ sucesso: true, showBrowser });
+
+  if (robos !== undefined) {
+    if (!Array.isArray(robos)) {
+      return res.status(400).json({ erro: 'robos deve ser array.' });
+    }
+    const filtrados = robos.filter(r => ROBOS_EXTRACAO.includes(r));
+    setRobosAtivos(filtrados);
+    alterou.robos = filtrados;
+  }
+
+    if (retryInfinito !== undefined) {
+    if (typeof retryInfinito !== 'boolean') {
+      return res.status(400).json({ erro: 'retryInfinito deve ser booleano.' });
+    }
+    setRetryInfinito(retryInfinito);
+    alterou.retryInfinito = retryInfinito;
+  }
+
+  if (Object.keys(alterou).length === 0) {
+    return res.status(400).json({ erro: 'Nada a atualizar (envie showBrowser e/ou robos).' });
+  }
+
+  res.json({ sucesso: true, ...alterou });
 });
 
 app.post('/cancelar', async (_req, res) => {

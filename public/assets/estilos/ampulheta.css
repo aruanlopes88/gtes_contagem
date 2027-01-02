@@ -1,5 +1,4 @@
-
-  /* Todas as classes do componente usam o prefixo "ampl-" para evitar conflitos. */
+/* Todas as classes do componente usam o prefixo "ampl-" para evitar conflitos. */
   .ampl-raiz {
     --ampl-vidro-borda: rgba(205, 238, 246, .62);
     --ampl-vidro-fundo: rgba(170, 215, 230, .10);
