@@ -31,25 +31,9 @@ function mostrarModal(titulo, mensagem, callback) {
     btnOk.onclick = function () { document.getElementById('modalErro').classList.remove('active'); if (callback) callback(); };
 }
 
-function mostrarToast(msg, durMs) {
-    let el = document.getElementById('toastGlobal');
-    if (!el) {
-        el = document.createElement('div');
-        el.id = 'toastGlobal';
-        el.className = 'toast';
-        document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.add('toast--visivel');
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => {
-        el.classList.remove('toast--visivel');
-    }, durMs || 2600);
-}
-
 // ===== BUSCA DE DADOS =====
 document.getElementById('btnBuscar').addEventListener('click', async function () {
-    const matricula = document.getElementById('pesquisa').value.trim();
+    const matricula = document.getElementById('pesquisa').value.trim().toUpperCase();
     if (!matricula) return mostrarModal('Aviso', 'Informe a matrícula alvo.');
 
     const btn = this;
@@ -232,25 +216,8 @@ function atualizarCardElegibilidade(result) {
                         <strong>Tempo Especial (Magistério):</strong> 
                         ${result.tempoMagisterioDias.toLocaleString('pt-BR')} dias (${result.tempoMagisterioAMD.texto})
                     </p>
-                    ${result.diasGapMag > 0 ? `
-                        <p style="margin: 0 0 2px 0; font-size: 0.85rem;">
-                            ¹Lotações contabilizadas pelo SIGRHWeb: ${(result.tempoMagisterioDias + (result.diasLicencasDeduzidos || 0) + (result.diasFaltasDeduzidos || 0) - result.diasGapMag).toLocaleString('pt-BR')} dias
-                        </p>
-                        <p style="margin: 0 0 4px 0; font-size: 0.85rem; cursor: help;" title="${result.diasIntervencaoNaoEspecial > 0 ? `Cálculo: ${result.diasGapOriginal.toLocaleString('pt-BR')} dias - ${result.diasIntervencaoNaoEspecial.toLocaleString('pt-BR')} dias = ${result.diasGapMag.toLocaleString('pt-BR')} dias | (Lacuna - Não Especial = Especial)` : 'Total de dias entre a admissão e a primeira lotação registrada.'}">
-                            ²Lotações não contabilizadas pelo SIGRHWeb: ${result.diasGapMag.toLocaleString('pt-BR')} dias
-                        </p>
                     ` : ''}
-                    ${(result.diasLicencasDeduzidos || 0) > 0 ? `
-                        <p style="margin: 0 0 4px 0; font-size: 0.85rem; cursor: help;" title="Dias de licenças médicas (Art. 134) deduzidos do tempo especial (magistério), considerando apenas a interseção com o período de magistério.">
-                            ³Licenças médicas (Art. 134) deduzidas: ${result.diasLicencasDeduzidos.toLocaleString('pt-BR')} dias
-                        </p>
-                    ` : ''}
-                    ` : ''}
-                    ${(result.diasFaltasDeduzidos || 0) > 0 ? `
-                        <p style="margin: 0 0 4px 0; font-size: 0.85rem; cursor: help;" title="Dias de faltas deduzidos do tempo de contribuição e do tempo especial (magistério).">
-                            ⁴Faltas deduzidas: ${result.diasFaltasDeduzidos.toLocaleString('pt-BR')} dias
-                        </p>
-                    ` : ''}
+                    ${montarLinhasRodape(result)}
                     <p style="margin: 4px 0; font-size: 0.95rem; color: #2563eb;"><strong>Previsão de Elegibilidade:</strong> ${result.dataElegibilidade || '---'}</p>
                 </div>
                 <div style="background: #fff; border-radius: 8px; padding: 10px; border: 1px solid #e2e8f0; align-self: start;">
@@ -261,6 +228,38 @@ function atualizarCardElegibilidade(result) {
             <div style="margin-top: 12px; font-size: 0.75rem; color: #64748b; text-align: justify;"><strong>Fundamentação:</strong> ${regra.fundamentacao}</div>
         </div>
     `;
+}
+
+// Linhas do rodapé: só aparecem quando têm valor e se numeram sozinhas
+function montarLinhasRodape(result) {
+    const fmt = n => n.toLocaleString('pt-BR');
+    const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+    const linhas = [];
+    const add = (dias, texto, dica) => { if (dias > 0) linhas.push({ texto: `${texto}: ${fmt(dias)} dias`, dica }); };
+
+    if (result.tempoMagisterioDias > 0) {
+        add(result.diasLotacoesMag, 'Lotações contabilizadas pelo SIGRHWeb');
+        add(result.diasGapMag, 'Lotações não contabilizadas pelo SIGRHWeb',
+            result.diasIntervencaoNaoEspecial > 0
+                ? `Cálculo: ${fmt(result.diasGapOriginal)} dias - ${fmt(result.diasIntervencaoNaoEspecial)} dias = ${fmt(result.diasGapMag)} dias | (Lacuna - Não Especial = Especial)`
+                : 'Total de dias entre a admissão e a primeira lotação registrada.');
+        add(result.diasLicMag, 'Licenças médicas (Art. 134)');
+    }
+    add(result.diasFaltasDeduzidos, 'Faltas deduzidas', 'Dias de faltas deduzidos do tempo de contribuição e do tempo especial (magistério).');
+    if (result.tempoMagisterioDias > 0) {
+        add(result.diasAverbMag, 'Averbações de magistério');
+        add(result.diasAfaMag, 'Afastamentos');
+        add(result.diasExcMag, 'Exclusão de Averbações');
+        add(result.diasRevMag, 'Reversão de Aposentadoria');
+        const data = d => d.toLocaleDateString('pt-BR');
+        add(result.diasSobreposicao, 'Sobreposição (contado uma só vez) ⓘ',
+            result.sobreposicoes.map(s => `${s.chave}: ${data(s.inicio)} a ${data(s.fim)} (${fmt(s.dias)} dias)`).join('&#10;'));
+    }
+
+    return linhas.map((l, i) => `
+        <p style="margin: 0 0 4px 0; font-size: 0.85rem;${l.dica ? ' cursor: help;' : ''}"${l.dica ? ` title="${l.dica}"` : ''}>
+            ${sup(i + 1)}${l.texto}
+        </p>`).join('');
 }
 
 async function gerarDocumento() {
@@ -459,6 +458,20 @@ function renderizarFicha() {
 // Configurações
 function abrirModalConfig() { renderizarConfig(); document.getElementById('modalConfigOverlay').classList.add('active'); document.body.classList.add('modal-open'); }
 function fecharModalConfig() { document.getElementById('modalConfigOverlay').classList.remove('active'); document.body.classList.remove('modal-open'); dragConfigData = null; }
+function mostrarToast(msg, durMs) {
+    let el = document.getElementById('toastGlobal');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'toastGlobal';
+        el.className = 'toast';
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('toast--visivel');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('toast--visivel'), durMs || 2600);
+}
+
 function renderizarConfig() {
     const content = document.getElementById('modalConfigContent'); if (!content) return;
     const grupos = [
@@ -481,11 +494,11 @@ function renderizarConfig() {
         <hr class="cfg-divider">
         <div class="cfg-section">
             <div class="cfg-section-title">⏳ Ampulheta</div>
-            <label class="cfg-toggle" style="grid-column: 1 / -1;">
+            <label class="cfg-toggle">
                 <input type="checkbox" id="cfgMascoteAmpulheta" ${mascoteAtivo ? 'checked' : ''}>
                 <span>Exibir mascote na ampulheta</span>
             </label>
-            <div class="cfg-hint">Mascote animado que aparece na ampulheta de processamento. Aplicado na próxima vez que a ampulheta aparecer.</div>
+            <div class="cfg-hint">Mascote animado que aparece na ampulheta de processamento.</div>
         </div>
         <hr class="cfg-divider">
         <div class="cfg-section">
@@ -493,16 +506,6 @@ function renderizarConfig() {
             <button class="cfg-btn" id="btnResetarConfig">Restaurar configuração padrão</button>
         </div>
     `;
-
-    const chkMascote = document.getElementById('cfgMascoteAmpulheta');
-    if (chkMascote) {
-        chkMascote.addEventListener('change', (e) => {
-            try { localStorage.setItem('ampulheta_mascote', e.target.checked ? 'true' : 'false'); } catch (_) { }
-            mostrarToast('Será aplicado na próxima vez que a ampulheta aparecer.');
-        });
-    }
-
-
     content.querySelectorAll('input[data-config-grupo]').forEach(ch => {
         ch.addEventListener('change', (e) => {
             const g = e.target.dataset.configGrupo; configUnlocked[g] = e.target.checked;
@@ -514,10 +517,14 @@ function renderizarConfig() {
             document.querySelectorAll(selector).forEach(el => { el.disabled = !unlocked; });
         });
     });
+    document.getElementById('cfgMascoteAmpulheta').addEventListener('change', (e) => {
+        try { localStorage.setItem('ampulheta_mascote', e.target.checked ? 'true' : 'false'); } catch (_) { }
+        mostrarToast('Será aplicado na próxima vez que a ampulheta aparecer.');
+    });
     document.getElementById('btnResetarConfig').addEventListener('click', () => {
+        try { localStorage.setItem('ampulheta_mascote', 'false'); } catch (_) { }
         Object.keys(configUnlocked).forEach(k => configUnlocked[k] = false);
         document.querySelectorAll('.linha-check, .linha-check-inc, .check-intervencao, .check-licenca, .check-falta-relatorio, .check-falta-manual').forEach(ch => ch.disabled = true);
-        try { localStorage.setItem('ampulheta_mascote', 'false'); } catch (_) { }
         renderizarConfig();
     });
 }
@@ -530,3 +537,11 @@ function moverDragConfig(e) { if (!dragConfigData) return; dragConfigData.box.st
 function pararDragConfig() { dragConfigData = null; document.removeEventListener('mousemove', moverDragConfig); document.removeEventListener('mouseup', pararDragConfig); }
 
 document.querySelector('.ano-atual').textContent = new Date().getFullYear();
+
+// Converte a matrícula para maiúscula enquanto digita (ex.: x -> X)
+document.addEventListener('input', e => {
+    if (e.target.id !== 'pesquisa') return;
+    const { selectionStart, selectionEnd } = e.target;
+    e.target.value = e.target.value.toUpperCase();
+    e.target.setSelectionRange(selectionStart, selectionEnd);
+});

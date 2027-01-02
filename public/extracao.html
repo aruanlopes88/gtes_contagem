@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extração de Dados — Automação Tempo de Serviço</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/estilos/menu.css">
+  <link rel="stylesheet" href="assets/estilos/extracao.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">Automação Tempo de Serviço</a>
+      <nav class="nav-links">
+        <a href="#" onclick="abrirModalConfig(event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Configurações
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="extracao-main">
+    <section class="extracao-painel">
+      <h1 class="extracao-titulo">Extração de Dados</h1>
+
+      <div class="grid-3">
+        <div class="campo">
+          <label for="orgao">Órgão (fixo)</label>
+          <input type="text" id="orgao" value="652" readonly disabled aria-readonly="true" tabindex="-1">
+        </div>
+        <div class="campo">
+          <label for="matricula">Matrícula do Operador</label>
+          <input type="text" id="matricula" maxlength="8" placeholder="00000000">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha SIGRH</label>
+          <div class="senha-wrapper">
+            <input type="password" id="senha" placeholder="••••••••">
+            <button type="button" class="senha-toggle" id="btnToggleSenha"
+              aria-label="Mostrar ou ocultar senha">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="btnExecutar">Extrair Todos</button>
+        <button type="button" class="btn btn-danger" id="btnCancelar" disabled>Cancelar</button>
+      </div>
+
+      <div class="progress-geral" aria-label="Progresso geral">
+        <div class="bar" id="barraGeral"></div>
+        <span class="label" id="labelGeral">0%</span>
+      </div>
+
+      <div class="robos-container" id="secaoSync">
+        <div class="robos-header">
+          <h3>Status da sincronização</h3>
+          <span class="robos-hint" id="syncResumoHint">Google Drive</span>
+        </div>
+        <div class="sync-resumo" id="syncResumo" aria-label="Status da sincronização">
+          <div class="sync-resumo-item">
+            <span class="label">Manifesto JSON</span>
+            <strong id="syncVersao">v0 (local)</strong>
+          </div>
+          <div class="sync-resumo-item">
+            <span class="label">Última Atualização</span>
+            <strong id="syncAtualizadoEm">—</strong>
+          </div>
+          <div class="sync-resumo-item">
+            <span class="label">Estado Geral</span>
+            <strong id="syncEstadoGeral">Não sincronizado</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="robos-container" id="secaoRelatorios">
+        <div class="robos-header">
+          <h3>Relatórios Consolidados</h3>
+          <span class="robos-hint" id="resumoPastas">Verificando pastas locais...</span>
+        </div>
+        <div class="robos-grid" id="gridRelatorios"></div>
+      </div>
+
+      <div class="log-area" id="logArea" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="credito" href="https://aruanlopes88.web.app/" target="_blank" rel="noopener">Mantido por <span
+        class="ano-atual">2026</span> Aruan Ribeiro</a>
+  </footer>
+
+  <!-- Modal de Configurações (área de Sincronização reservada, sem opções ativas) -->
+  <div class="modal-overlay" id="modalConfigOverlay" onclick="if(event.target===this) fecharModalConfig()">
+    <div class="modal-win" id="modalConfigBox" role="dialog" aria-modal="true" aria-labelledby="modalConfigTitleText">
+      <div class="modal-title" id="modalConfigTitle" onmousedown="iniciarDragConfig(event)">
+        <span id="modalConfigTitleText">Configurações do Sistema</span>
+        <div class="window-controls">
+          <button type="button" onclick="return false;" aria-label="Minimizar">─</button>
+          <button type="button" onclick="return false;" aria-label="Maximizar">□</button>
+          <button type="button" onclick="fecharModalConfig()" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="cfg-section">
+          <h3 class="cfg-title">🌐 Navegador</h3>
+          <label class="cfg-option-box">
+            <input type="checkbox" id="cfgShowBrowser">
+            <span>Exibir janela do Chromium durante a execução</span>
+          </label>
+          <p class="cfg-hint">⚠️ <strong>Atenção:</strong> esta opção é destinada apenas a desenvolvedores e diagnóstico
+            técnico. Manter <strong>desmarcada</strong> é o recomendado — marcar pode deixar a execução mais lenta ou
+            causar problemas. Marque apenas se precisar acompanhar visualmente o que o robô está fazendo (por exemplo,
+            para investigar uma falha).</p>
+        </div>
+        <div class="cfg-section">
+          <h3 class="cfg-title">🤖 Robôs — "Extrair Todos"</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo1"
+                checked><span>Cadastro</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo2" checked><span>Inc.
+                Averbações</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo3" checked><span>Exc.
+                Averbações</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo4"
+                checked><span>Afastamentos</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo5" checked><span>Rev.
+                Aposentadoria</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo6"
+                checked><span>Lotações</span></label>
+            <label class="cfg-option-box"><input type="checkbox" data-robo-ativo="robo7" checked><span>Lotações
+                Desc.</span></label>
+          </div>
+          <p class="cfg-hint">Marque os robôs que serão executados ao clicar em <strong>"Extrair Todos"</strong>. Por
+            padrão, todos vêm marcados. Os botões "Extrair" individuais dos cards e o modal "Gerenciar UAs"
+            <strong>não</strong> obedecem esta configuração.
+          </p>
+        </div>
+        <hr class="cfg-divider">
+        <div class="cfg-section">
+          <h3 class="cfg-title">🔁 Execução</h3>
+          <label class="cfg-option-box">
+            <input type="checkbox" id="cfgRetryInfinito">
+            <span>Tentar automaticamente até concluir todos os robôs (modo persistente)</span>
+          </label>
+          <p class="cfg-hint">Quando ligado, se algum robô falhar (ex.: sessão expirada), o sistema tenta novamente
+            apenas os que falharam, a cada 5 segundos, até todos concluírem. O botão Cancelar interrompe as tentativas.
+            Quando desligado, você precisa rodar manualmente os que falharam (botões "Extrair" individuais dos cards).
+          </p>
+        </div>
+        <hr class="cfg-divider">
+        <div class="cfg-section" id="cfgSyncSection">
+          <h3 class="cfg-title">☁️ Sincronização (Google Drive)</h3>
+          <div class="cfg-placeholder" id="cfgSyncOpcoes" aria-disabled="true">
+            Nenhuma opção configurada no momento.
+          </div>
+          <p class="cfg-hint">Área reservada para futuras opções de sincronização automática.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de UAs (robo7 — Lotações Descrição) -->
+  <div class="modal-overlay" id="modalUas" onclick="if(event.target===this) fecharModalUas()">
+    <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="modalUasTitle" style="width: 560px;">
+      <div class="modal-title">
+        <span id="modalUasTitle">Lotações — Descrição por UA</span>
+        <div class="window-controls">
+          <button type="button" onclick="fecharModalUas()" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="modal-content" style="padding: 16px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
+          <p style="margin: 0; font-size: 0.85rem; color: #64748b; flex: 1;">
+            Cada UA gera um arquivo <code>zbd_lotacao_descricao_NNN.txt</code>.
+          </p>
+          <button type="button" class="robo-btn-exec" onclick="executarTodosUas()">Extrair Todos (15)</button>
+        </div>
+        <div id="listaUas" style="max-height: 60vh; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/scripts/extracao.js"></script>
+  <script>
+    document.querySelector('.ano-atual').textContent = new Date().getFullYear();
+
+    let dragData = null;
+
+    function abrirModalConfig(e) {
+      if (e) e.preventDefault();
+      const box = document.getElementById('modalConfigBox');
+      if (box) box.style.transform = '';
+      document.getElementById('modalConfigOverlay').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function fecharModalConfig() {
+      document.getElementById('modalConfigOverlay').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      dragData = null;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') fecharModalConfig();
+    });
+
+    function iniciarDragConfig(e) {
+      if (e.target.closest('.window-controls') || e.target.tagName === 'BUTTON') return;
+      dragData = { startX: e.clientX, startY: e.clientY, box: document.getElementById('modalConfigBox') };
+      document.addEventListener('mousemove', moverDragConfig);
+      document.addEventListener('mouseup', pararDragConfig);
+      e.preventDefault();
+    }
+
+    function moverDragConfig(e) {
+      if (!dragData) return;
+      dragData.box.style.transform = `translate(${e.clientX - dragData.startX}px, ${e.clientY - dragData.startY}px)`;
+    }
+
+    function pararDragConfig() {
+      dragData = null;
+      document.removeEventListener('mousemove', moverDragConfig);
+      document.removeEventListener('mouseup', pararDragConfig);
+    }
+  </script>
+</body>
+
+</html>

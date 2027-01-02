@@ -11,12 +11,19 @@ let cancelRequested = false;
 let activeBrowsers = [];
 let showBrowser = false;
 let silenciarLogTerminal = false;
+let robosAtivos = null;
+let retryInfinito = false;
 
 function setShowBrowser(v) { showBrowser = !!v; }
 function getShowBrowser() { return showBrowser; }
 
 function setSilenciarLogTerminal(v) { silenciarLogTerminal = !!v; }
 function getSilenciarLogTerminal() { return silenciarLogTerminal; }
+
+function setRobosAtivos(arr) { robosAtivos = Array.isArray(arr) ? arr : null; }
+function getRobosAtivos() { return robosAtivos; }
+function setRetryInfinito(v) { retryInfinito = !!v; }
+function getRetryInfinito() { return retryInfinito; }
 
 function setCancelRequested(value) {
   cancelRequested = value;
@@ -169,6 +176,19 @@ async function garantirChromium(PASTA_RAIZ) {
   }
 }
 
+// Detecta se alguma página do contexto é tela de login do SIGRH (sessão expirada)
+function detectarLoginNoContexto(context) {
+  try {
+    for (const p of context.pages()) {
+      try {
+        const u = p.url() || '';
+        if (/Log\.aspx/i.test(u) || /\/login\b/i.test(u)) return true;
+      } catch (_) { }
+    }
+  } catch (_) { }
+  return false;
+}
+
 module.exports = {
   setCancelRequested,
   getCancelRequested,
@@ -182,5 +202,10 @@ module.exports = {
   setShowBrowser,
   getShowBrowser,
   setSilenciarLogTerminal,
-  getSilenciarLogTerminal
+  getSilenciarLogTerminal,
+  setRobosAtivos,
+  getRobosAtivos,
+  setRetryInfinito,
+  getRetryInfinito,
+  detectarLoginNoContexto
 };
